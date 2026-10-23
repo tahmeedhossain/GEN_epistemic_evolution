@@ -108,7 +108,14 @@
   function setOpen(open) {
     menu.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open) { var a = menu.querySelector("a.cur") || menu.querySelector("a"); if (a) a.focus(); }
+    if (open) {
+      // keep the menu inside the viewport: right-aligned by default, left-aligned when the button sits near the left edge
+      menu.style.left = ""; menu.style.right = "";
+      var r = menu.getBoundingClientRect();
+      if (r.left < 8) { menu.style.left = "0"; menu.style.right = "auto"; r = menu.getBoundingClientRect(); }
+      if (r.right > window.innerWidth - 8) { menu.style.left = "auto"; menu.style.right = "0"; }
+      var a = menu.querySelector("a.cur") || menu.querySelector("a"); if (a) a.focus();
+    }
   }
   btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!menu.classList.contains("open")); });
   document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) setOpen(false); });
