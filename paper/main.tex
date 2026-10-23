@@ -1,0 +1,423 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,positioning,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xurl}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage[section]{placeins}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+
+\input{numbers}
+\makeatletter
+\newcommand{\inputtable}[1]{\@@input #1 }
+\makeatother
+
+\definecolor{obsc}{HTML}{A86C12}
+\definecolor{modc}{HTML}{6D45B8}
+\definecolor{stac}{HTML}{0D7F72}
+\definecolor{andc}{HTML}{1F6CD0}
+\definecolor{orc}{HTML}{C42A72}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\In}{\mathrm{In}}
+\newcommand{\tgt}{\mathrm{t}}
+
+\title{Electromagnetism as a growing network:\\ a reading-indexed graph of observables, models and states\\ from Coulomb's law to quantum electrodynamics}
+\author{[Author name]\thanks{[Affiliation]. Contact: [e-mail address].}}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe a curated, machine-readable network of classical electromagnetism and of its passage to quantum electrodynamics, coupled to a historical note so that the network grows as the note is read. Nodes are of three types: observables (what is measured), models (laws and mathematical structures, each annotated with algebraic properties such as commutativity and associativity) and states (the mathematical form of a system's state). Directed hyperedges, called routes, record which nodes are needed together (AND) to obtain another node; several routes into one node are alternatives (OR). A node appears at the first paragraph that names it and a route at the paragraph that describes it, so the network at any reading position is a sub-network of the final one. The latest version covers \vThreeSections{} sections and \vThreeParagraphs{} paragraphs with \vThreeNodes{} nodes and \vThreeRoutes{} routes. Each route is classified as classical (\vThreeRClassical), quantum (\vThreeRQuantum), quantization (\vThreeRQuantization), classical limit (\vThreeRLimit) or failed prediction (\vThreeRFailed). We release five versions behind a version switcher with a side-by-side comparison view, document what changed between them, and report properties of the curated network: \vThreeRoutesModelState{} of the \vThreeWorking{} working routes combine a model with a state; the five most used inputs are all states; every failed prediction is followed by a working route into the same node within three paragraphs; all classical-limit routes end in state nodes; and Planck's constant is the only observable with no route into it. The project's stated aims are to make research-idea generation automatic, reviewing easy, and a field visible through its review.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+A physical theory can be described by three kinds of thing: what it lets us measure, the laws and mathematical structures it uses, and the mathematical form it gives to the state of a system. The Great Epistemic Network project writes fields in this form, as typed networks whose links say which ingredients are needed to obtain which result~\cite{gen_gpt,gen_qrt}. The project has three explicit aims.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Automate research-idea generation.} Once the claims of a field are typed nodes and routes, its gaps can be listed by a program: nodes reached by a single route, nodes nothing derives, failed predictions, pairs of nodes that no route connects. Each gap is a candidate question.
+\item \emph{Make reviewing easy.} Every node and route has a stable identifier, a written description and a source, so a reviewer can name the exact claim they dispute. Versions are kept, so every change can be traced.
+\item \emph{Make a field visible through its review.} The review is itself a graph that a reader can explore, and the graph shows at a glance which parts of the field depend on which.
+\end{enumerate}
+
+The earlier releases concern open questions in quantum foundations~\cite{gen_gpt} and quantum resource theories~\cite{gen_qrt}, where much of the value lies in the gaps. Here we take a settled theory with a well-documented history: classical electromagnetism and its passage to quantum electrodynamics (QED). Two features make it a useful test of the representation. The order in which the ideas appeared is known, so the network can be indexed by time; and the end point is settled, so the content can be checked against standard references~\cite{whittaker1951,darrigol2000,jackson1999,pais1986,schweber1994,weinberg1995}.
+
+\paragraph{Contributions.}
+\begin{enumerate}[label=\arabic*.]
+\item A schema with three node types and routes that are directed hyperedges, read as AND within a route and OR across routes; every node and every input of every route carries a written description (Sec.~\ref{sec:schema}).
+\item A rule that couples the network to a text: a node appears at its first mention and a route at the paragraph that describes it. The visible networks form a filtration indexed by reading position (Sec.~\ref{sec:growth}).
+\item A data set: a \vThreeSections-section historical note of \vThreeParagraphs{} paragraphs with a network of \vThreeNodes{} nodes and \vThreeRoutes{} routes, released as JSON together with every description shown to readers (Sec.~\ref{sec:note}, App.~\ref{app:schema}).
+\item A classification of routes at the classical--quantum boundary, and structural observations on the curated network (Sec.~\ref{sec:observations}).
+\item Five released versions with a version switcher, a comparison view and differences computed from the data, including the corrections found while preparing this paper (Secs.~\ref{sec:versions} and~\ref{sec:software}).
+\end{enumerate}
+
+\paragraph{What is not claimed.} The paper contains no new physics. The note is a short synthesis based on standard sources and simplifies a complicated history. The network is curated by hand and reflects choices of granularity; its structural properties are properties of this curation, not theorems about electromagnetism. The site, data and code are available at~\cite{this_repo}.
+
+\section{The network schema}
+\label{sec:schema}
+
+\subsection{Nodes}
+
+\begin{definition}[Node types]
+An \emph{observable} is a quantity obtained by measurement, either directly (charge, position, force) or by combining other observables, such as the field value $\mathbf{E}=\lim_{q\to0}\mathbf{F}/q$; the latter are marked \emph{derived}. A \emph{model} is a law or a mathematical structure used to compute, listed with its properties. A \emph{state} is the mathematical form of a system's state, listed with its structure.
+\end{definition}
+
+The property lists make algebraic structure explicit. The cross product is recorded as bilinear, anticommutative and non-associative, satisfying the Jacobi identity; gauge transformations of electromagnetism compose commutatively; Lorentz boosts do not commute; the exterior derivative satisfies $d\circ d=0$. State structures range from a point of $\mathbb{R}^{3N}$ with charge labels, through an equivalence class of potentials in $C^\infty(\mathbb{R}^3)/\mathbb{R}$ and the cotangent bundle with symplectic form $\omega=dp\wedge dx$, to a unit ray in a Hilbert space and Fock space. In the latest version there are \vThreeObs{} observables (\vThreeDerivedObs{} of them derived), \vThreeModels{} models and \vThreeStates{} states; \vThreeQuantum{} of the \vThreeNodes{} nodes are marked quantum (\vThreeQObs{} observables, \vThreeQModels{} models, \vThreeQStates{} states).
+
+\subsection{Routes}
+
+\begin{definition}[Route]
+A route $r$ consists of a non-empty set of inputs $\In(r)\subseteq V$, a target $\tgt(r)\in V\setminus\In(r)$, a description (usually the formula that connects them) and, for each input $u\in\In(r)$, a sentence describing the role of $u$. The inputs of a route are needed together (AND). Routes with the same target are alternatives (OR): any one of them suffices, and where several apply they must agree.
+\end{definition}
+
+Of the \vThreeRoutes{} routes, \vThreeAND{} have two or more inputs and \vThreeSingle{} have one; the mean number of inputs is \vThreeMeanInputs.
+
+\begin{remark}[Logical reading]
+A route is the propositional Horn clause $\bigwedge_{u\in\In(r)}u\Rightarrow \tgt(r)$, and the network is a directed hypergraph in which every hyperarc has a single head~\cite{gallo1993}, equivalently an AND/OR graph~\cite{nilsson1980,martelli1978}. For a set $A$ of nodes taken as available, the set of nodes reachable from $A$ is the least fixed point of forward chaining over the routes, computable in time linear in the total size of the routes~\cite{dowling1984}. Cycles are allowed: the force on a charge feeds the definition of the field value, and the field value feeds the Lorentz force law. We use this logic for bookkeeping and display, not as a proof system. A route records that the text obtains $\tgt(r)$ from $\In(r)$, whether by definition, computation, measurement, a consistency argument or a limit, without encoding the derivation itself (Sec.~\ref{sec:limits}).
+\end{remark}
+
+\subsection{Two drawings of the same logic}
+\label{sec:drawings}
+
+The logic can be drawn in two ways (Fig.~\ref{fig:encodings}). In the \emph{gate drawing} every route becomes an AND node joined to its inputs, and every node with two or more routes receives an OR node that collects them. In the \emph{edge drawing} there are no logic nodes: the inputs of a route are drawn as curves that meet at a junction point, a short stem joins the junction to the target, and the colour of the stem shows whether the target has alternatives.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  obs/.style={circle,draw=obsc,fill=obsc!14,line width=0.8pt,minimum size=7.2mm,inner sep=0pt},
+  mod/.style={rectangle,rounded corners=1.5pt,draw=modc,fill=modc!14,line width=0.8pt,minimum width=8mm,minimum height=6mm,inner sep=1pt},
+  sta/.style={regular polygon,regular polygon sides=6,draw=stac,fill=stac!14,line width=0.8pt,minimum size=9mm,inner sep=0pt},
+  gate/.style={rectangle,rounded corners=3pt,draw,line width=0.7pt,font=\scriptsize\sffamily,inner sep=1.6pt,fill=white},
+  e/.style={-{Stealth[length=1.6mm]},line width=0.6pt},
+  lab/.style={font=\scriptsize,text=black!70}]
+  % (a) gate drawing
+  \node[sta] (p1) at (0,1.5) {$[\varphi]$};
+  \node[obs] (x1) at (0,0.35) {$x$};
+  \node[sta] (E1) at (0,-0.85) {$\mathbf{E}(\cdot)$};
+  \node[mod] (l1) at (0,-2.0) {$\int\!dl$};
+  \node[gate,draw=black] (a1) at (2.0,1.0) {AND};
+  \node[gate,draw=black] (a2) at (2.0,-0.9) {AND};
+  \node[gate,draw=orc,text=orc] (o1) at (3.3,0.05) {OR};
+  \node[obs] (V1) at (4.6,0.05) {$\Delta V$};
+  \draw[e,stac] (p1) -- (a1); \draw[e,obsc] (x1) -- (a1);
+  \draw[e,obsc] (x1) -- (a2); \draw[e,stac] (E1) -- (a2); \draw[e,modc] (l1) -- (a2);
+  \draw[e] (a1) -- (o1); \draw[e] (a2) -- (o1); \draw[e,orc] (o1) -- (V1);
+  \node[lab,anchor=north] at (2.3,-2.55) {(a) gate drawing (v1.0)};
+  % (b) edge drawing
+  \begin{scope}[xshift=7cm]
+  \node[sta] (p2) at (0,1.5) {$[\varphi]$};
+  \node[obs] (x2) at (0,0.35) {$x$};
+  \node[sta] (E2) at (0,-0.85) {$\mathbf{E}(\cdot)$};
+  \node[mod] (l2) at (0,-2.0) {$\int\!dl$};
+  \node[obs] (V2) at (4.0,0.05) {$\Delta V$};
+  \coordinate (j1) at (2.45,0.75); \coordinate (j2) at (2.45,-0.65);
+  \draw[andc,line width=0.8pt] (p2) to[out=0,in=165] (j1); \draw[andc,line width=0.8pt] (x2) to[out=0,in=195] (j1);
+  \draw[andc,line width=0.8pt] (x2) to[out=0,in=160] (j2); \draw[andc,line width=0.8pt] (E2) to[out=0,in=180] (j2); \draw[andc,line width=0.8pt] (l2) to[out=0,in=200] (j2);
+  \fill[andc] (j1) circle (1.6pt); \fill[andc] (j2) circle (1.6pt);
+  \draw[e,orc,line width=1.1pt] (j1) -- (V2); \draw[e,orc,line width=1.1pt] (j2) -- (V2);
+  \node[lab,anchor=north] at (2.0,-2.55) {(b) edge drawing (v1.1 onward)};
+  \end{scope}
+\end{tikzpicture}
+\caption{The two routes into the voltage $\Delta V$ in both drawings. Route 1: the difference of potential values at two positions, from the potential $[\varphi]$ (a state) and the endpoints $x$ (an observable). Route 2: the line integral of the field, from the field $\mathbf{E}(\cdot)$ (a state), the line integral (a model) and the endpoints. The gate drawing uses three logic nodes and eight edges; the edge drawing uses five input curves, two junctions and two magenta stems, which mark the routes as alternatives.}
+\label{fig:encodings}
+\end{figure}
+
+\begin{proposition}[Size of the two drawings]
+\label{prop:size}
+Let $R$ be the visible routes over the visible nodes $V$, let $I=\sum_{r\in R}|\In(r)|$, let $R_2$ be the number of routes with at least two inputs, and let $N_{\mathrm{OR}}$ be the number of nodes that are the target of at least two routes. The gate drawing has $|V|+|R|+N_{\mathrm{OR}}$ nodes and $I+|R|+N_{\mathrm{OR}}$ edges. The edge drawing has $|V|$ nodes, $I+R_2$ curve segments and $R_2$ junctions. Each drawing determines the routes uniquely.
+\end{proposition}
+\begin{proof}
+In the gate drawing each route contributes one AND node, $|\In(r)|$ input edges and one output edge (to an OR node or directly to the target), and each OR node contributes one edge to its target. In the edge drawing each route contributes $|\In(r)|$ curves, plus a stem when $|\In(r)|\ge2$; a single-input route is one arrow. Reading the routes back is immediate in both cases: an AND node or a junction with its incoming curves gives $\In(r)$, and following its output (through the OR node if there is one) gives $\tgt(r)$.
+\end{proof}
+
+For the concept-note network of versions v1.0 and v1.1 at its last stage, $|V|=\vOneNodes$, $|R|=\vOneRoutes$, $N_{\mathrm{OR}}=\vOneORtargets$ and $R_2=\vOneJunctions$. The gate drawing therefore has \vOneElements{} nodes and \vOneEdgesDistinct{} edges, while the edge drawing has \vOneNodes{} nodes, \vOneSegments{} curve segments and \vOneJunctions{} junctions. The logic nodes outnumber the physics nodes (\vOneGates{} against \vOneNodes), which is why the edge drawing replaced the gate drawing (Sec.~\ref{sec:versions}).
+
+\section{Coupling the network to a text}
+\label{sec:growth}
+
+The note is a sequence of paragraphs $p_0,\dots,p_{P-1}$ grouped into sections. Two kinds of mark-up tie it to the network. A \emph{mention} links a phrase to a node; the reader sees it as a coloured term that can be selected. A \emph{marker} states that a paragraph describes a route; it is invisible to the reader.
+
+\begin{definition}[Appearance]
+The appearance of a node is $s(v)=\min\{k: p_k \text{ mentions } v\}$. The appearance of a route is
+\begin{equation}
+s(r)=\max\Bigl(s(\tgt(r)),\ \max_{u\in\In(r)} s(u),\ m(r)\Bigr),
+\label{eq:appearance}
+\end{equation}
+where $m(r)$ is the first paragraph carrying a marker for $r$, or $-\infty$ if there is none. The network at reading position $k$ is $(V_k,R_k)$ with $V_k=\{v: s(v)\le k\}$ and $R_k=\{r: s(r)\le k\}$.
+\end{definition}
+
+\begin{proposition}[Filtration]
+\label{prop:filtration}
+For every $k$: $V_k\subseteq V_{k+1}$, $R_k\subseteq R_{k+1}$, and every route in $R_k$ has all its inputs and its target in $V_k$. If every node is mentioned, $(V_{P-1},R_{P-1})=(V,R)$.
+\end{proposition}
+\begin{proof}
+Monotonicity follows from the definition of $V_k$ and $R_k$ as sublevel sets. By Eq.~\eqref{eq:appearance}, $s(r)\ge s(u)$ for every endpoint $u$ of $r$, so $r\in R_k$ implies $u\in V_k$. If every node is mentioned, every $s(v)$ and therefore every $s(r)$ is finite and at most $P-1$.
+\end{proof}
+
+Proposition~\ref{prop:filtration} is what makes the reading experience consistent: scrolling backwards shows exactly the network that existed at the earlier paragraph, and no route is ever drawn to a node that is not yet visible. In the latest version all \vThreeNodes{} nodes are mentioned and \vThreeMarked{} of the \vThreeRoutes{} routes carry a marker; the others appear when their last endpoint is first mentioned. The maximum in Eq.~\eqref{eq:appearance} can delay a marked route: when a paragraph describes a route whose input is first named in the next paragraph, the route appears one paragraph late. This happens for \vThreeLag{} routes (the Biot--Savart integral, the retarded potentials and naive perturbation theory), each by one paragraph.
+
+\section{The historical note}
+\label{sec:note}
+
+The note has two parts (Table~\ref{tab:sections}). Part~I, in \vTwoSections{} sections, runs from amber and the lodestone to the Aharonov--Bohm effect and ends with electromagnetism as a $U(1)$ gauge theory on a fibre bundle~\cite{wuyang1975,frankel2011}. Part~II, in eight sections and \vThreePartTwoParas{} paragraphs, runs from blackbody radiation to QED as a gauge theory. Figure~\ref{fig:reader} shows the reader at the start of quantum mechanics.
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{Sections of the note, with the number of nodes they introduce (quantum nodes in brackets), the routes that appear in them, and how many of those routes lead into nodes introduced in an earlier section. The rule separates Part~I from Part~II.}
+\label{tab:sections}
+\begin{tabularx}{\textwidth}{@{}rXlrrr@{}}
+\toprule
+& Section & Years & Nodes & Routes & Into earlier \\
+\midrule
+\inputtable{tab_sections.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/reader_v31_sec17.png}
+\caption{The reader of v3.1 at section~17. The paragraph at the reading line (marked by the bar on its left) introduces the canonical commutator and the operator algebra; the coloured terms are node mentions. On the right the network follows the reading position; below the dashed line marked ``Planck, 1900'' lie the quantum nodes, ringed in vermilion, and the first gradient edges that join classical inputs to quantum targets.}
+\label{fig:reader}
+\end{figure}
+
+\paragraph{Sources.} Part~I follows standard histories and textbooks~\cite{heilbron1979,whittaker1951,darrigol2000,hunt1991,jacksonokun2001,jackson1999}; Part~II follows~\cite{jammer1966,pais1986,schweber1994,kragh1999,weinberg1995}. Appendix~\ref{app:sources} lists the primary sources for each section. A few modern tools appear before their historical dates because the earlier sections need them: the delta function, vector notation, the Poincar\'e lemma and differential forms. The text flags each of these.
+
+\paragraph{Corrections found while preparing this paper.} We checked the note against its sources and against its own network. Five statements in v3.0 were wrong, unsupported or inconsistent with the graph, and v3.1 corrects them; the network itself is unchanged, which we verified by comparing the node and route data of the two versions.
+\begin{enumerate}[label=(\alph*)]
+\item Lamb and Retherford reported that the $2^2S_{1/2}$ level lies above $2^2P_{1/2}$ by about 1000~Mc/s~\cite{lambretherford1947}. Version~3.0 attributed to them the value of about 1058~MHz, which comes from later, more precise measurements.
+\item Riemann's 1858 work on the propagation of electrical action was a paper presented to the G\"ottingen academy, withdrawn, and published in 1867~\cite{wong2010}; v3.0 called it a lecture.
+\item Gray's 1729 line was hemp packthread suspended on silk~\cite{gray1731}; v3.0 called it a damp thread.
+\item Version~3.0 credited Gauss and Green with computing the work needed to assemble a charge distribution. We could not confirm the attribution, so v3.1 states the result without it.
+\item The description of the speed of light said that two independent routes lead to it, but the network contains only one, the prediction from the couplings and Maxwell's equations. The description now says so (see also Sec.~\ref{sec:aims}).
+\end{enumerate}
+Version~2.0 still contains items (b)--(e) in its Part~I, because earlier versions are kept as published.
+
+\section{Structural observations}
+\label{sec:observations}
+
+All statements in this section are properties of the curated network of v3.1, computed by the scripts in the repository~\cite{this_repo}.
+
+\subsection{Growth}
+
+Figure~\ref{fig:growth} shows the network as a function of reading position. Part~I introduces \vTwoNodes{} nodes and \vTwoRoutes{} routes, Part~II \dTwoThreeNodes{} nodes and \dTwoThreeRoutes{} routes. All \vThreeRClassical{} classical routes appear in Part~I; Part~II adds only quantum, quantization, classical-limit and failed routes. The number of nodes with two or more working routes rises in steps to \vTwoOR{} at the end of Part~I, mostly where a later formulation re-derives earlier results: the sections on Maxwell and on geometry add four and five routes into nodes introduced earlier (Table~\ref{tab:sections}). Part~II raises the count to \vThreeOR.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/growth.pdf}
+\caption{Growth of the v3.1 network with reading position. Top: nodes introduced, by type, and the number of quantum nodes. Middle: routes by kind. Bottom: nodes with two or more working routes. Vertical lines mark the first paragraph of each section; the shaded region is Part~II.}
+\label{fig:growth}
+\end{figure}
+
+\subsection{Primitive nodes, hubs and end points}
+
+A node is \emph{primitive} if no working route leads into it. In v3.1, \vThreePrimitives{} nodes are primitive: \vThreePrimModels{} models, two states (the point-charge configuration and the boundary values) and one observable, Planck's constant. In v2.0, which ends with Part~I, \vTwoPrimitives{} nodes are primitive: \vTwoPrimModels{} models, the same two states and no observable. In this curation the models therefore act as axioms and the only underived states are the data that specify a problem. Forward chaining over the working routes from the primitive nodes reaches all \vThreeReached{} nodes, so every observable other than $\hbar$ is obtained from these axioms and data. Of the remaining nodes, \vThreeSingleRoute{} have exactly one working route and \vThreeOR{} have two or more; the force on a charge has \vThreeMaxRoutes{} (the Coulomb sum, the force on a current element, the Maxwell stress tensor, the Lorentz force law and the Euler--Lagrange equation for a charge).
+
+The five inputs used by the most routes are all states: the gauge class of potentials (9 routes), the charge density (8), the dynamical field state (8), the Hilbert-space state (8) and the particle state of motion (7). At the other end, \vThreeUnused{} nodes are used by no working route, and \vThreeUnusedObs{} of them are observables (the exception is the equipartition theorem, which feeds only a failed route). The schema was built on the premise that models act on states to produce observables, and the curated network bears this out: \vThreeRoutesModelState{} of the \vThreeWorking{} working routes have at least one model and at least one state among their inputs, \vThreeRoutesModel{} have a model, and \vThreeObsModelState{} of the \vThreeObsTargets{} working routes into observables combine a model with a state. Since the curation followed the premise, these numbers describe the curation as much as the physics.
+
+Routes often reach far back. Measured from the section in which a route appears to the section that introduced its oldest input, the mean distance is \vThreeLookMean{} sections and the maximum \vThreeLookMax; \vThreeLookShare\,\% of the routes reach back five sections or more (in v2.0 the mean is \vTwoLookMean). The Coulomb law of section~3, for example, is an input to Bohr's quantization, to the hydrogen levels of the Schr\"odinger equation and to the fine structure of the Dirac equation.
+
+\subsection{The classical--quantum boundary}
+
+Every route is classified by the eras of its endpoints. It is \emph{classical} or \emph{quantum} if target and inputs share an era, a \emph{quantization} route if the target is quantum and at least one input is classical, a \emph{classical-limit} route if the target is classical and at least one input is quantum, and \emph{failed} if it records a prediction that disagrees with experiment. In the reader, classical routes are blue (AND) and magenta (OR), quantum routes vermilion and gold, the two crossing kinds are drawn as colour gradients, and failed routes are broken grey lines marked with a cross (Fig.~\ref{fig:whole}).
+
+Table~\ref{tab:crossing} lists the crossing routes. The \vThreeRQuantization{} quantization routes are fed by \vThreeFeeders{} distinct classical nodes (\vThreeFeedObs{} observables, \vThreeFeedModels{} models, \vThreeFeedStates{} states); the radiation modes and the Coulomb law feed three each. All three classical-limit routes end in state nodes: Ehrenfest's theorem~\cite{ehrenfest1927} and the stationary-phase limit of the path integral~\cite{feynman1948} return the particle state of motion, and coherent states~\cite{glauber1963} return the dynamical field state. The property lists show what the central quantization route, Dirac's rule $\{A,B\}\mapsto[\hat A,\hat B]/i\hbar$~\cite{dirac1925}, keeps and changes: the Poisson bracket and the commutator are both listed as bilinear, antisymmetric and satisfying the Jacobi identity, and the commutator adds $[\hat x,\hat p]=i\hbar$ and non-commutativity of the product.
+
+\begin{table}[p]
+\centering
+\small
+\caption{Routes that cross the classical--quantum boundary, by section: quantization routes (above the rule) and classical-limit routes (below).}
+\label{tab:crossing}
+\begin{tabularx}{\textwidth}{@{}r>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+& Route & Classical inputs & Quantum inputs & Target \\
+\midrule
+\inputtable{tab_crossing.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:failures} lists the \vThreeRFailed{} failed routes: three classical predictions (the Rayleigh--Jeans law~\cite{rayleigh1900}, the classical wave picture of the photoelectric effect, and the radiative collapse of the classical atom implied by Larmor's formula~\cite{larmor1897}) and three predictions of the quantum theory before renormalization (the divergent self-energy of naive perturbation theory~\cite{oppenheimer1930,weisskopf1939}, and the Dirac equation's values for the Lamb shift and the magnetic moment~\cite{dirac1928}). Each failed route is followed by a working route into the same node, at most three paragraphs later, and no target of a failed route had a working route before it. A history written from the present resolves every failure it records; for a field still developing, the unresolved failures are part of the gap census.
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{Failed predictions and the first working route into the same node. ``Lag'' counts paragraphs.}
+\label{tab:failures}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.0cm}r>{\raggedright\arraybackslash}X rr@{}}
+\toprule
+Failed route & Target & Sect. & Replaced by & Sect. & Lag \\
+\midrule
+\inputtable{tab_failures.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/whole_v31_emphasis.png}
+\caption{The whole v3.1 network with ``Emphasize quantum'' switched on, which fades routes that are classical at both ends. Columns hold models, states and observables; rows follow the sections, and the dashed line separates Part~I from Part~II. Gradient edges cross from classical inputs to quantum targets (quantization) and back (classical limit); broken grey routes are failed predictions.}
+\label{fig:whole}
+\end{figure}
+
+\section{Versions}
+\label{sec:versions}
+
+Five versions are released (Table~\ref{tab:versions}). Each is frozen at its own address; the address \texttt{latest/} opens the newest, and earlier versions show a notice that links to it. Differences between versions are computed from the data, not described by hand.
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{Released versions. ``Units'' are stages for v1.x and sections for later versions.}
+\label{tab:versions}
+\begin{tabularx}{\textwidth}{@{}lllrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Version & Name & Time axis & Units & Nodes & Routes & Change \\
+\midrule
+\inputtable{tab_versions.tex}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{v1.0, gate-node network.} An eight-stage concept note, from electrostatics to the covariant and geometric form, with \vOneNodes{} nodes (\vOneObs{} observables, \vOneModels{} models, \vOneStates{} states) and the logic drawn as \vOneANDg{} AND gates and \vOneORg{} OR gates. Each press of \emph{Next stage} adds the nodes, gates and edges of the next part of the note. Two properties of this version are documented rather than fixed. First, the page adds each link from an AND gate to an OR gate twice, once as the gate's output and once as the OR gate's input; the copies overlap exactly, so the drawing is correct, but the edge counter reads \vOneEdgesCounter{} at the last stage where Proposition~\ref{prop:size} gives \vOneEdgesDistinct{} distinct edges. Second, an OR gate appears together with the first of its routes, before any alternative exists; at intermediate stages up to \vOneAnticipatoryMax{} OR gates collect a single visible route.
+
+\paragraph{v1.1, coloured logic edges.} The same note, stages, nodes and routes, drawn with the edge drawing of Sec.~\ref{sec:drawings}; models change from indigo to violet so that they cannot be confused with blue edges, and edges no longer take the colour of the node they leave. A route is drawn as an alternative only once a second route into its target is visible. At stage~4, for example, the gate drawing shows \vOneFourNodes{} nodes, \vOneFourGates{} gates and \vOneFourEdgesDistinct{} distinct edges (the counter of v1.0 reads \vOneFourEdgesCounter), and the edge drawing shows \vOneFourNodes{} nodes, \vOneFourSegments{} curve segments and \vOneFourJunctions{} junctions (Fig.~\ref{fig:stage4}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.495\textwidth]{figures/stage4_v10.png}\hfill
+\includegraphics[width=0.495\textwidth]{figures/stage4_v11.png}
+\caption{Stage~4 of the concept note in v1.0 (left, gate drawing) and v1.1 (right, edge drawing). The nodes and routes are identical.}
+\label{fig:stage4}
+\end{figure}
+
+\paragraph{v2.0, historical reader.} The concept note is replaced by the \vTwoSections-section history of Part~I in \vTwoParagraphs{} paragraphs, and time is indexed by paragraph with the rule of Sec.~\ref{sec:growth}. The content changes are \dOneTwoNodes{} added nodes (additivity and conservation of charge, resistance, Ohm's law), \dOneTwoRoutes{} added routes (the force on a current element, resistance from voltage and current, the local Ohm's law, Minkowski's field tensor, and the Lorentz invariants by contraction), \dOneTwoRewired{} routes with changed inputs and \dOneTwoRelabelled{} renamed nodes. The reader links every mention to its node and lists, for each node, every paragraph that discusses it.
+
+\paragraph{v3.0, Maxwell to QED.} Part~II adds eight sections, \dTwoThreeNodes{} nodes and \dTwoThreeRoutes{} routes; no node or route of v2.0 is removed, renamed or rewired, so v3.0 extends v2.0. It introduces the era colouring of Sec.~\ref{sec:observations}, the split of the canvas at Planck's constant, and the controls \emph{Emphasize quantum}, \emph{Follow} and \emph{Whole network}.
+
+\paragraph{v3.1, corrections.} The five text corrections listed in Sec.~\ref{sec:note}, in \dThreeOneParas{} paragraphs and \dThreeOneDescr{} node descriptions. The structure is identical to v3.0.
+
+\section{Software and site}
+\label{sec:software}
+
+Each version is a single HTML page that uses D3~\cite{bostock2011} and a force simulation in the spirit of force-directed placement~\cite{fruchterman1991}. Anchoring forces hold each node in the column of its type and in the row of the section that introduces it, and the rows of Part~II are shifted down to leave a band for the boundary. Link forces are weakened for routes that span more than three sections, so that long-range routes do not collapse the rows. Edges are quadratic B\'ezier curves; the junction of an AND route is placed between the target and the centroid of its inputs, parallel alternatives into the same node are offset, and gradient strokes for crossing routes are recomputed as the nodes move.
+
+The reading position is the last paragraph whose top lies above a reading line, at 38\,\% of the height of the text pane on wide screens and at 30\,\% of the space below the pinned network on phones. When the visible network changes, the simulation restarts and the view refits; \emph{Follow} frames the last five sections, \emph{Whole network} frames everything. Selecting a node opens a card with its description, structure or properties, the routes that reach it so far (and how many appear later), the nodes it feeds and every paragraph that mentions it.
+
+The site~\cite{this_repo} has a landing page with the version history, a version switcher on every page driven by one manifest, a comparison page that shows any two versions side by side, and the data of every version. Scripts in the repository extract the data from the pages, compute every statistic quoted here, generate the tables and figures of this paper, and check the bibliography against Crossref; all 69 entries with a DOI match on title, first author, year, volume and first page.
+
+\section{The aims in this release}
+\label{sec:aims}
+
+\paragraph{Idea generation.} The gap census of v3.1 lists \vThreeSingleRoute{} nodes with a single working route, \vThreePrimitives{} primitive nodes, \vThreeRFailed{} failed predictions (all resolved) and \vThreeLag{} delayed routes. For settled physics most entries point to curation rather than research. The census also exposed a limitation of the schema. A measured observable with no route into it is primitive, but once a route appears, the measurement is no longer represented: the speed of light is measured in the note and also predicted from the couplings and Maxwell's equations, yet only the prediction is a route (item (e) of Sec.~\ref{sec:note}). The couplings $\varepsilon_0,\mu_0$, by contrast, have a route from force measurements, while Planck's constant has none, although the note's own sources include determinations of $h$ from blackbody data~\cite{planck1901} and from the photoelectric effect~\cite{millikan1916}. Explicit measurement routes, with the experiment as an input, would treat these three cases alike.
+
+\paragraph{Reviewing.} The corrections of v3.1 were found by checking paragraphs against sources, located by paragraph identifier, and confirmed by a structural comparison of the two versions. The same process applies to any disputed node or route: name its identifier, state the source, and publish a new version.
+
+\paragraph{Visualization.} The reader shows the field at any point of its history (Fig.~\ref{fig:reader}), the growth curves summarize it (Fig.~\ref{fig:growth}), and the whole network shows the classical--quantum boundary as structure (Fig.~\ref{fig:whole}).
+
+\section{Limitations}
+\label{sec:limits}
+
+\begin{itemize}
+\item \emph{Curation.} Nodes and routes were chosen by hand, with AI assistance, at one level of granularity. Other choices would change the counts in Sec.~\ref{sec:observations}.
+\item \emph{Route semantics.} A route does not say whether it is a definition, a computation, a measurement, a consistency argument or a limit, and the agreement of alternatives is asserted, not checked. Typed routes and links to formal derivations would remove this ambiguity.
+\item \emph{Measurement.} As discussed in Sec.~\ref{sec:aims}, measurements appear only through primitive observables.
+\item \emph{History.} The note compresses complicated episodes, uses some modern tools anachronistically (flagged in the text), and omits much, for example Kramers' contribution to mass renormalization and Stueckelberg's work.
+\item \emph{Scope.} The network stops at QED as an abelian gauge theory; electroweak theory and the renormalization group are mentioned but not modelled.
+\item \emph{Layout.} The force simulation starts from random positions, so two views of the same network differ in detail, though not in structure.
+\end{itemize}
+
+\section{Conclusion}
+
+A typed network of observables, models and states, joined by AND routes with OR alternatives and tied paragraph by paragraph to a historical note, gives a precise and reviewable picture of how electromagnetism grew from Coulomb's law to QED. The construction is a filtration, so every reading position shows a consistent network; the data make every count reproducible; and the versions record how the representation and the content changed. Applying the same construction to fields whose history is still unfolding, and adding typed routes for measurements and derivations, are the natural next steps.
+
+\section*{Acknowledgements}
+This work was prepared with the assistance of Claude (Anthropic), which drafted text, code and figures under the author's direction. The author takes full responsibility for the content.
+
+\appendix
+
+\section{Data schema}
+\label{app:schema}
+
+Each version's network is published as JSON (schema identifier \texttt{gen-epistemic-network/1}). For the reading-indexed versions the file contains:
+\begin{itemize}
+\item \texttt{sections}: index, part, years, short and full title, first paragraph, key equations;
+\item \texttt{paragraphs}: index, section, plain text, the nodes it mentions, the routes it marks;
+\item \texttt{nodes}: identifier, type (\texttt{observable}, \texttt{model}, \texttt{state}), era (\texttt{classical}, \texttt{quantum}), symbol, label, whether derived, description, mathematical structure (states), properties (models), first paragraph, section, and every paragraph that mentions it;
+\item \texttt{routes}: identifier, target, inputs with their role descriptions, title, formula, logic (\texttt{AND} or \texttt{single}), whether failed, kind (\texttt{classical}, \texttt{quantum}, \texttt{quantization}, \texttt{classical\_limit}, \texttt{failed}), marker paragraph and appearance paragraph.
+\end{itemize}
+The concept-note file of v1.0 and v1.1 is indexed by stage and contains both the gates of v1.0 and the routes of v1.1. A separate file collects the statistics and the differences between versions.
+
+\section{Sources by section}
+\label{app:sources}
+
+\begin{small}
+\begin{longtable}{@{}rp{0.83\textwidth}@{}}
+\toprule
+& Principal sources \\
+\midrule
+\endhead
+1 & Histories of early electricity and magnetism~\cite{heilbron1979,whittaker1951}. \\
+2 & Gray's conduction experiments~\cite{gray1731}; Du Fay, the Leyden jar and Franklin~\cite{heilbron1979}. \\
+3 & Priestley, Cavendish and Coulomb~\cite{heilbron1979,whittaker1951}. \\
+4 & Lagrange's potential (1773) and Green's name for it (1828)~\cite{eom_potential}; Poisson, Gauss and Ostrogradsky~\cite{whittaker1951,darrigol2000}. \\
+5 & Volta, Ohm and Kirchhoff~\cite{whittaker1951,darrigol2000}. \\
+6 & {\O}rsted, Biot and Savart, Laplace and Amp\`ere~\cite{darrigol2000}. \\
+7 & Faraday's induction~\cite{faraday1832,darrigol2000}. \\
+8 & Neumann, Thomson, Weber and Kohlrausch; Fizeau and Foucault; Kirchhoff~\cite{darrigol2000,whittaker1951}. \\
+9 & Maxwell~\cite{maxwell1865,maxwell1873,darrigol2000,hunt1991}. \\
+10 & Riemann and Lorenz~\cite{lorenz1867,wong2010}; gauge freedom and the Lorenz and Coulomb conditions~\cite{jacksonokun2001}. \\
+11 & Poynting~\cite{poynting1884}; Heaviside and Hertz~\cite{hunt1991,darrigol2000}. \\
+12 & Lorentz, J. J. Thomson and Larmor~\cite{larmor1897,darrigol2000,whittaker1951}. \\
+13 & Lorentz, Poincar\'e, Einstein and Minkowski~\cite{einstein1905b,darrigol2000}. \\
+14 & Schwarzschild's action principle, Noether, Weyl, Fock and London~\cite{noether1918,weyl1929,jacksonokun2001}. \\
+15 & Differential forms and bundles~\cite{frankel2011,wuyang1975}; Dirac's monopole~\cite{dirac1931}; Yang and Mills~\cite{yangmills1954}; the Aharonov--Bohm effect~\cite{ehrenberg1949,aharonov1959,chambers1960,tonomura1986}. \\
+\midrule
+16 & Rayleigh~\cite{rayleigh1900}, Planck~\cite{planck1901}, Einstein~\cite{einstein1905a}, Millikan~\cite{millikan1916}, Compton~\cite{compton1923}, Lewis~\cite{lewis1926}, Bohr~\cite{bohr1913}; histories~\cite{pais1986,kragh1999}. \\
+17 & Heisenberg~\cite{heisenberg1925}, Born and Jordan~\cite{bornjordan1925}, Dirac~\cite{dirac1925}, Born, Heisenberg and Jordan~\cite{bhj1926}, Schr\"odinger~\cite{schrodinger1926}, Born~\cite{born1926}, Ehrenfest~\cite{ehrenfest1927}; history~\cite{jammer1966}. \\
+18 & Weyl~\cite{weyl1929}, Landau~\cite{landau1930}, von Klitzing, Dorda and Pepper~\cite{klitzing1980}, Aharonov and Bohm~\cite{aharonov1959}. \\
+19 & Gerlach and Stern~\cite{gerlach1922}, Dirac~\cite{dirac1928,dirac1931}, Anderson~\cite{anderson1933}. \\
+20 & Born, Heisenberg and Jordan~\cite{bhj1926}, Dirac~\cite{dirac1927}, Fock~\cite{fock1932}, Fermi~\cite{fermi1932}, Glauber~\cite{glauber1963}, Casimir~\cite{casimir1948}, Lamoreaux~\cite{lamoreaux1997}. \\
+21 & Heisenberg and Pauli~\cite{heisenbergpauli1929}, Jordan and Wigner~\cite{jordanwigner1928}, Sommerfeld~\cite{sommerfeld1916}, Klein and Nishina~\cite{kleinnishina1929}, Oppenheimer~\cite{oppenheimer1930}, Weisskopf~\cite{weisskopf1939}, Lamb and Retherford~\cite{lambretherford1947}, Kusch and Foley~\cite{kuschfoley1947,kuschfoley1948}. \\
+22 & Bethe~\cite{bethe1947}, Tomonaga~\cite{tomonaga1946}, Schwinger~\cite{schwinger1948}, Feynman~\cite{feynman1948,feynman1949}, Dyson~\cite{dyson1949}, Uehling~\cite{uehling1935}, Gell-Mann and Low~\cite{gellmannlow1954}; history~\cite{schweber1994}. \\
+23 & Ward~\cite{ward1950}, Takahashi~\cite{takahashi1957}, Yang and Mills~\cite{yangmills1954}; the electron's magnetic moment in theory~\cite{aoyama2019} and experiment~\cite{fan2023}; textbook~\cite{weinberg1995}. \\
+\bottomrule
+\end{longtable}
+\end{small}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

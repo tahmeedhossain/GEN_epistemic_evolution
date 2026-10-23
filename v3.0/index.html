@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en" data-gen-version="v3.0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>From Maxwell to QED: a history in a growing network (v3.0)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --bg:#ECEFF2; --paper:#F8F7F3; --panel:#FFFFFF; --ink:#1B232E; --muted:#5A6573; --line:#CBD2DA;
+  --obs:#A86C12; --model:#6D45B8; --state:#0D7F72; --and:#1F6CD0; --or:#C42A72;
+  --qand:#E0531A; --qor:#C98E00; --fail:#8D96A3; --qnode:#E0531A; --qtint:#FFF3EC;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --math:"STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A23; --paper:#161E28; --panel:#1C2632; --ink:#E4E9EE; --muted:#93A0AE; --line:#2D3947;
+    --obs:#E2A64A; --model:#B49AF0; --state:#41C3AF; --and:#5EA3F5; --or:#F06AA8;
+    --qand:#FF8A5B; --qor:#F2C14E; --fail:#7A8594; --qnode:#FF8A5B; --qtint:#2B211E;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121A23; --paper:#161E28; --panel:#1C2632; --ink:#E4E9EE; --muted:#93A0AE; --line:#2D3947;
+  --obs:#E2A64A; --model:#B49AF0; --state:#41C3AF; --and:#5EA3F5; --or:#F06AA8;
+    --qand:#FF8A5B; --qor:#F2C14E; --fail:#7A8594; --qnode:#FF8A5B; --qtint:#2B211E;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%; scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.45}
+button{font:inherit; color:inherit}
+button:focus-visible{outline:2px solid var(--and); outline-offset:2px}
+.app{display:flex; flex-direction:column; height:100%}
+header{display:flex; align-items:center; gap:10px 22px; padding:10px 18px; border-bottom:1px solid var(--line); background:var(--bg); flex-wrap:wrap}
+header h1{font-family:var(--serif); font-weight:600; font-size:1.2rem; margin:0; white-space:nowrap}
+.rail{display:flex; gap:3px; flex:1; min-width:0; overflow-x:auto; scrollbar-width:none; padding:2px}
+.rail::-webkit-scrollbar{display:none}
+.tick{flex:1 0 auto; min-width:44px; border:none; background:none; padding:4px 3px 2px; cursor:pointer; text-align:left; color:var(--muted); font-size:.68rem; line-height:1.2}
+.tick .bar{display:block; height:4px; border-radius:2px; background:var(--line); margin-bottom:4px}
+.tick.done .bar{background:color-mix(in srgb,var(--ink) 45%,transparent)}
+.tick.cur .bar{background:var(--and)}
+.tick.cur{color:var(--ink); font-weight:600}
+.hbtns{display:flex; gap:6px}
+.btn{font-size:.8rem; border:1px solid var(--line); background:var(--panel); padding:5px 10px; border-radius:7px; cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+main{flex:1; min-height:0; display:grid; grid-template-columns:minmax(360px,46%) 1fr}
+#reader{overflow-y:auto; background:var(--paper); border-right:1px solid var(--line); padding:28px clamp(18px,4vw,52px) 55vh}
+.intro{max-width:64ch; margin-bottom:36px}
+.intro h2{font-family:var(--serif); font-size:2rem; line-height:1.1; margin:0 0 12px; font-weight:600}
+.intro p{font-family:var(--serif); font-size:1.05rem; line-height:1.65; color:var(--muted); margin:0 0 10px}
+.secthead{margin:44px 0 12px; max-width:64ch}
+.secthead .yrs{font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600}
+.secthead h2{font-family:var(--serif); font-size:1.6rem; line-height:1.15; margin:4px 0 0; font-weight:600}
+.secthead .num{color:var(--muted); font-weight:400; margin-right:8px}
+p.para{font-family:var(--serif); font-size:1.08rem; line-height:1.72; max-width:64ch; margin:0 0 14px; padding-left:14px; margin-left:-17px; border-left:3px solid transparent; transition:border-color .25s}
+p.para.active{border-left-color:var(--and)}
+.term{border:none; background:color-mix(in srgb,var(--tc) 11%,transparent); border-bottom:2px solid var(--tc); padding:0 2px; border-radius:3px 3px 0 0; cursor:pointer; font-family:inherit; font-size:inherit; line-height:inherit}
+.term:hover{background:color-mix(in srgb,var(--tc) 24%,transparent)}
+.term.tO{--tc:var(--obs)} .term.tM{--tc:var(--model)} .term.tS{--tc:var(--state)}
+.eqs{font-family:var(--math); font-size:1.02rem; background:var(--bg); border-radius:8px; padding:10px 14px; margin:6px 0 10px; max-width:64ch; overflow-x:auto}
+.eqs div{padding:2px 0; white-space:nowrap}
+.endnote{font-family:var(--serif); color:var(--muted); max-width:64ch; margin-top:40px; font-style:italic}
+.canvas{position:relative; min-height:0; overflow:hidden; background:var(--bg)}
+#graph{width:100%; height:100%; display:block; touch-action:none; cursor:grab}
+.caption{position:absolute; left:10px; top:8px; max-width:calc(100% - 480px); pointer-events:none; background:color-mix(in srgb,var(--bg) 88%,transparent); padding:4px 8px; border-radius:8px; z-index:2}
+.caption .c1{font-family:var(--serif); font-size:1.15rem; font-weight:600}
+.caption .c2{font-size:.76rem; color:var(--muted)}
+.tools{position:absolute; right:12px; top:12px; z-index:3; display:flex; gap:6px; align-items:center}
+.tools label{font-size:.76rem; color:var(--muted); display:flex; gap:4px; align-items:center; background:color-mix(in srgb,var(--bg) 85%,transparent); padding:4px 6px; border-radius:6px}
+.empty-msg{position:absolute; inset:0; display:grid; place-items:center; text-align:center; padding:30px; color:var(--muted); font-family:var(--serif); font-size:1.1rem; pointer-events:none}
+.legend{position:absolute; left:12px; bottom:12px; background:color-mix(in srgb,var(--panel) 94%,transparent); border:1px solid var(--line); border-radius:9px; padding:8px 10px; font-size:.74rem; color:var(--muted); display:grid; grid-template-columns:auto 1fr; gap:2px 8px; align-items:center}
+.legend svg{display:block}
+.legend .filt{grid-column:1/-1; display:flex; gap:10px; border-top:1px solid var(--line); margin-top:4px; padding-top:5px; color:var(--ink)}
+.legend .filt label{display:flex; gap:4px; align-items:center; cursor:pointer}
+.legend.hide{display:none}
+#card{position:absolute; right:12px; top:52px; bottom:12px; width:min(360px, calc(100% - 24px)); background:var(--panel); border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,.12); display:none; flex-direction:column; z-index:10}
+#card.open{display:flex}
+#card .chead{display:flex; justify-content:flex-end; padding:6px 6px 0}
+#card .x{border:none; background:none; font-size:1.3rem; line-height:1; cursor:pointer; color:var(--muted); width:32px; height:32px; border-radius:6px}
+#card .x:hover{background:var(--bg)}
+#card .cbody{overflow-y:auto; padding:0 18px 18px}
+.badge{display:inline-block; font-size:.72rem; font-weight:600; padding:2px 8px; border-radius:999px; color:var(--panel)}
+.sym-big{font-family:var(--math); font-size:1.8rem; line-height:1; margin:8px 0 2px}
+#card h2{font-family:var(--serif); font-size:1.25rem; line-height:1.2; margin:4px 0 4px; font-weight:600}
+#card h3{font-size:.76rem; font-weight:600; color:var(--muted); margin:16px 0 6px; text-transform:uppercase; letter-spacing:.04em}
+.kv{font-size:.82rem; color:var(--muted)}
+.desc{font-family:var(--serif); font-size:1rem; line-height:1.55; margin:10px 0}
+.props{display:flex; flex-wrap:wrap; gap:4px}
+.prop{font-size:.76rem; border-radius:5px; padding:2px 7px; background:color-mix(in srgb,var(--model) 14%,transparent)}
+.mstruct{font-family:var(--math); background:color-mix(in srgb,var(--state) 12%,transparent); padding:6px 10px; border-radius:7px}
+.route{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:6px 0; background:var(--bg)}
+.route .rt{display:flex; gap:7px; align-items:center; font-weight:600; font-size:.85rem; cursor:pointer; background:none; border:none; padding:0; text-align:left}
+.route ul{margin:6px 0 0; padding-left:16px; font-size:.82rem}
+.route li{margin:3px 0}
+.route li span{color:var(--muted)}
+.lnk{background:none; border:none; padding:0; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:2px; cursor:pointer}
+.gl{display:inline-block; font-size:.64rem; font-weight:700; padding:1px 6px; border-radius:6px; border:1.5px solid; letter-spacing:.03em}
+.gl.AND{color:var(--and); border-color:var(--and)} .gl.OR{color:var(--or); border-color:var(--or)} .gl.ONE{color:var(--muted); border-color:var(--line)}
+.chips{display:flex; flex-wrap:wrap; gap:5px}
+.chip{font-size:.78rem; border:1px solid var(--line); background:var(--bg); padding:3px 8px 3px 6px; border-radius:6px; cursor:pointer; display:inline-flex; gap:6px; align-items:center; text-align:left}
+.chip:hover{border-color:var(--muted)}
+.chip .sw{width:9px; height:9px; border-radius:2px; flex:none}
+.hint{color:var(--muted); font-size:.82rem}
+.mention{display:block; width:100%; text-align:left; border:1px solid var(--line); background:var(--bg); border-radius:7px; padding:6px 9px; margin:4px 0; cursor:pointer; font-size:.8rem}
+.mention b{font-weight:600}
+.mention.future{opacity:.55}
+
+.parthead{max-width:64ch; margin:56px 0 0; padding:14px 0 10px; border-top:2px solid var(--ink); font-family:var(--serif); font-size:1.35rem; font-weight:600}
+.parthead span{display:block; font-family:var(--sans); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); margin-bottom:2px}
+.parthead.q{border-top-color:var(--qnode); color:var(--ink)}
+.parthead.q span{color:var(--qnode)}
+.intro + .parthead{margin-top:10px}
+.qsec .secthead .yrs{color:var(--qnode)}
+.qsec p.para.active{border-left-color:var(--qand)}
+.term.tq{box-shadow:inset 0 -2px 0 var(--tc), 0 0 0 1.5px color-mix(in srgb,var(--qnode) 55%,transparent); border-radius:4px}
+.qband{fill:color-mix(in srgb,var(--qnode) 6%,transparent)}
+.qline{stroke:var(--qnode); stroke-width:2; stroke-dasharray:10 6}
+.eralabel{font-size:12px; letter-spacing:.14em; font-weight:600; fill:var(--muted)}
+.eralabel.q{fill:var(--qnode)}
+.qlinelabel{font-family:var(--serif); font-style:italic; font-size:14px; fill:var(--qnode)}
+.qring{fill:none; stroke:var(--qnode); stroke-width:2.2}
+.failx{font-size:13px; font-weight:700; fill:var(--fail); cursor:pointer; paint-order:stroke; stroke:var(--bg); stroke-width:4px}
+.route-g.k-fail path.vis, .route-g.k-fail path.stem{opacity:.85}
+.route-g path.bridge{stroke-width:2.1; opacity:.85}
+.route-g.fresh path.bridge{stroke-width:3}
+.stagelabel.q{fill:color-mix(in srgb,var(--qnode) 70%,var(--muted))}
+.caption.q .c1{color:var(--qnode)}
+.badge.era.c{background:var(--and)} .badge.era.q{background:var(--qnode)}
+.kind{display:inline-block; font-size:.7rem; font-weight:600; padding:1px 7px; border-radius:5px; border:1px solid var(--line)}
+.kind.k-classical{color:var(--and)} .kind.k-quantum{color:var(--qand)} .kind.k-fail{color:var(--fail)}
+.kind.k-quantize{background:linear-gradient(90deg,color-mix(in srgb,var(--and) 18%,transparent),color-mix(in srgb,var(--qand) 18%,transparent))}
+.kind.k-limit{background:linear-gradient(90deg,color-mix(in srgb,var(--qand) 18%,transparent),color-mix(in srgb,var(--and) 18%,transparent))}
+.gl.FAIL{color:var(--fail); border-color:var(--fail); border-style:dashed}
+.route.failr{border-style:dashed; opacity:.9}
+.qchip{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--qnode) 60%,transparent)}
+.qmini{font-size:.66rem; color:var(--qnode); font-weight:600}
+.tick.qt .bar{background:color-mix(in srgb,var(--qnode) 25%,var(--line))}
+.tick.qt.done .bar{background:color-mix(in srgb,var(--qnode) 60%,transparent)}
+.tick.qt.cur .bar{background:var(--qnode)}
+.railsep{align-self:center; font-family:var(--math); color:var(--qnode); font-weight:700; padding:0 4px; flex:none}
+.lgsec{grid-column:1/-1; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; font-weight:600; color:var(--ink); margin-top:3px}
+.legend .pair{display:flex; gap:0}
+.legend .pair svg{width:15px}
+/* svg */
+.colhead{font-family:var(--serif); font-size:20px; font-weight:600; fill:var(--muted)}
+.colband{fill:color-mix(in srgb,var(--ink) 3.5%,transparent)}
+.stageline{stroke:var(--line); stroke-dasharray:3 5}
+.stagelabel{font-size:12px; fill:var(--muted)}
+.stagelabel.cur{fill:var(--ink); font-weight:600}
+.route-g path.vis{fill:none; stroke-width:1.3; opacity:.6}
+.route-g path.stem{fill:none; stroke-width:2; opacity:.85}
+.route-g path.hit{fill:none; stroke:transparent; stroke-width:11; cursor:pointer}
+.route-g .junction{cursor:pointer}
+.route-g.fresh path.vis{stroke-width:2.4; opacity:1}
+.route-g.fresh path.stem{stroke-width:3.2; opacity:1}
+.route-g.sel path.vis{stroke-width:2.6; opacity:1}
+.route-g.sel path.stem{stroke-width:3.4; opacity:1}
+.route-g path.selEdge{stroke-width:4.2 !important}
+.node{cursor:pointer; outline:none}
+.node:focus-visible .shape{stroke-width:3.5; stroke-dasharray:3 2}
+.node .lbl{font-size:11px; fill:var(--muted); paint-order:stroke; stroke:var(--bg); stroke-width:3.5px; stroke-linejoin:round; pointer-events:none}
+.node.curstage .lbl{fill:var(--ink); font-weight:600}
+.node .sym{font-family:var(--math); font-size:14px; fill:var(--ink); pointer-events:none}
+.node .halo{fill:none; stroke-width:5; opacity:0; transition:opacity .25s}
+.node.focus .halo{opacity:.55}
+.node.sel .shape{stroke-width:3.4}
+.dim{opacity:.12}
+.pulse{fill:none; stroke-width:2; animation:pulse 1.4s ease-out 1 forwards; pointer-events:none}
+@keyframes pulse{from{r:16; opacity:.9} to{r:46; opacity:0}}
+@media (prefers-reduced-motion: reduce){ .pulse{animation:none; opacity:0} p.para{transition:none} }
+@media (max-width: 900px){
+  .app{height:auto}
+  header{position:static}
+  header h1{font-size:1.05rem}
+  main{display:flex; flex-direction:column}
+  .rail{order:3; flex-basis:100%}
+  .canvas{order:-1; flex:none; position:sticky; top:0; height:46vh; z-index:5; border-bottom:1px solid var(--line)}
+  #reader{overflow:visible; border-right:none; padding:22px 18px 60vh}
+  .legend{display:none}
+  .legend.show{display:grid}
+  .caption{max-width:calc(100% - 80px)}
+  #whole{display:none}
+  .caption .c1{font-size:.92rem; background:color-mix(in srgb,var(--bg) 85%,transparent); border-radius:6px; padding:2px 6px; display:inline-block}
+  .caption .c2{display:none}
+  #card{position:fixed; top:auto; left:8px; right:8px; bottom:8px; width:auto; max-height:56vh; z-index:30}
+  .tools label{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Maxwell to QED</h1>
+  <nav class="rail" id="rail" aria-label="Sections"></nav>
+  <div class="hbtns">
+    <span id="gen-version"></span>
+    <button class="btn" id="keyBtn">Key</button>
+    <button class="btn" id="theme" aria-label="Toggle light or dark">Theme</button>
+  </div>
+</header>
+<main>
+  <article id="reader" aria-label="Historical note"></article>
+  <section class="canvas" aria-label="Network of the theory">
+    <svg id="graph"></svg>
+    <div class="caption"><div class="c1" id="cap1"></div><div class="c2" id="cap2"></div></div>
+    <div class="tools">
+      <label title="Fade classical-only routes so the quantum move stands out"><input type="checkbox" id="emph"> Emphasize quantum</label>
+      <label><input type="checkbox" id="autofit" checked> Follow</label>
+      <button class="btn" id="fit">Fit</button>
+      <button class="btn" id="whole">Whole network</button>
+    </div>
+    <div class="empty-msg" id="emptyMsg">The network starts when the note introduces its first measurable quantities.<br>Keep reading.</div>
+    <div class="legend" id="legend"></div>
+    <div id="card" role="dialog" aria-label="Details"><div class="chead"><button class="x" id="cardX" aria-label="Close">×</button></div><div class="cbody" id="cardBody"></div></div>
+  </section>
+</main>
+</div>
+<script>
+/* ===================== NOTE =====================
+   [[id|text]] links a node; the node first appears at the first paragraph that links it.
+   <<routeId>> marks the paragraph where a connection (route) is described; it appears there. */
+const STAGES = [
+{years:"c. 600 BCE – 1687", short:"Prelude", title:"Prelude: amber, lodestone and Newton's mechanics", paras:[
+`Two curiosities stood at the start. Rubbed amber, called elektron in Greek, attracts chaff and feathers, and the lodestone attracts iron. Greek tradition credits Thales of Miletus with noticing both around 600 BCE. By the eleventh century Chinese writers such as Shen Kuo described the magnetic compass, and in Europe it guided navigators from the twelfth century onward.`,
+`In De Magnete (1600) William Gilbert separated the two effects. With a pivoted needle, the versorium, he showed that many substances besides amber attract when rubbed, coined the Latin word electricus for them, and argued that the Earth itself is a great magnet. Electricity and magnetism entered the seventeenth century as distinct phenomena.`,
+`The mathematical frame came from mechanics. Newton's Principia (1687) describes a body by its [[r|position]] in Euclidean space and its [[traj|state of motion]], given by position together with [[v|velocity]]. [[ddt|Rates of change in time]] connect them, and a [[F|force]] is whatever changes velocity: m dv/dt = F<<g_newton>>. Forces from several sources combine by the [[vec|parallelogram rule]], already used by Simon Stevin in 1586. Newton's inverse-square law of gravity became the template that the electricians of the next century would imitate.`],
+ eqs:["m dv/dt = F,   dx/dt = v","F_total = F₁ + F₂ + …"]},
+
+{years:"1729 – 1747", short:"Two electricities", title:"Two kinds of electricity and the conservation of charge", paras:[
+`Stephen Gray showed in 1729 that the "electric virtue" could travel hundreds of feet along a damp thread but not along silk, the first clear distinction between conductors and insulators. In 1733 Charles Du Fay found two kinds of electrification, which he called vitreous and resinous: like kinds repel and unlike kinds attract.`,
+`In 1745 and 1746 Ewald von Kleist and Pieter van Musschenbroek independently found that a water-filled glass jar could store a startling amount of electricity. The Leyden jar made it possible to accumulate, carry and discharge electricity at will, and so made experiments repeatable.`,
+`Benjamin Franklin, in letters from 1747 onward, proposed a single electric fluid whose excess or deficit makes a body positive or negative. His central claim was that electrification only moves the fluid around: what one body gains, another loses. In modern terms, [[q|electric charge]] is a signed quantity that is [[addq|additive and conserved]]. Charging a Leyden jar does not create charge; it separates it.`],
+ eqs:["q_total = Σ qᵢ","Σ q is constant in an isolated system"]},
+
+{years:"1767 – 1785", short:"Inverse-square law", title:"The inverse-square law", paras:[
+`Joseph Priestley noticed in 1767 that no electric force acts on objects inside a charged hollow conductor. Newton had shown that a uniform shell exerts no gravitational force on bodies inside it, and only an inverse-square law has that property, so Priestley guessed that the electric force also falls off as 1/r². Henry Cavendish tested the idea around 1773 with concentric spheres and found the exponent to be 2 within about one part in fifty, but he never published; Maxwell edited his notes in 1879.`,
+`Charles-Augustin de Coulomb measured the force directly in 1785 with a torsion balance. The repulsion between two small charged spheres varies inversely as the square of their distance, and the same law holds between magnetic poles. The [[coul|Coulomb law]] gives the force between any two point charges.`,
+`For many charges one needs the whole [[pts|configuration]] of charges and their positions. The force on any one charge is the vector sum of the pairwise forces<<g_Fc>>, each pair acting as though the others were absent. This principle of [[sup|superposition]] is so natural that it was rarely stated, yet it is a strong physical claim: electrostatics is linear.`],
+ eqs:["F = k q₁q₂ r̂ / r²   (k = 1/4πε₀ in SI units)","Fᵢ = Σⱼ k qᵢqⱼ (xᵢ − xⱼ) / |xᵢ − xⱼ|³"]},
+
+{years:"1773 – 1839", short:"Potential theory", title:"Potential theory", paras:[
+`Coulomb's law said what happens between a pair. The mathematicians who had been studying Newtonian gravitation asked a different question: what is the force at each point of space due to a whole distribution of matter? Lagrange noticed in 1773 that the gravitational force is the gradient of a single scalar function. Laplace showed in the 1780s that this function satisfies ∇²V = 0 in empty space, and Poisson in 1813 added the source term inside matter, giving [[lap|Poisson's equation]].`,
+`Poisson brought these methods to electricity in 1812, treating charge as a continuous [[rho|density]] spread over the surfaces of conductors. Point charges and smooth densities were later put on one footing by the [[delta|delta function]] of Dirac (1927) and Laurent Schwartz's theory of distributions (1945), a modern convenience adopted here.`,
+`George Green, a self-taught miller from Nottingham, published his Essay in 1828. He named the scalar function the [[phi|potential]], proved the integral theorem now called Green's theorem, and introduced the Green's function for solving Poisson's equation with given [[bc|boundary values]] on conductors. Because only the potential's [[grad|gradient]] gives the force, the potential is fixed only up to an additive constant.`,
+`Mikhail Ostrogradsky (1826) and Carl Friedrich Gauss (1813, 1839) established the [[div|divergence theorem]], which turns a volume integral of sources into a surface integral of flux. For electricity it says that the [[PhiE|flux]] of force through a closed surface measures the charge enclosed<<g_gausslaw>>. Combined with [[sym|symmetry]], it gives the force of a charged sphere or wire without any integration.`,
+`These tools make it natural to speak of the [[E|electric force per unit charge]] at each point, and of the [[Efield|whole distribution]] of that force over space, obtained from the potential by a gradient and recovered from it by [[line|line integrals]] that do not depend on the path. Gauss and Green also computed the [[U|work needed to assemble]] a distribution of charge, a [[bil|quadratic form]] in the charges. For now the field is a calculating device: the forces themselves are still thought to act at a distance.`],
+ eqs:["E = −∇φ,   φ ~ φ + const","∇²φ = −ρ/ε₀","∮ E·dA = Q_enc/ε₀","U = ½∫ρφ dV"]},
+
+{years:"1791 – 1849", short:"Volta and Ohm", title:"Galvanic currents: Volta and Ohm", paras:[
+`Luigi Galvani's experiments on frog legs (1791) led Alessandro Volta to build the first battery, a pile of zinc and copper discs announced in 1800. For the first time electricity could flow steadily. Volta described the driving "tension" of the pile, our [[dV|voltage]], and had earlier related a conductor's charge to its tension through its [[C|capacity]], Q = CV.`,
+`A steady flow of charge is a [[I|current]], and its distribution through a conductor is the [[J|current density]]. Georg Simon Ohm found in 1827 that the current through a wire is proportional to the tension across it, which defines the wire's [[R|resistance]]. In local form, [[ohm|Ohm's law]] says the current density is proportional to the electric field.`,
+`Gustav Kirchhoff stated his circuit laws in 1845: the currents entering a junction sum to zero. Its local version is the [[cont|continuity equation]], which expresses Franklin's conservation of charge point by point. In 1849 Kirchhoff identified Ohm's tension with a difference of Green's electrostatic potential<<g_dV1>><<g_dV2>>, joining the theory of currents to the theory of static charges.`],
+ eqs:["ΔV = φ(b) − φ(a),   C = Q/ΔV","ΔV = IR,   J = σE","∂ρ/∂t + ∇·J = 0"]},
+
+{years:"1820 – 1827", short:"Ørsted and Ampère", title:"Ørsted and Ampère: currents make magnetism", paras:[
+`In 1820 Hans Christian Ørsted saw a compass needle swing when a nearby wire carried a current. It was the first link between electricity and magnetism, and a strange one: the needle turned to stand across the wire rather than pointing toward it.`,
+`Within months Jean-Baptiste Biot and Félix Savart measured how the [[B|magnetic action]] of a long straight wire falls off with distance, and Laplace distilled their results into a law for each small element of current, the [[bs|Biot–Savart law]]<<g_Bbs>>. Its direction is given by a [[cross|cross product]], notation that Gibbs and Heaviside standardized only in the 1880s. Because a cross product depends on a choice of handedness, the magnetic field is a pseudovector.`,
+`André-Marie Ampère, starting in September 1820, measured the forces between current-carrying wires and proposed that magnets owe their power to tiny circulating currents. His 1826 memoir founded "electrodynamics". Each element of wire feels a force at right angles to both itself and the magnetic field<<g_Fwire>>. Ampère's law, in the circulation form that Maxwell later wrote with the [[curl|curl]], says that the [[Bfield|magnetic field]] circulates around currents in proportion to the current enclosed<<g_Bamp>>.`],
+ eqs:["dB = (μ₀/4π) I dl × r̂ / r²","dF = I dl × B","∮ B·dl = μ₀ I_enc,   ∇·B = 0"]},
+
+{years:"1831 – 1852", short:"Faraday", title:"Faraday: induction and lines of force", paras:[
+`On 29 August 1831 Michael Faraday wound two coils on an iron ring. Closing the circuit of one produced a brief current in the other, while a steady current produced nothing. Moving a magnet into a coil had the same effect. What drives the induced [[emf|electromotive force]] is change: the rate at which the [[PhiB|magnetic flux]] through the circuit changes, which Faraday pictured as the number of lines of force threading it. Emil Lenz supplied the sign in 1834: the induced current opposes the change. Together these make [[faraday|Faraday's law of induction]]<<g_emf1>>.`,
+`Faraday had no formal mathematics and thought in pictures. Lines of force filled the space around magnets and charges, and he came to regard them as physically real, a condition of space itself rather than a bookkeeping device. In 1845 he found that a magnetic field rotates the plane of polarized light passing through heavy glass, and in 1846 he speculated that light might be a vibration of the lines of force.`,
+`This is the birth of the field concept in physics. The [[Efield|electric]] and [[Bfield|magnetic]] fields stop being sums of distant forces and become the state of the region in which forces act.`],
+ eqs:["ℰ = −dΦ_B/dt","Φ_B = ∫ B·dA"]},
+
+{years:"1845 – 1857", short:"Units and c", title:"Potentials, units and the speed of light", paras:[
+`On the continent, physicists kept to action at a distance but made it quantitative. Franz Neumann (1845) derived induced currents from a potential built from the currents in a circuit, and William Thomson (1847) represented magnetic forces through a vector function in a mechanical analogy. These are the first appearances of what Maxwell would call the electromagnetic momentum and we call the [[A|vector potential]], whose curl gives the magnetic field<<g_Bcurl>> and whose loop integral gives the flux<<g_PhiBA>>.`,
+`Wilhelm Weber (1846) proposed a force law between moving charges and, with Rudolf Kohlrausch in 1856, measured the ratio between the electrostatic and electromagnetic units of charge. That ratio is fixed by the [[consts|two couplings]] in the electric and magnetic force laws<<g_eps>>, and it has the units of a speed. In modern terms it is about 3.1 × 10⁸ m/s.`,
+`Meanwhile Hippolyte Fizeau (1849) and Léon Foucault (1850, 1862) had measured the [[c|speed of light]] on Earth, finding values near 3 × 10⁸ m/s. Kirchhoff showed in 1857 that electrical signals on an ideal wire travel at Weber's speed. The numerical match was noticed, but no theory yet explained it.`],
+ eqs:["B = ∇×A,   Φ_B = ∮ A·dl","1/√(ε₀μ₀) ≈ 3.1 × 10⁸ m/s"]},
+
+{years:"1855 – 1873", short:"Maxwell", title:"Maxwell's synthesis", paras:[
+`James Clerk Maxwell set out to put Faraday's pictures into mathematics. "On Faraday's Lines of Force" (1855–56) built analogies with fluid flow. "On Physical Lines of Force" (1861–62) imagined space filled with rotating molecular vortices separated by idle wheels. That mechanical model led him to an extra term in Ampère's law, the displacement current.`,
+`The term is forced by consistency. Ampère's law sets the curl of the magnetic field equal to the current, and the divergence of any curl vanishes, so the current would have to be divergence-free. But the [[cont|continuity equation]] says the divergence of the current is minus the rate at which charge accumulates, which is not zero while a capacitor charges. Adding μ₀ε₀ ∂E/∂t restores agreement<<g_disp>>. The corrected [[maxwell|equations]] admit transverse waves whose speed Maxwell computed from the Weber–Kohlrausch ratio. It matched Fizeau's [[c|speed of light]]<<g_c>>, and Maxwell concluded that light is an electromagnetic disturbance.`,
+`"A Dynamical Theory of the Electromagnetic Field" (1865) dropped the vortices and stated the theory as twenty equations in twenty variables, which we now write as the four [[maxwell|Maxwell equations]]. The electric and magnetic fields together form a single [[EB|dynamical state]] that evolves in time from its present values<<g_evolve>>, with electrostatics as the special case in which nothing changes<<g_static>>.`,
+`The Treatise on Electricity and Magnetism (1873) located [[u|energy]] in the field itself and expressed electromagnetic forces as [[stress|stresses]] transmitted through the medium<<g_Fstress>>. From these stresses Maxwell predicted that light exerts a pressure on any surface it strikes.`],
+ eqs:["∇·E = ρ/ε₀,   ∇·B = 0","∇×E = −∂B/∂t","∇×B = μ₀J + μ₀ε₀ ∂E/∂t","c = 1/√(μ₀ε₀)"]},
+
+{years:"1858 – 1870", short:"Gauge freedom", title:"Retarded potentials and gauge freedom", paras:[
+`Bernhard Riemann suggested in 1858, in a lecture published only in 1867, that electrical action spreads at the speed of light. In 1867 the Danish physicist Ludvig Lorenz, independently of Maxwell, wrote the scalar and vector potentials as integrals over sources evaluated at the earlier, retarded time, under a condition that makes each potential obey the [[wave|wave equation]]<<g_ret>>. The condition is called the Lorenz gauge and is often misattributed to H. A. Lorentz.`,
+`Potentials are not unique. Adding the gradient of any function to A, and subtracting that function's time derivative from φ, leaves the electric and magnetic fields unchanged. Maxwell, in the Treatise, chose the condition ∇·A = 0, now the Coulomb gauge, and Hermann von Helmholtz (1870) compared a whole family of choices while weighing the rival theories. Such a condition is a [[gfix|gauge fixing]]. The freedom itself, later named a [[gauge|gauge transformation]], means that the physical content lies in the [[pot|class of equivalent potentials]] rather than in any single pair.`,
+`That potentials exist at all is a statement about the field equations: a divergence-free field is a curl and a curl-free field is a gradient, at least in regions without holes. This is the [[poinc|Poincaré lemma]], named for work of the 1880s although Stokes, Thomson and Maxwell already relied on it<<g_pot1>>. In the decades that followed, Heaviside and Hertz regarded potentials as mathematical scaffolding to be removed from the theory.`],
+ eqs:["E = −∇φ − ∂A/∂t,   B = ∇×A","A → A + ∇χ,   φ → φ − ∂χ/∂t","□φ = ρ/ε₀,   □A = μ₀J   (□ = c⁻²∂²ₜ − ∇²)"]},
+
+{years:"1884 – 1901", short:"Poynting and Hertz", title:"Energy flow, Heaviside's equations and Hertz's waves", paras:[
+`John Henry Poynting (1884) and Oliver Heaviside (1885) independently derived the local law of energy conservation for the field, [[poynt|Poynting's theorem]]. Energy flows through space along the [[S|Poynting vector]] E × B / μ₀. In a circuit, energy reaches a resistor through the surrounding field rather than along the inside of the wires.`,
+`Heaviside, and Heinrich Hertz shortly after, eliminated the potentials from Maxwell's equations and rewrote them as the four vector equations in E and B used today. Josiah Willard Gibbs and Heaviside developed the vector algebra and calculus that made this compact notation possible.`,
+`Between 1886 and 1888 Hertz generated electromagnetic waves with spark-gap oscillators and detected them across his laboratory. He measured their [[wavedat|wavelength]] and showed that they reflect, refract and can be polarized, just like light. Free [[vac|radiation modes]] are naturally described by Fourier's [[fourier|decomposition]] (1822) into plane waves.`,
+`Fields carry [[g|momentum]] as well as energy. Henri Poincaré assigned the field a momentum density S/c² in 1900, and Pyotr Lebedev (1900) and Ernest Nichols with Gordon Hull (1901) measured the radiation pressure that Maxwell had predicted.`],
+ eqs:["u = ½(ε₀|E|² + |B|²/μ₀),   S = E×B/μ₀","∂u/∂t + ∇·S = −J·E","g = S/c²,   ω = c|k|"]},
+
+{years:"1889 – 1909", short:"Electrons", title:"Electrons and the Lorentz force", paras:[
+`Maxwell's theory described continuous media. Hendrik Antoon Lorentz, from 1892, split the world into a field in empty space and discrete charged particles that act as its sources. Heaviside (1889) and Lorentz (1895) gave the force on a moving charge, F = q(E + v × B)<<g_FL>>. This completes the theory: fields tell charges how to move, and charges tell fields how to change.`,
+`In 1897 J. J. Thomson deflected cathode rays with crossed electric and magnetic fields, balanced the two forces to find the particles' speed, and measured their charge-to-mass ratio; the velocity-dependent force is also how a magnetic field is probed with moving charges<<g_Bforce>>. Robert Millikan's oil-drop experiments, from 1909, showed that charge comes in whole multiples of the electron's charge e.`,
+`An accelerating charge radiates. Joseph Larmor (1897) gave the [[P|radiated power]] of a slowly moving charge<<g_P1>>, and Alfred-Marie Liénard (1898) and Emil Wiechert (1900) found the exact retarded potentials of a point charge in arbitrary motion. The same power follows from integrating the Poynting flux over a distant sphere<<g_P2>>.`],
+ eqs:["F = q(E + v×B)","P = q²a² / 6πε₀c³"]},
+
+{years:"1887 – 1908", short:"Relativity", title:"Relativity", paras:[
+`Maxwell's equations predict a single speed c, but relative to what? Experiments such as Michelson and Morley's (1887) found no trace of motion through the ether. Lorentz (1904) found the transformations of space and time that leave Maxwell's equations unchanged, and Henri Poincaré (1905) showed that they form a group, the [[lorentz|Lorentz group]]. Unlike rotations about a single axis, boosts in different directions do not commute.`,
+`Albert Einstein's 1905 paper "On the Electrodynamics of Moving Bodies" began from an electromagnetic puzzle: a magnet moving past a conductor and a conductor moving past a magnet produce the same current, yet were explained differently. Einstein took the relativity principle and the constancy of c as postulates, so that Maxwell's theory needed no change while mechanics did.`,
+`Hermann Minkowski (1908) recast the theory in four-dimensional spacetime. The potentials combine into a [[Amu|four-potential]], charge and current into a [[jmu|four-current]], and the electric and magnetic fields into one antisymmetric [[Fmn|field tensor]]<<g_Fmink>>. What one observer calls electric another calls partly magnetic<<g_EBF>>, but [[inv|two invariants]] are the same for everyone. Energy density, energy flux, momentum density and stress combine into a single [[T|energy–momentum tensor]].`],
+ eqs:["A^μ = (φ/c, A),   J^μ = (cρ, J)","F_μν = ∂_μA_ν − ∂_νA_μ,   ∂_μF^μν = μ₀J^ν","E·B  and  |E|² − c²|B|²  are invariant"]},
+
+{years:"1903 – 1950", short:"Action and gauge", title:"Action, symmetry and the gauge principle", paras:[
+`Karl Schwarzschild (1903) derived the motion of charges and the field equations together from a single [[action|action principle]]. For a charge, the Lagrangian contains the term q v·A, and its Euler–Lagrange equation is the Lorentz force<<g_FEL>>. A gauge transformation changes the Lagrangian only by a total time derivative, which leaves the motion unchanged.`,
+`The [[legendre|Legendre transform]] leads to the Hamiltonian description in [[phase|phase space]]. The canonical momentum p = mv + qA shifts under gauge transformations, so it is not directly measurable; the [[pkin|kinetic momentum]] p − qA is. In terms of [[pb|Poisson brackets]], the components of the kinetic momentum fail to commute in a magnetic field. The field itself becomes a Hamiltonian system on its own [[fphase|phase space]], with Gauss's law acting as a constraint, a structure Dirac made systematic around 1950.`,
+`Emmy Noether proved in 1918 that every continuous symmetry of an action yields a conservation law. Applied to electromagnetism, [[noether|Noether's theorem]] gives [[cons|conserved totals]] of energy, momentum and angular momentum, which balance only when the field's contributions are counted.`,
+`Hermann Weyl (1918) proposed a scale invariance he called Eichinvarianz, "gauge invariance", hoping to unify electromagnetism with gravity. Einstein objected, and the idea failed in that form. After quantum mechanics, Vladimir Fock (1926) and Fritz London (1927) saw that the right symmetry is a change of quantum phase, and Weyl (1929) recast his idea accordingly. Gauge symmetry now explains charge conservation instead of assuming it<<g_noethcont>>.`],
+ eqs:["L = ½mv² − qφ + q v·A","p = mv + qA,   H = (p − qA)²/2m + qφ","{πᵢ, πⱼ} = q εᵢⱼₖ Bₖ"]},
+
+{years:"1899 – 1986", short:"Geometry", title:"Geometry: forms, bundles and holonomy", paras:[
+`Élie Cartan's calculus of differential forms, developed from 1899, gives the theory its most compact statement. The [[ext|exterior derivative]] unifies gradient, curl and divergence, and its property d² = 0 contains both curl∘grad = 0 and div∘curl = 0. The [[wedge|wedge product]] builds higher forms<<g_inv>>, and the [[hodge|Hodge star]], developed by W. V. D. Hodge in the 1930s, carries all the metric information. Maxwell's equations become dF = 0 and d⋆F = μ₀⋆J<<g_maxform>>, and charge conservation follows from d² = 0<<g_d2cont>>.`,
+`Paul Dirac (1931) showed that a magnetic monopole is consistent with quantum mechanics only if the potentials live on overlapping patches glued together by gauge transformations. The global object is a [[bundle|principal U(1) bundle]] whose [[conn|connection]] is the potential and whose curvature is the field<<g_Fcurv>>. Because U(1) is commutative, the curvature has no quadratic term, and the theory stays linear. Chen Ning Yang and Robert Mills (1954) generalized the construction to non-commutative groups.`,
+`Werner Ehrenberg and Raymond Siday (1949) and, independently, Yakir Aharonov and David Bohm (1959) predicted that electrons passing on either side of a shielded solenoid, where B = 0, acquire a phase difference set by the [[hol|holonomy]] ∮A·dl. Robert Chambers observed the effect in 1960, and Akira Tonomura's group confirmed it decisively in 1986. Tai Tsun Wu and Yang (1975) wrote out the dictionary between gauge physics and fibre-bundle geometry. Classical electromagnetism had turned out to be the simplest gauge theory, the model on which the forces of particle physics are built.`],
+ eqs:["F = dA,   dF = 0,   d⋆F = μ₀⋆J","d⋆J = 0  follows from  d² = 0","∮A·dl is gauge-invariant"]}
+];
+
+/* ===================== NODES (t: O observable, M model, S state) ===================== */
+const NODES = [
+{id:"F",t:"O",sym:"F",label:"Force on a charge",d:"Measured from a body's acceleration (F = ma) or by balancing it against a known force. Every force law in the story predicts it, so more and more alternative routes lead here."},
+{id:"r",t:"O",sym:"x",label:"Position",d:"Where a body sits in Euclidean 3-space, measured with rulers. Separations r = x − x′ enter every force law. A primitive geometric observable."},
+{id:"v",t:"O",sym:"v",label:"Velocity",derived:true,d:"v = dx/dt from successive position measurements. It becomes essential once magnetic forces turn out to depend on motion."},
+{id:"traj",t:"S",sym:"(x,v)",label:"Particle state of motion",math:"Point of the tangent bundle Tℝ³; over time, a curve x(t).",d:"Position and velocity together: Newton's description of a body's state."},
+{id:"vec",t:"M",sym:"+",label:"Vector addition",props:["commutative","associative","identity 0","inverses","abelian group"],d:"How forces and fields combine. Because order and grouping do not matter, the total force from any number of sources is well defined."},
+{id:"ddt",t:"M",sym:"∂ₜ",label:"Time derivative",props:["linear","commutes with ∇ for smooth fields","Leibniz rule"],d:"Generates time evolution. Its commuting with spatial derivatives is used when the curl equations are combined into wave equations."},
+{id:"q",t:"O",sym:"q",label:"Electric charge",d:"A signed scalar property of bodies, inferred from the forces they exert on one another. Experimentally additive and conserved, and (Millikan) quantized in units of e."},
+{id:"addq",t:"M",sym:"Σq",label:"Additivity and conservation of charge",props:["signed quantity","additive (group ℝ under +)","conserved in isolated systems"],d:"Franklin's principle: charges add with sign, and electrification only moves charge from one body to another. A global statement that the continuity equation later makes local."},
+{id:"coul",t:"M",sym:"1/r²",label:"Coulomb law",props:["inverse-square","central","exchange-symmetric","rotation-invariant","homogeneous of degree −2"],d:"k q₁q₂ r̂/r² with k = 1/4πε₀. Exchange symmetry gives Newton's third law; the inverse-square form is exactly what makes Gauss's law hold."},
+{id:"pts",t:"S",sym:"{xᵢ}",label:"Point-charge configuration",math:"A point in ℝ³ᴺ with a charge label qᵢ on each of N points.",d:"The simplest state of an electrostatic system: which charges there are and where they sit."},
+{id:"sup",t:"M",sym:"Σ",label:"Superposition",props:["additive","homogeneous","linear operator"],d:"The map from sources to forces and fields is linear: contributions from separate sources simply add. Exact in vacuum Maxwell theory."},
+{id:"lap",t:"M",sym:"∇²",label:"Poisson's equation",props:["linear","elliptic","self-adjoint","Green's function −1/4π|x − x′|","unique with boundary data"],d:"∇²φ = −ρ/ε₀. Linearity means solutions superpose; uniqueness means sources plus boundary data fully determine the state."},
+{id:"rho",t:"S",sym:"ρ",label:"Charge density",math:"Scalar distribution (signed measure) on ℝ³.",d:"Charge per unit volume. Smooth densities and point charges (via δ functions) are elements of the same space."},
+{id:"delta",t:"M",sym:"δ",label:"Delta function",props:["linear functional","∫δ(x − a) f = f(a)","support at a point"],d:"Lets point charges and smooth densities live in one space: ρ = Σ qᵢ δ³(x − xᵢ). Introduced by Dirac (1927) and made rigorous by Schwartz (1945)."},
+{id:"phi",t:"S",sym:"[φ]",label:"Potential up to a constant",math:"Element of the quotient C^∞(ℝ³)/ℝ: an equivalence class of functions differing by constants.",d:"The electrostatic state written as one scalar function, with its built-in redundancy made explicit."},
+{id:"bc",t:"S",sym:"∂Ω",label:"Boundary values",math:"Values φ|∂Ω (Dirichlet) or ∂φ/∂n (Neumann) on boundary surfaces.",d:"The part of the state fixed by conductors and the outside world. Needed to make Poisson's problem well posed."},
+{id:"grad",t:"M",sym:"∇",label:"Gradient",props:["linear","kernel = constants","∇×∇f = 0"],d:"Because ∇ kills constants, φ and φ + c give the same force. This is the first redundancy (gauge freedom) in the description of the state."},
+{id:"div",t:"M",sym:"∇·",label:"Divergence theorem",props:["linear","∫∇·F dV = ∮F·dA","∇·(r̂/r²) = 4πδ³"],d:"Converts local statements about sources into statements about flux through surfaces, and back. Also used for any flux integral."},
+{id:"PhiE",t:"O",sym:"Φ_E",label:"Electric flux",derived:true,d:"Φ_E = ∮E·dA through a closed surface. Gauss's law says it equals Q_enc/ε₀ however the enclosed charges are arranged."},
+{id:"sym",t:"M",sym:"G",label:"Symmetry arguments",props:["group action on space","equivariance","invariance"],d:"If a source distribution is unchanged by rotations, translations or reflections, the field it produces must transform the same way. With Gauss's or Ampère's law this fixes fields without integrating."},
+{id:"E",t:"O",sym:"E",label:"Electric field value",derived:true,d:"Operationally E = lim F/q for a small test charge at rest: a derived observable built from force and charge measurements."},
+{id:"Efield",t:"S",sym:"E(·)",label:"Electric field",math:"Vector field ℝ³ → ℝ³ (curl-free in statics).",d:"The whole field as one object, a function on space. A calculating device for Green and Gauss; a physical state for Faraday and Maxwell."},
+{id:"line",t:"M",sym:"∫dl",label:"Line integrals",props:["additive over joined paths","sign flips on reversal","path-independent ⇔ curl-free (simply connected)"],d:"Integrals along curves. Path independence holds for curl-free fields on regions without holes; the exception returns with holonomy in the final section."},
+{id:"U",t:"O",sym:"U",label:"Electrostatic energy",derived:true,d:"Work needed to assemble a configuration from charges far apart. Measured through work done or heat released on discharge."},
+{id:"bil",t:"M",sym:"½⟨,⟩",label:"Quadratic energy form",props:["symmetric bilinear","positive definite","not additive in fields"],d:"U(E₁ + E₂) = U(E₁) + U(E₂) + a cross term. The cross term is why energies do not simply add even though fields do."},
+{id:"dV",t:"O",sym:"ΔV",label:"Voltage",derived:true,d:"Volta's tension, a potential difference φ(b) − φ(a): what a voltmeter reads. Invariant under φ → φ + const, which is why it is measurable while φ itself is not."},
+{id:"C",t:"O",sym:"C",label:"Capacitance",derived:true,d:"C = Q/ΔV for a conductor or pair of conductors. Depends only on geometry (and the medium) because electrostatics is linear."},
+{id:"I",t:"O",sym:"I",label:"Current",derived:true,d:"I = dQ/dt through a surface, read by an ammeter. Equal to the flux of the current density."},
+{id:"J",t:"S",sym:"J",label:"Current density",math:"Vector field J(x, t); in steady flow ∇·J = 0.",d:"Charge flux per unit area. Together with ρ it specifies all the sources of the field."},
+{id:"R",t:"O",sym:"R",label:"Resistance",derived:true,d:"R = ΔV/I for a conductor. Ohm found it independent of the current for a given wire at fixed temperature."},
+{id:"ohm",t:"M",sym:"σ",label:"Ohm's law",props:["linear constitutive relation","material-dependent","not a fundamental law"],d:"J = σE inside a conductor, or ΔV = IR for a whole wire. Unlike Maxwell's equations it describes a material, valid for many conductors at moderate fields."},
+{id:"cont",t:"M",sym:"∂ₜρ",label:"Continuity equation",props:["local conservation","∂ρ/∂t + ∇·J = 0"],d:"Charge cannot vanish in one place and reappear in another: change inside a volume equals flux through its boundary. Later developments derive it rather than assume it."},
+{id:"B",t:"O",sym:"B",label:"Magnetic field value",derived:true,d:"The magnetic action at a point, read with a compass or a probe coil, or inferred from the velocity-dependent force on a moving charge."},
+{id:"bs",t:"M",sym:"BS",label:"Biot–Savart law",props:["linear in current","inverse-square","⟂ to dl and r̂"],d:"Field of a current element, (μ₀/4π) I dl × r̂/r². The magnetic counterpart of the Coulomb law."},
+{id:"cross",t:"M",sym:"×",label:"Cross product",props:["bilinear","anticommutative","non-associative","Jacobi identity","orientation-dependent"],d:"a×b = −b×a, and a×(b×c) ≠ (a×b)×c. Its dependence on handedness makes B a pseudovector, and since v×B ⟂ v, magnetic forces do no work."},
+{id:"curl",t:"M",sym:"∇×",label:"Curl and Stokes' theorem",props:["linear","∇·(∇×F) = 0","∮F·dl = ∫(∇×F)·dA"],d:"Measures circulation. The identity div∘curl = 0 is what later forces the displacement current."},
+{id:"Bfield",t:"S",sym:"B(·)",label:"Magnetic field",math:"Divergence-free pseudovector field on ℝ³.",d:"The magnetic field as a single object on space."},
+{id:"emf",t:"O",sym:"ℰ",label:"Electromotive force",derived:true,d:"ℰ = ∮(E + v×B)·dl around a circuit, measured as the voltage across a small gap in the loop."},
+{id:"PhiB",t:"O",sym:"Φ_B",label:"Magnetic flux",derived:true,d:"Φ_B = ∫B·dA through a surface bounded by a loop: Faraday's count of lines of force threading a circuit."},
+{id:"faraday",t:"M",sym:"−Φ̇",label:"Faraday's law",props:["linear","∇×E = −∂B/∂t","Lenz sign"],d:"A changing magnetic flux induces a circulating electric field; the minus sign makes induced currents oppose the change."},
+{id:"A",t:"S",sym:"A",label:"Vector potential",math:"Vector field A(x, t) whose curl is B: one representative of a gauge class.",d:"Neumann's and Thomson's potential, Maxwell's electromagnetic momentum. Useful for calculation; not observable by itself."},
+{id:"consts",t:"O",sym:"ε₀μ₀",label:"Couplings ε₀ and μ₀",d:"Fix the strength of electric forces between charges and magnetic forces between currents. 1/√(ε₀μ₀) is the speed Weber and Kohlrausch found as a ratio of units. (In the 2019 SI they are fixed through the measured fine-structure constant.)"},
+{id:"c",t:"O",sym:"c",label:"Speed of light",d:"Measured astronomically (Rømer 1676, Bradley 1729) and on Earth by Fizeau (1849). After Maxwell it is also predicted from ε₀ and μ₀, so two independent routes give the same number."},
+{id:"maxwell",t:"M",sym:"Mx",label:"Maxwell's equations",props:["linear","first-order hyperbolic","2 constraints + 2 evolution equations","constraints preserved iff continuity holds"],d:"The complete field law. Gauss's two laws constrain each moment; Faraday's and the Ampère–Maxwell law evolve it."},
+{id:"EB",t:"S",sym:"(E,B)",label:"Dynamical field state",math:"Pair of vector fields with ∇·E = ρ/ε₀ and ∇·B = 0 at one time: Cauchy data.",d:"Electric and magnetic fields as one state that evolves in time."},
+{id:"u",t:"O",sym:"u",label:"Field energy density",derived:true,d:"u = ½(ε₀|E|² + |B|²/μ₀). Integrates to the total energy stored in the field."},
+{id:"stress",t:"M",sym:"σᵢⱼ",label:"Maxwell stress tensor",props:["symmetric rank-2 tensor","quadratic in fields","momentum balance"],d:"Expresses the force on charges inside a volume as a surface integral over the field around them."},
+{id:"wave",t:"M",sym:"□",label:"Wave operator",props:["linear","hyperbolic","Lorentz-invariant","retarded and advanced Green's functions"],d:"□ = c⁻²∂²/∂t² − ∇². Choosing the retarded Green's function means influences travel at c from the past."},
+{id:"gfix",t:"M",sym:"∂·A",label:"Gauge fixing",props:["selects one representative","Coulomb ∇·A = 0","Lorenz ∇·A + c⁻²∂ₜφ = 0","residual freedom remains"],d:"A rule that picks one pair (φ, A) from each class, chosen to simplify the equations."},
+{id:"gauge",t:"M",sym:"χ",label:"Gauge transformations",props:["abelian group U(1)","commutative composition","associative","leave E and B invariant"],d:"(φ, A) → (φ − ∂χ/∂t, A + ∇χ). Two transformations compose in either order to χ₁ + χ₂: the group is commutative."},
+{id:"pot",t:"S",sym:"[φ,A]",label:"Gauge class of potentials",math:"Orbit of the gauge group in the space of pairs (φ, A): a point of a quotient space.",d:"The physical state in the potential description. Everything observable is a function of these classes."},
+{id:"poinc",t:"M",sym:"P",label:"Poincaré lemma",props:["closed ⇒ exact","holds on contractible regions","topology-dependent"],d:"∇·B = 0 ⇒ B = ∇×A, and ∇×(E + ∂A/∂t) = 0 ⇒ E + ∂A/∂t = −∇φ. It can fail on regions with holes, which is where holonomy lives."},
+{id:"poynt",t:"M",sym:"∇·S",label:"Poynting's theorem",props:["local conservation law","quadratic in fields"],d:"∂u/∂t + ∇·S = −J·E: field energy changes by flowing away or by doing work on charges."},
+{id:"S",t:"O",sym:"S",label:"Poynting vector",derived:true,d:"S = E×B/μ₀, the energy flux in W/m². Its time average is the intensity a detector measures."},
+{id:"wavedat",t:"O",sym:"λ,ω",label:"Wave data",derived:true,d:"Wavelength, frequency and polarization, measured with standing waves, interferometers and polarizers. In vacuum ω = c|k| and k ⟂ E ⟂ B."},
+{id:"vac",t:"S",sym:"a_k",label:"Radiation modes",math:"Amplitudes a(k, λ) for wave vectors k and two transverse polarizations λ.",d:"The source-free field described by its modes rather than by its values at points."},
+{id:"fourier",t:"M",sym:"ℱ",label:"Fourier decomposition",props:["linear isomorphism","unitary (Parseval)","diagonalizes ∇ and □"],d:"Writes any field as a superposition of plane waves e^{i(k·x − ωt)}, in which the field equations become algebraic."},
+{id:"g",t:"O",sym:"g",label:"Field momentum density",derived:true,d:"g = S/c². Observed as radiation pressure on mirrors and absorbers."},
+{id:"P",t:"O",sym:"P",label:"Radiated power",derived:true,d:"Energy per unit time leaving an accelerating charge through a distant sphere."},
+{id:"lorentz",t:"M",sym:"Λ",label:"Lorentz group",props:["associative","non-commutative","preserves the Minkowski metric"],d:"Two non-parallel boosts compose to a boost plus a rotation (the Wigner rotation). Under boosts, E and B mix."},
+{id:"Amu",t:"S",sym:"A_μ",label:"Four-potential",math:"1-form A on Minkowski spacetime with components (φ/c, A).",d:"Scalar and vector potentials as a single spacetime object."},
+{id:"jmu",t:"S",sym:"J^μ",label:"Four-current",math:"Vector field on spacetime (cρ, J), equivalently the 3-form ⋆J.",d:"Charge and current density as a single spacetime object."},
+{id:"Fmn",t:"S",sym:"F_μν",label:"Field tensor",math:"Antisymmetric rank-2 tensor (2-form) on spacetime; F₀ᵢ ∝ Eᵢ/c, Fᵢⱼ ∝ εᵢⱼₖBₖ.",d:"Electric and magnetic fields as one observer-independent object."},
+{id:"inv",t:"O",sym:"E·B",label:"Lorentz invariants",derived:true,d:"E·B and |E|² − c²|B|² take the same value for every inertial observer. If E ⟂ B and |E| < c|B|, some frame sees a purely magnetic field."},
+{id:"T",t:"O",sym:"Tμν",label:"Energy–momentum tensor",derived:true,d:"One symmetric tensor whose components, for a given observer, are the energy density, Poynting flux, momentum density and Maxwell stress."},
+{id:"action",t:"M",sym:"δS",label:"Action principle",props:["variational","Euler–Lagrange equations","L defined up to a total derivative"],d:"Under a gauge change L shifts by q dχ/dt, a total time derivative, so the equations of motion are unchanged."},
+{id:"legendre",t:"M",sym:"L→H",label:"Legendre transform",props:["involutive","requires convexity","velocities ↦ momenta"],d:"Moves from the velocity description to the momentum description: p = ∂L/∂v, H = p·v − L."},
+{id:"phase",t:"S",sym:"(x,p)",label:"Particle phase space",math:"Cotangent bundle T*ℝ³ with symplectic form ω = dp∧dx.",d:"The Hamiltonian state of a charge. Using kinetic momenta as coordinates instead puts the magnetic field into the symplectic form."},
+{id:"pkin",t:"O",sym:"mv",label:"Kinetic momentum",derived:true,d:"π = mv = p − qA. Gauge-invariant and measurable, for example from the curvature of a particle track. The canonical momentum p is not."},
+{id:"pb",t:"M",sym:"{,}",label:"Poisson bracket",props:["bilinear","antisymmetric","Jacobi identity (Lie algebra)","Leibniz rule","{πᵢ, πⱼ} = q εᵢⱼₖBₖ"],d:"dF/dt = {F, H}. In a magnetic field the kinetic momenta do not commute: a classical non-commutativity that becomes Landau levels in quantum mechanics."},
+{id:"fphase",t:"S",sym:"(A,Π)",label:"Field phase space",math:"Canonical pairs (A, Π = −ε₀E) with Gauss's law as a constraint, reduced by gauge orbits.",d:"The field as a constrained Hamiltonian system. Gauss's law generates the gauge transformations."},
+{id:"noether",t:"M",sym:"N",label:"Noether's theorem",props:["continuous symmetry ↔ conserved current"],d:"Every continuous symmetry of the action yields a conservation law."},
+{id:"cons",t:"O",sym:"E,P,L",label:"Conserved totals",derived:true,d:"Total energy, momentum and angular momentum of matter plus field. Conservation holds only when the field's contributions are included."},
+{id:"ext",t:"M",sym:"d",label:"Exterior derivative",props:["linear","d∘d = 0","graded Leibniz rule","metric-free"],d:"Unifies grad, curl and div. d² = 0 contains both curl∘grad = 0 and div∘curl = 0."},
+{id:"wedge",t:"M",sym:"∧",label:"Wedge product",props:["associative","graded-commutative","bilinear"],d:"α∧β = (−1)^{pq} β∧α: 1-forms anticommute, 2-forms commute. F∧F is a 4-form proportional to E·B."},
+{id:"hodge",t:"M",sym:"⋆",label:"Hodge star",props:["linear","metric-dependent","⋆⋆ = ±1"],d:"Carries all metric (and constitutive) information. In form language it is the only place c and spacetime geometry enter Maxwell's equations."},
+{id:"bundle",t:"S",sym:"P→M",label:"U(1) bundle",math:"Principal U(1)-bundle over spacetime with a connection 1-form; potentials are its local expressions.",d:"The global geometric state. It can carry information, such as holonomy around holes, that no single local potential captures."},
+{id:"conn",t:"M",sym:"∇_A",label:"U(1) connection",props:["abelian structure group","curvature F = dA (no A∧A)","gauge = bundle automorphism","defines holonomy"],d:"In a non-abelian (Yang–Mills) theory the curvature is dA + A∧A. Electromagnetism's commutative group keeps it linear."},
+{id:"hol",t:"O",sym:"∮A",label:"Holonomy",derived:true,d:"∮A·dl around a closed loop: gauge-invariant and equal to the enclosed flux. Around a solenoid it is non-zero on loops where B = 0. With ħ, the phase exp(iq∮A·dl/ħ) is the Aharonov–Bohm phase."}
+];
+
+/* ===================== ROUTES (AND groups; several routes into one node = OR) ===================== */
+const GATES = [
+{id:"g_newton",out:"traj",title:"Newton's second law",d:"m dv/dt = F, dx/dt = v, integrated forward in time.",in:[["F","The force at each instant."],["ddt","Integrates the equations of motion."]]},
+{id:"g_v",out:"v",title:"Read off velocity",d:"v = dx/dt.",in:[["traj","Velocity component of the state of motion."]]},
+{id:"g_rtraj",out:"r",title:"Position along a trajectory",d:"The position component of the state of motion.",in:[["traj","Supplies x(t) at the moment of measurement."]]},
+{id:"g_pos",out:"r",title:"Read positions off the configuration",d:"A coordinate of the configuration is a position measurement.",in:[["pts","Each configuration lists where every charge is."]]},
+{id:"g_Fc",out:"F",title:"Coulomb force sum",d:"Fᵢ = Σⱼ k qᵢqⱼ(xᵢ − xⱼ)/|xᵢ − xⱼ|³.",in:[["pts","Every pair of charges and their separation vectors."],["coul","The force each pair exerts on the other."],["vec","Adds the pairwise forces; commutativity and associativity make the sum independent of ordering."]]},
+{id:"g_rho",out:"rho",title:"Point charges as a density",d:"ρ(x) = Σ qᵢ δ³(x − xᵢ).",in:[["pts","The discrete charges qᵢ at points xᵢ."],["delta","Turns each point charge into a density spike, so points and continua share one description."]]},
+{id:"g_Q",out:"q",title:"Total charge from density",d:"Q = ∫ρ dV.",in:[["rho","The density to integrate."],["addq","Additivity: the charge of a region is the sum (integral) of its parts."]]},
+{id:"g_Etest",out:"E",title:"Test-charge definition",d:"E = lim F/q as q → 0.",in:[["F","Force measured on a small test charge at rest."],["q","The test charge; dividing removes the dependence on the probe."]]},
+{id:"g_Eeval",out:"E",title:"Evaluate the field at a point",d:"The observable E(x₀) is the state E(·) evaluated at x₀.",in:[["Efield","The full field configuration."],["r","The point at which it is read."]]},
+{id:"g_Ecoul",out:"Efield",title:"Coulomb integral",d:"E(x) = (1/4πε₀)∫ρ(x′)(x − x′)/|x − x′|³ d³x′.",in:[["rho","Source distribution to integrate over."],["coul","Field of a unit point source."],["sup","The total field is the integral of point-source fields."]]},
+{id:"g_Egauss",out:"Efield",title:"Gauss's law with symmetry",d:"Avoids integration when symmetry fixes the field's shape.",in:[["rho","Must be highly symmetric (sphere, line, plane)."],["div","∮E·dA = Q_enc/ε₀ links field and enclosed charge."],["sym","Makes |E| constant on a chosen surface so the integral can be inverted."]]},
+{id:"g_Egrad",out:"Efield",title:"Field from the potential",d:"E = −∇φ.",in:[["phi","Any representative of the potential class."],["grad","The constant ambiguity drops out because ∇(const) = 0."]]},
+{id:"g_static",out:"Efield",title:"Static limit of the dynamical field",d:"With ∂/∂t = 0 the electric part decouples and is curl-free.",in:[["EB","The full dynamical state."],["ddt","Set all time derivatives to zero."]]},
+{id:"g_flux",out:"PhiE",title:"Direct flux integral",d:"Φ_E = ∮E·dA.",in:[["Efield","The field to integrate over the surface."],["div","The surface integral."]]},
+{id:"g_gausslaw",out:"PhiE",title:"Gauss's law",d:"Φ_E = Q_enc/ε₀.",in:[["q","Charge enclosed by the surface."],["div","Divergence theorem with ∇·E = ρ/ε₀."]]},
+{id:"g_philine",out:"phi",title:"Potential from a line integral",d:"φ(x) = −∫E·dl from an arbitrary reference point.",in:[["Efield","A curl-free field, so the integral is path-independent."],["line","The integral; moving the reference point shifts φ by a constant."]]},
+{id:"g_poisson",out:"phi",title:"Solve Poisson's equation",d:"∇²φ = −ρ/ε₀ with boundary conditions.",in:[["rho","Source term."],["lap","Linear elliptic equation solved with a Green's function."],["bc","Boundary values make the solution unique."]]},
+{id:"g_phistatic",out:"phi",title:"Static limit of the gauge potential",d:"For static fields in Coulomb gauge, the scalar part of the representative is the electrostatic potential.",in:[["pot","The gauge class of potentials."],["gfix","Fixes a representative in which φ is time-independent."]]},
+{id:"g_U1",out:"U",title:"Energy as charge times potential",d:"U = ½∫ρφ dV.",in:[["rho","The charges being assembled."],["phi","The potential they sit in."],["bil","The ½ corrects for counting each pair twice."]]},
+{id:"g_U2",out:"U",title:"Energy stored in the field",d:"U = (ε₀/2)∫|E|² dV.",in:[["Efield","The field everywhere in space."],["bil","Positive-definite quadratic form in the field."]]},
+{id:"g_dV1",out:"dV",title:"Difference of potential values",d:"ΔV = φ(b) − φ(a); the arbitrary constant cancels.",in:[["phi","Potential at two points."],["r","The two endpoints."]]},
+{id:"g_dV2",out:"dV",title:"Line integral of the field",d:"ΔV = −∫ₐᵇ E·dl, path-independent in statics.",in:[["Efield","Field along a path."],["line","Integrates −E·dl."],["r","The endpoints."]]},
+{id:"g_C",out:"C",title:"Capacitance",d:"C = Q/ΔV; linearity makes the ratio independent of Q.",in:[["q","Charge on the conductor."],["dV","The resulting voltage."],["bc","Conductor geometry, which fixes the ratio."]]},
+{id:"g_I",out:"I",title:"Current as flux of J",d:"I = ∫J·dA.",in:[["J","Current density across the surface."],["div","The flux integral."]]},
+{id:"g_R",out:"R",title:"Resistance from voltage and current",d:"R = ΔV/I.",in:[["dV","Voltage across the conductor."],["I","Current through it."]]},
+{id:"g_Johm",out:"J",title:"Local Ohm's law",d:"J = σE inside a conductor.",in:[["Efield","The field inside the conductor."],["ohm","The material's conductivity σ."]]},
+{id:"g_rhoevol",out:"rho",title:"Density evolves by continuity",d:"∂ρ/∂t = −∇·J updates ρ in time.",in:[["J","Flux of charge out of each region."],["cont","Converts outflow into a decrease of density."]]},
+{id:"g_Bbs",out:"Bfield",title:"Biot–Savart integral",d:"B(x) = (μ₀/4π)∫J × (x − x′)/|x − x′|³ d³x′.",in:[["J","The current distribution."],["bs","Field of one current element."],["sup","Integrate over all elements."]]},
+{id:"g_Bamp",out:"Bfield",title:"Ampère's law with symmetry",d:"∮B·dl = μ₀I_enc.",in:[["J","A symmetric current (wire, solenoid, sheet)."],["curl","Stokes form of Ampère's law."],["sym","Makes |B| constant along the loop."]]},
+{id:"g_Bcurl",out:"Bfield",title:"Field from the vector potential",d:"B = ∇×A.",in:[["A","Any representative vector potential."],["curl","Gradient shifts drop out because ∇×∇χ = 0."]]},
+{id:"g_Beval",out:"B",title:"Evaluate the field at a point",d:"B(x₀) from the field B(·).",in:[["Bfield","The field configuration."],["r","Where it is read."]]},
+{id:"g_Bforce",out:"B",title:"Infer B from the velocity-dependent force",d:"Solve F − qE = q v×B for B using several velocities.",in:[["F","Total force on a moving test charge."],["q","Its charge."],["v","Its velocity, varied in direction."],["cross","Inverting the cross product needs at least two independent velocities."]]},
+{id:"g_Fwire",out:"F",title:"Force on a current element",d:"dF = I dl × B (Ampère, Laplace).",in:[["I","Current in the wire element."],["B","Magnetic field at the element."],["cross","Makes the force perpendicular to both wire and field."]]},
+{id:"g_PhiB",out:"PhiB",title:"Flux integral of B",d:"Φ_B = ∫B·dA; any surface with the same boundary gives the same answer because ∇·B = 0.",in:[["Bfield","The field to integrate."],["div","The surface integral."]]},
+{id:"g_PhiBA",out:"PhiB",title:"Flux from the loop integral of A",d:"Φ_B = ∮A·dl by Stokes' theorem.",in:[["A","Vector potential around the loop."],["line","Integrate A along the loop."],["curl","Stokes: ∮A·dl = ∫(∇×A)·dA."]]},
+{id:"g_emf1",out:"emf",title:"Faraday's flux rule",d:"ℰ = −dΦ_B/dt.",in:[["PhiB","Flux through the circuit."],["ddt","Its rate of change."],["faraday","Supplies the law and Lenz's sign."]]},
+{id:"g_emf2",out:"emf",title:"Direct loop integral",d:"ℰ = ∮(E + v×B)·dl.",in:[["EB","Fields along the circuit."],["traj","Motion of the circuit's elements."],["line","Integration around the loop."],["cross","The motional part v×B."]]},
+{id:"g_eps",out:"consts",title:"Measure the couplings",d:"ε₀ from the strength of electric forces, μ₀ from forces between currents.",in:[["F","Measured forces."],["q","Charges involved."],["r","Separations."],["I","Currents in parallel wires."],["coul","Electric force law containing ε₀."],["bs","Magnetic force law containing μ₀."]]},
+{id:"g_disp",out:"maxwell",title:"Displacement current",d:"Adding μ₀ε₀∂E/∂t to Ampère's law restores consistency with charge conservation.",in:[["cont","∇·J = −∂ρ/∂t, non-zero when charge accumulates."],["curl","∇·(∇×B) = 0 would force ∇·J = 0: the contradiction to repair."]]},
+{id:"g_maxform",out:"maxwell",title:"Maxwell's equations as forms",d:"dF = 0 and d⋆F = μ₀⋆J.",in:[["ext","dF = 0 packages ∇·B = 0 and Faraday's law."],["hodge","d⋆F = μ₀⋆J packages Gauss and Ampère–Maxwell; ⋆ supplies the metric."]]},
+{id:"g_c",out:"c",title:"Predicted wave speed",d:"Combining the curl equations gives wave equations with speed 1/√(μ₀ε₀).",in:[["consts","Measured ε₀ and μ₀."],["maxwell","The coupled curl equations."]]},
+{id:"g_evolve",out:"EB",title:"Time evolution by Maxwell's equations",d:"∂E/∂t = c²∇×B − J/ε₀, ∂B/∂t = −∇×E.",in:[["EB","Present field state (Cauchy data)."],["rho","Sources entering the constraints."],["J","Sources entering the evolution."],["maxwell","The evolution equations."],["ddt","Steps the state forward in time."]]},
+{id:"g_EBpot",out:"EB",title:"Fields from potentials",d:"E = −∇φ − ∂A/∂t, B = ∇×A, the same for every member of the gauge class.",in:[["pot","Any representative (φ, A)."],["grad","The −∇φ term."],["curl","The ∇×A term."],["ddt","The −∂A/∂t term."]]},
+{id:"g_EBF",out:"EB",title:"Split F by an observer",d:"E and B are the components of F relative to an observer's four-velocity.",in:[["Fmn","The spacetime field tensor."],["lorentz","Choice of inertial frame; different frames give different splits."]]},
+{id:"g_u",out:"u",title:"Energy density of the field",d:"u = ½(ε₀|E|² + |B|²/μ₀).",in:[["EB","Fields at the point."],["bil","The quadratic form, now with its magnetic part."]]},
+{id:"g_Fstress",out:"F",title:"Force from the Maxwell stress",d:"F = ∮σ·dA over a surface enclosing the charges (minus the change of field momentum inside, added after 1900).",in:[["EB","Fields on a surface surrounding the charges."],["stress","Momentum flux through that surface."],["ddt","Rate of change of field momentum inside."]]},
+{id:"g_ret",out:"pot",title:"Retarded potentials",d:"φ(x,t) = (1/4πε₀)∫ρ(x′, t − |x − x′|/c)/|x − x′| d³x′, and likewise for A.",in:[["rho","Charge sources."],["J","Current sources."],["gfix","Lorenz gauge decouples the equations into □φ = ρ/ε₀, □A = μ₀J."],["wave","The retarded Green's function."]]},
+{id:"g_pot2",out:"pot",title:"Gauge orbit of a pair",d:"All pairs related by gauge transformations form one class.",in:[["phi","A scalar potential, now allowed to depend on time."],["A","A vector potential."],["gauge","Sweeps out the whole orbit."]]},
+{id:"g_pot1",out:"pot",title:"Existence of potentials",d:"Fields obeying ∇·B = 0 and Faraday's law come from some (φ, A), at least locally.",in:[["EB","The fields and their two homogeneous equations."],["poinc","Closed implies exact on regions without holes."]]},
+{id:"g_Arep",out:"A",title:"Pick a representative",d:"A gauge condition selects a concrete A from the class.",in:[["pot","The gauge class."],["gfix","The selection rule (e.g. Coulomb gauge)."]]},
+{id:"g_S",out:"S",title:"Poynting vector",d:"S = E×B/μ₀.",in:[["EB","Fields at the point."],["cross","Forms E×B."],["poynt","Identifies it as the energy flux in the conservation law."]]},
+{id:"g_vac",out:"vac",title:"Mode expansion of free fields",d:"Source-free solutions as sums of plane waves.",in:[["EB","Fields in a source-free region."],["wave","□E = □B = 0 there."],["fourier","Expands in modes e^{i(k·x − ωt)}."]]},
+{id:"g_wave",out:"wavedat",title:"Read off wave data",d:"Each mode has definite k, ω = c|k| and polarization.",in:[["vac","Mode amplitudes."],["fourier","Labels modes by wave vector and polarization."]]},
+{id:"g_g",out:"g",title:"Momentum density",d:"g = S/c².",in:[["S","Energy flux."],["c","Converts energy flux into momentum density."]]},
+{id:"g_FL",out:"F",title:"Lorentz force law",d:"F = q(E + v×B).",in:[["q","Charge of the particle."],["E","Electric field at its location."],["B","Magnetic field at its location."],["v","Its velocity."],["cross","Builds the magnetic part q v×B, perpendicular to v."],["vec","Adds the electric and magnetic parts."]]},
+{id:"g_P1",out:"P",title:"Larmor formula",d:"P = q²a²/(6πε₀c³) for slow charges.",in:[["pot","Liénard–Wiechert potentials of the moving charge."],["traj","Its acceleration."],["wave","Far-field part of the retarded solution."]]},
+{id:"g_P2",out:"P",title:"Flux of the Poynting vector",d:"P = ∮S·dA over a large sphere.",in:[["S","Energy flux far from the charge."],["div","Integrates the flux over the sphere."]]},
+{id:"g_Amu",out:"Amu",title:"Assemble the four-potential",d:"(φ/c, A) transform together as a four-vector.",in:[["pot","Scalar and vector potentials."],["lorentz","How they transform together."]]},
+{id:"g_jmu",out:"jmu",title:"Assemble the four-current",d:"J^μ = (cρ, J).",in:[["rho","Charge density."],["J","Current density."],["lorentz","They transform together as a four-vector."]]},
+{id:"g_Fmink",out:"Fmn",title:"Antisymmetrized derivative of A",d:"F_μν = ∂_μA_ν − ∂_νA_μ (Minkowski).",in:[["Amu","The four-potential."],["lorentz","Guarantees the result transforms as a tensor."]]},
+{id:"g_inv13",out:"inv",title:"Contract the field tensor",d:"F_μνF^μν ∝ |B|² − |E|²/c² and F_μνF̃^μν ∝ E·B.",in:[["Fmn","The field tensor."],["lorentz","Full contractions are unchanged by every boost and rotation."]]},
+{id:"g_T",out:"T",title:"Stress–energy tensor",d:"T^μν = (1/μ₀)(F^μα F^ν_α − ¼ g^μν F_αβ F^αβ).",in:[["Fmn","The field tensor."],["lorentz","Its components transform as a tensor."]]},
+{id:"g_FEL",out:"F",title:"Euler–Lagrange equation for a charge",d:"Gauge-dependent terms cancel and the result is q(E + v×B).",in:[["traj","The path being varied."],["pot","Enters through L = ½mv² − qφ + q v·A."],["action","Stationarity gives the Euler–Lagrange equation."]]},
+{id:"g_phase",out:"phase",title:"Canonical momentum",d:"p = ∂L/∂v = mv + qA.",in:[["traj","Position and velocity."],["pot","A appears in the canonical momentum."],["legendre","Converts velocities into momenta."]]},
+{id:"g_pkin",out:"pkin",title:"Subtract the potential",d:"π = p − qA; the gauge shifts of p and qA cancel.",in:[["phase","Canonical momentum p."],["pot","The term qA to subtract."]]},
+{id:"g_ham",out:"traj",title:"Hamilton's equations",d:"dx/dt = {x, H}, dp/dt = {p, H}.",in:[["phase","State in phase space."],["pb","Generates the flow from H."]]},
+{id:"g_fphase",out:"fphase",title:"Hamiltonian field theory",d:"Canonical pairs from the field Lagrangian, with Gauss's law as a constraint.",in:[["pot","Field variables."],["action","Field Lagrangian density."],["gauge","The constraint generates gauge transformations; orbits are identified."]]},
+{id:"g_cons",out:"cons",title:"Noether charges of matter plus field",d:"Time translations give energy, space translations momentum, rotations angular momentum.",in:[["fphase","Field degrees of freedom."],["phase","Particle degrees of freedom."],["noether","Turns each symmetry into a conserved total."]]},
+{id:"g_noethcont",out:"cont",title:"Charge conservation from gauge symmetry",d:"Invariance of the action under gauge changes forces ∂ρ/∂t + ∇·J = 0.",in:[["noether","Symmetry ↔ conserved current."],["gauge","The symmetry in question."]]},
+{id:"g_FdA",out:"Fmn",title:"F = dA",d:"Gauge shifts A → A + dχ drop out since d²χ = 0.",in:[["Amu","The four-potential."],["ext","Exterior derivative."]]},
+{id:"g_inv",out:"inv",title:"Invariants as forms",d:"F∧F ∝ E·B and F∧⋆F ∝ |E|² − c²|B|².",in:[["Fmn","The field 2-form."],["hodge","Needed for F∧⋆F."],["wedge","Builds the top-degree forms."]]},
+{id:"g_d2cont",out:"cont",title:"Conservation from d² = 0",d:"d⋆J = μ₀⁻¹ d(d⋆F) = 0.",in:[["jmu","The four-current."],["ext","d∘d = 0."],["maxwell","d⋆F = μ₀⋆J."]]},
+{id:"g_bundle",out:"bundle",title:"Glue local potentials",d:"Potentials on overlapping patches differ by gauge transformations, which glue them into a bundle.",in:[["Amu","Local potentials on patches."],["conn","Interprets them as a connection."],["gauge","Transition functions on the overlaps."]]},
+{id:"g_Fcurv",out:"Fmn",title:"Curvature of the connection",d:"F is the curvature 2-form of the U(1) connection.",in:[["bundle","The global geometric state."],["conn","Its curvature."]]},
+{id:"g_hol",out:"hol",title:"Parallel transport around a loop",d:"Holonomy exp(i∮A); classically the loop integral ∮A·dl itself.",in:[["bundle","The connection to transport with."],["line","The closed path."]]}
+];
+
+/* ===================== PART II: TOWARD QUANTUM ELECTRODYNAMICS ===================== */
+STAGES.push(
+{part:"Part II: Toward quantum electrodynamics", years:"1859 – 1926", short:"Quanta", title:"Cracks in the classical picture", paras:[
+`By 1900 the classical theory looked complete, yet it failed on the light emitted by hot bodies. Kirchhoff (1859) showed that the radiation inside a cavity at temperature T has a universal [[bbspec|spectrum]], and by 1900 Otto Lummer, Ernst Pringsheim, Heinrich Rubens and Ferdinand Kurlbaum had measured it precisely. Classical physics makes a definite prediction: treat each radiation mode as an oscillator and give it the average energy kT required by the [[equip|equipartition theorem]]. The result, worked out by Rayleigh (1900) and Jeans (1905), agrees at long wavelengths but makes the energy grow without bound at short ones<<g_RJ>>, what Ehrenfest later called the ultraviolet catastrophe.`,
+`Max Planck found a formula that fits the data in October 1900 and, in December, derived it by assuming that oscillators exchange energy with radiation only in packets E = hν. The [[planck|Planck relation]] introduced a new constant of nature, [[hbar|Planck's constant]], and with it the correct spectrum<<g_planckbb>>. Planck regarded the packets as a feature of emission and absorption, not of light itself.`,
+`Einstein went further in 1905: light itself comes in quanta. This explained the [[photoel|photoelectric effect]], in which the energy of ejected electrons depends on the light's frequency rather than its intensity<<g_photoel>>, contrary to the classical wave picture<<g_photowave>>. Millikan confirmed Einstein's equation in 1916, and Arthur Compton's 1923 X-ray scattering experiments showed that the light quantum, named the [[photon|photon]] by Gilbert Lewis in 1926, carries momentum h/λ as well as energy<<g_photon1>>.`,
+`Atoms posed a second crisis. Rutherford's 1911 nuclear atom has electrons orbiting a tiny nucleus, but an accelerating charge radiates, so by Larmor's formula a classical atom should collapse in about 10⁻¹¹ s while emitting a continuous spectrum<<g_collapse>>. Real atoms are stable and emit sharp [[spectra|spectral lines]], whose hydrogen series Balmer (1885) and Rydberg (1888) had already fitted. Niels Bohr (1913) postulated [[bohr|stationary orbits]] with quantized angular momentum<<g_bohr>>, the atom emitting a quantum hν only when it jumps between them<<g_bohrlines>>. The rules worked for hydrogen but were an uneasy patchwork of classical orbits and quantum conditions.`],
+ eqs:["E = hν = ħω,   p = h/λ","u(ν,T) = (8πhν³/c³) / (e^{hν/kT} − 1)","K_max = hν − W,   hν = Eₙ − Eₘ"]},
+
+{years:"1924 – 1932", short:"Quantum mechanics", title:"Quantum mechanics", paras:[
+`Louis de Broglie proposed in 1924 that matter also has wave properties, with wavelength h/p. In 1925 Werner Heisenberg rebuilt atomic physics from arrays of transition quantities, which Max Born and Pascual Jordan recognized as matrices that do not commute. They found the rule xp − px = iħ, where ħ = h/2π.`,
+`Paul Dirac, reading Heisenberg's paper, noticed that the commutator of two quantum quantities behaves exactly like the Poisson bracket of the corresponding classical ones: both are bilinear, antisymmetric and satisfy the Jacobi identity. His rule replaces {A, B} by [Â, B̂]/iħ<<g_dirac>>. This [[comm|canonical commutation relation]] is the heart of the move from classical to quantum: the commutative algebra of functions on phase space becomes a non-commutative algebra of [[ops|operators]]<<g_ops>>.`,
+`Erwin Schrödinger (1926) wrote a wave equation for de Broglie's waves, the [[schro|Schrödinger equation]], and showed that it reproduces Heisenberg's results. The state of a system is no longer a point (x, p) in phase space but a vector in a [[hilb|Hilbert space]]<<g_hilb>>, a structure John von Neumann made rigorous in 1932. Hydrogen's energy levels now follow from an eigenvalue problem<<g_levels>>, without Bohr's ad hoc orbits.`,
+`Max Born (1926) supplied the interpretation: the wave function gives probabilities. The [[born|Born rule]] turns the state into the statistics of measurement [[expect|outcomes]]<<g_expect>>. Paul Ehrenfest (1927) showed that expectation values of position and momentum obey Newton's laws when the force varies slowly across the wave packet, which is how classical mechanics reappears as a limit<<g_ehren>>.`],
+ eqs:["[x̂, p̂] = iħ,   {A, B} → [Â, B̂]/iħ","iħ ∂ψ/∂t = Ĥψ","Prob(a) = |⟨a|ψ⟩|²,   d⟨x̂⟩/dt = ⟨p̂⟩/m"]},
+
+{years:"1926 – 1980", short:"Minimal coupling", title:"Charges in quantum mechanics", paras:[
+`To put a charge in an electromagnetic field, quantum mechanics takes the classical Hamiltonian H = (p − qA)²/2m + qφ and replaces p by the operator −iħ∇. With this [[mincoup|minimal coupling]]<<g_mincoup>>, the potentials themselves, not only E and B, enter the Schrödinger equation. A gauge transformation of the potentials must then be accompanied by a change of the wave function's phase, ψ → e^{iqχ/ħ}ψ: Weyl's idea of 1929 at work.`,
+`In a magnetic field the kinetic momenta do not commute, just as their Poisson brackets did not. Lev Landau showed in 1930 that an electron's motion in a uniform field is quantized into [[landau|Landau levels]] spaced by ħ times the cyclotron frequency<<g_landau>>. The quantum Hall effect, discovered by Klaus von Klitzing in 1980, is a striking consequence.`,
+`The holonomy of the classical potential becomes measurable. An electron wave split around a solenoid recombines with a relative phase q∮A·dl/ħ, shifting the [[abphase|interference pattern]] although the electron never enters the region where B is non-zero<<g_ab>>. This is the Aharonov–Bohm effect of Part I, now seen from the quantum side.`],
+ eqs:["Ĥ = (−iħ∇ − qA)²/2m + qφ","ψ → e^{iqχ/ħ} ψ","Eₙ = ħω_c (n + ½),   Δθ = qΦ_B/ħ"]},
+
+{years:"1922 – 1932", short:"Dirac equation", title:"The Dirac equation and antimatter", paras:[
+`Schrödinger's equation is not relativistic, and electrons have spin, revealed by Otto Stern and Walther Gerlach (1922) and described by Wolfgang Pauli (1927) with two-component wave functions. In 1928 Dirac found a first-order relativistic equation by taking a square root of the relativistic energy relation. It requires matrices γ^μ obeying the anticommutation rules of a [[clifford|Clifford algebra]]. The [[dirac|Dirac equation]], with minimal coupling built in, is Lorentz-covariant<<g_diraceq>>.`,
+`Its solutions are four-component [[spinor|spinors]]<<g_spinor>>, which transform under a double cover of the Lorentz group. Spin emerges automatically, together with a magnetic moment whose [[gfac|g-factor]] is exactly 2<<g_gfac>> and the fine structure of hydrogen's lines<<g_finestr>>.`,
+`The equation also has negative-energy solutions. Dirac first imagined them filled by a sea of electrons and in 1931 predicted that a hole in the sea would be a particle with the electron's mass and opposite charge. Carl Anderson found the [[positron|positron]] in cosmic rays in 1932<<g_positron>>. Particles can be created and destroyed in pairs, so a theory with a fixed number of particles cannot be the whole story.`],
+ eqs:["(iħγ^μ D_μ − mc) ψ = 0,   D_μ = ∂_μ + (iq/ħ) A_μ","{γ^μ, γ^ν} = 2η^μν","g = 2 (Dirac)"]},
+
+{years:"1925 – 1997", short:"Photons", title:"Quantizing the field: photons", paras:[
+`Field quantization began with the 1925–26 "three-man paper" of Born, Heisenberg and Jordan. Each classical radiation mode is a harmonic oscillator, and quantizing it with the canonical commutator gives [[ladder|creation and annihilation operators]] that add or remove one quantum of energy ħω<<g_ladder>>. The quanta of the electromagnetic field are [[photon|photons]]<<g_photon2>>: Einstein's light quanta follow from Maxwell's theory plus quantization.`,
+`Dirac's 1927 paper on the emission and absorption of radiation treated the field and an atom together. The states of the field live in [[fock|Fock space]] (Vladimir Fock, 1932), which contains any number of photons<<g_fock>>. Even with no photons present the field fluctuates, and these fluctuations drive [[spont|spontaneous emission]]<<g_spont>>, explaining the coefficient Einstein had introduced in 1917.`,
+`Enrico Fermi (1932) wrote the quantized potentials as [[Aop|field operators]] in the Coulomb gauge, the form used in most early calculations<<g_Aop>>. Roy Glauber (1963) showed that coherent states with many photons behave exactly like classical Maxwell fields<<g_coherent>>. The vacuum's zero-point energy has measurable effects: Hendrik Casimir predicted in 1948 that two uncharged parallel conducting plates attract, because they restrict the modes between them<<g_casimir>>, and the [[casimir|Casimir force]] was measured precisely by Steven Lamoreaux in 1997.`],
+ eqs:["[a_k, a_k′†] = δ_kk′,   Ĥ = Σ ħω_k (a_k†a_k + ½)","|n_k⟩ ∈ Fock space","F/A = −π²ħc / 240 d⁴"]},
+
+{years:"1928 – 1947", short:"Infinities", title:"Quantum electrodynamics and its infinities", paras:[
+`Heisenberg and Pauli (1929) formulated a general quantum field theory in which the electron, like the photon, is the quantum of a field. The [[psiop|electron–positron field]]<<g_psiop>> obeys anticommutation relations, which encode Pauli's exclusion principle (Jordan and Wigner, 1928).`,
+`The strength of the interaction is set by the [[alpha|fine-structure constant]] α = e²/4πε₀ħc ≈ 1/137, introduced by Arnold Sommerfeld in 1916<<g_alpha>>. It is a pure number combining the charge, the classical coupling ε₀, the speed of light and Planck's constant. Because α is small, calculations proceed by [[pert|perturbation theory]] as a power series in α.`,
+`First-order results were excellent, for example the Klein–Nishina formula (1929) for Compton scattering. Higher orders gave infinities. J. Robert Oppenheimer (1930) found that the electron's interaction with its own field shifts its energy by an infinite amount, and Victor Weisskopf (1934, 1939) showed the divergence to be milder than the classical one but still present<<g_diverge>>. For nearly two decades the infinities stalled QED.`,
+`Experiment forced the issue. In 1947 Willis Lamb and Robert Retherford found that two hydrogen levels which the Dirac equation predicts to be exactly degenerate are split by about 1058 MHz, the [[lamb|Lamb shift]]<<g_lambdirac>>. In the same year Polykarp Kusch and Henry Foley measured an [[amm|anomalous magnetic moment]]: the electron's g-factor is slightly larger than Dirac's 2<<g_ammdirac>>.`],
+ eqs:["α = e² / 4πε₀ħc ≈ 1/137.036","{ψ̂_a(x), ψ̂_b†(y)} = δ_ab δ³(x − y)","ΔE_Lamb ≈ 1058 MHz × h"]},
+
+{years:"1947 – 1954", short:"Renormalization", title:"Renormalization and Feynman diagrams", paras:[
+`Hans Bethe (1947) estimated the Lamb shift on a train ride by subtracting the infinite self-energy of a free electron from that of a bound one, and found about 1040 MHz. The idea became [[renorm|renormalization]]: the infinities are absorbed into the electron's measured mass and charge, and predictions are expressed in terms of those measured values.`,
+`Sin-Itiro Tomonaga, Julian Schwinger and Richard Feynman built fully relativistic versions of the theory. Feynman's route started from the classical action: in the [[pathint|path integral]] (1948) every possible history contributes a phase e^{iS/ħ}<<g_pathint>>, and the classical path dominates when the action is large compared with ħ<<g_pathclassical>>. Feynman's [[feyn|diagrams]] organize the perturbation series as pictures of photons and electrons being emitted and absorbed<<g_feyn>>.`,
+`Freeman Dyson (1949) proved the approaches equivalent and showed that QED is renormalizable: a finite number of measured quantities absorbs all the infinities, to every order. The theory is packaged in the [[smatrix|S-matrix]] of transition amplitudes<<g_smat>>, from which [[xsec|cross sections]] follow<<g_xsec>>. Schwinger (1948) obtained the anomalous moment α/2π ≈ 0.00116<<g_amm>>, matching Kusch and Foley, and the Lamb shift came out right<<g_lamb>>.`,
+`Renormalization also changes the meaning of charge. Virtual electron–positron pairs screen a charge, so the [[runalpha|effective coupling]] grows at short distances, the vacuum polarization computed by Edwin Uehling in 1935<<g_runalpha>>. Murray Gell-Mann and Francis Low (1954) described how the coupling runs with energy; at the mass of the Z boson α is measured to be about 1/128.`],
+ eqs:["⟨f|S|i⟩ = Σ (Feynman diagrams)","a_e = (g − 2)/2 = α/2π + O(α²)","α(Q) grows from 1/137 to ≈ 1/128 at Q ≈ M_Z c²"]},
+
+{years:"1950 – today", short:"QED as gauge theory", title:"QED as a gauge theory", paras:[
+`The modern view starts from symmetry. Require the theory to be unchanged when the electron field's phase is changed independently at every point, ψ → e^{iqχ(x)/ħ}ψ. Derivatives of ψ then pick up unwanted terms unless they are replaced by covariant derivatives containing a potential, and that potential must transform exactly as the electromagnetic gauge transformation does. The [[localgauge|local gauge principle]]<<g_localgauge>> turns Part I's U(1) connection into the coupling between light and matter.`,
+`The result is the [[qedL|QED Lagrangian]]: the Dirac term for the electron with its covariant derivative, plus the Maxwell term for the photon<<g_qedL>>. Feynman's rules follow from it directly<<g_feyn2>>. John Ward (1950) and Yasushi Takahashi (1957) derived the [[ward|identities]]<<g_ward>> that express gauge invariance among the amplitudes; they keep the photon massless and make charge renormalization the same for every charged particle.`,
+`Yang and Mills (1954) extended the gauge principle to non-commutative groups, the route to the electroweak theory and quantum chromodynamics; QED remains the abelian case. Its predictions are among the most precisely tested in science: the electron's anomalous magnetic moment, computed through fifth order in α, agrees with measurement to roughly a part in a trillion in g<<g_ammprec>>. Maxwell's equations survive as the classical limit of a quantum field, recovered when photon numbers are large.`],
+ eqs:["ℒ_QED = ψ̄(iħcγ^μD_μ − mc²)ψ − (1/4μ₀) F_μνF^μν","D_μ = ∂_μ + (iq/ħ) A_μ","k_μ M^μ = 0  (Ward identity)"]}
+);
+
+NODES.push(
+{id:"bbspec",t:"O",q:true,sym:"u_ν",label:"Blackbody spectrum",d:"Energy density of cavity radiation per unit frequency at temperature T, measured with bolometers around 1900. It has a peak and falls at high frequency, which classical physics cannot reproduce."},
+{id:"equip",t:"M",sym:"½kT",label:"Equipartition theorem",props:["½kT per quadratic degree of freedom","classical statistical mechanics","fails when kT ≪ hν"],d:"Classical statistical mechanics gives every oscillator mean energy kT. Applied to infinitely many radiation modes, it gives infinite energy."},
+{id:"planck",t:"M",q:true,sym:"E=hν",label:"Planck relation",props:["energy exchanged in steps hν","links particle energy to wave frequency","p = h/λ for light"],d:"The first quantum rule. It ties a frequency, a wave property, to an energy, a particle property."},
+{id:"hbar",t:"O",q:true,sym:"ħ",label:"Planck's constant",d:"h ≈ 6.626 × 10⁻³⁴ J s, with ħ = h/2π. The quantum of action; classical physics is the regime where actions are large compared with ħ. Exact by definition in the 2019 SI."},
+{id:"photoel",t:"O",q:true,derived:true,sym:"K_max",label:"Photoelectric effect",d:"Maximum kinetic energy of electrons ejected by light. It rises linearly with frequency above a threshold and does not depend on intensity."},
+{id:"photon",t:"O",q:true,sym:"γ",label:"Photon",d:"A quantum of the electromagnetic field, with energy ħω and momentum ħk. Detected one at a time by photomultipliers and in Compton scattering."},
+{id:"spectra",t:"O",q:true,sym:"λₙₘ",label:"Spectral lines",d:"Sharp wavelengths emitted or absorbed by atoms. Hydrogen's lines fit 1/λ = R(1/m² − 1/n²)."},
+{id:"bohr",t:"S",q:true,sym:"n",label:"Bohr orbits",math:"Discrete set of classical orbits labelled by n, with angular momentum nħ.",d:"The old quantum theory's hybrid state: classical orbits with quantum selection rules. Superseded by quantum mechanics but historically the bridge."},
+{id:"comm",t:"M",q:true,sym:"[,]",label:"Canonical commutator",props:["bilinear","antisymmetric","Jacobi identity","[x̂, p̂] = iħ","non-commutative"],d:"Shares every algebraic property of the Poisson bracket, which is why Dirac could map one to the other. Its non-zero value iħ is the quantum."},
+{id:"ops",t:"M",q:true,sym:"Â",label:"Operator algebra",props:["associative","non-commutative","observables are self-adjoint","eigenvalues = possible outcomes"],d:"Observables become operators on states. Position and momentum no longer commute, so they cannot both be sharp: Heisenberg's uncertainty relation."},
+{id:"schro",t:"M",q:true,sym:"iħ∂ₜ",label:"Schrödinger equation",props:["linear","unitary evolution","first order in time"],d:"iħ ∂ψ/∂t = Ĥψ. Linearity means quantum states superpose, the quantum descendant of the superposition principle of Part I."},
+{id:"hilb",t:"S",q:true,sym:"|ψ⟩",label:"Hilbert-space state",math:"Unit ray in a complex Hilbert space (a vector up to an overall phase).",d:"Replaces the point in phase space. It assigns amplitudes, not definite values, to every observable."},
+{id:"born",t:"M",q:true,sym:"|⟨⟩|²",label:"Born rule",props:["probability = |amplitude|²","non-negative, sums to 1"],d:"Connects the abstract state to what detectors record: frequencies of outcomes over many runs."},
+{id:"expect",t:"O",q:true,derived:true,sym:"⟨Â⟩",label:"Outcome statistics",d:"Probabilities and averages of measurement results over many identically prepared systems."},
+{id:"mincoup",t:"M",q:true,sym:"p−qA",label:"Minimal coupling",props:["p̂ → −iħ∇ − qA","gauge change = local phase change","covariant derivative"],d:"The quantum version of the classical kinetic momentum. It makes the potentials, not only the fields, act on charged quantum particles."},
+{id:"landau",t:"O",q:true,derived:true,sym:"ħω_c",label:"Landau levels",d:"Discrete energies of a charge in a uniform magnetic field, seen in cyclotron resonance and the quantum Hall effect."},
+{id:"abphase",t:"O",q:true,derived:true,sym:"Δθ",label:"Aharonov–Bohm shift",d:"Shift of an interference pattern by qΦ_B/ħ for electrons passing around a region of magnetic flux they never enter."},
+{id:"clifford",t:"M",q:true,sym:"γ^μ",label:"Clifford algebra",props:["{γ^μ, γ^ν} = 2η^μν","anticommuting generators","associative"],d:"The algebra needed to take a square root of p² − m²c². Its anticommutation, not commutation, is what produces spin ½."},
+{id:"dirac",t:"M",q:true,sym:"iγ·D",label:"Dirac equation",props:["linear","first order","Lorentz-covariant","minimal coupling built in"],d:"The relativistic wave equation of the electron, the matter half of QED."},
+{id:"spinor",t:"S",q:true,sym:"ψ",label:"Dirac spinor",math:"4-component field transforming under SL(2,ℂ), the double cover of the Lorentz group.",d:"A spinor changes sign under a full 360° rotation, something no classical vector field does."},
+{id:"gfac",t:"O",q:true,derived:true,sym:"g",label:"Electron g-factor",d:"Ratio of the electron's magnetic moment to its spin in natural units. Dirac predicted exactly 2."},
+{id:"positron",t:"O",q:true,sym:"e⁺",label:"Positron",d:"The electron's antiparticle, same mass, opposite charge. Electron–positron pairs are created and annihilated."},
+{id:"ladder",t:"M",q:true,sym:"a,a†",label:"Creation and annihilation operators",props:["[a, a†] = 1 for photons","{b, b†} = 1 for electrons","raise or lower quanta by one"],d:"Quantizing each field mode as an oscillator. Commutators give bosons (photons); anticommutators give fermions (electrons)."},
+{id:"fock",t:"S",q:true,sym:"|n_k⟩",label:"Fock space",math:"Direct sum of n-particle Hilbert spaces, n = 0, 1, 2, …; basis labelled by occupation numbers.",d:"The state space of a quantum field, in which particle number can change."},
+{id:"Aop",t:"S",q:true,sym:"Â(x)",label:"Field operator",math:"Operator-valued distribution on Fock space (Coulomb gauge: transverse components only).",d:"The quantized electromagnetic potential. Its expectation values in coherent states are classical fields."},
+{id:"spont",t:"O",q:true,derived:true,sym:"A₂₁",label:"Spontaneous emission rate",d:"Rate at which an excited atom emits a photon with no field present, set by vacuum fluctuations."},
+{id:"casimir",t:"O",q:true,derived:true,sym:"F_C",label:"Casimir force",d:"Attraction between uncharged parallel plates due to the change in zero-point energy of the field modes between them."},
+{id:"psiop",t:"S",q:true,sym:"ψ̂",label:"Electron–positron field",math:"Anticommuting operator-valued spinor field on Fock space.",d:"The electron as the quantum of a field. It annihilates electrons and creates positrons."},
+{id:"alpha",t:"O",q:true,derived:true,sym:"α",label:"Fine-structure constant",d:"α = e²/4πε₀ħc ≈ 1/137.036, the dimensionless strength of electromagnetism. Measured from the electron's g-factor and from atom-recoil experiments."},
+{id:"pert",t:"M",q:true,sym:"Σαⁿ",label:"Perturbation series",props:["power series in α","asymptotic rather than convergent","computed order by order"],d:"Expands amplitudes in powers of the small coupling α. Each higher order involves more virtual particles."},
+{id:"lamb",t:"O",q:true,sym:"ΔE_L",label:"Lamb shift",d:"Splitting of about 1058 MHz between hydrogen's 2S½ and 2P½ levels, measured by Lamb and Retherford in 1947."},
+{id:"amm",t:"O",q:true,derived:true,sym:"a_e",label:"Anomalous magnetic moment",d:"a_e = (g − 2)/2 ≈ 0.00115965, measured by Kusch and Foley (1947) and today to about a tenth of a part per billion."},
+{id:"renorm",t:"M",q:true,sym:"Z",label:"Renormalization",props:["absorbs divergences into measured m and e","finitely many parameters (renormalizable)","scale-dependent couplings"],d:"Expresses predictions in terms of measured quantities, so that infinities cancel. Later understood through the renormalization group."},
+{id:"pathint",t:"M",q:true,sym:"∫Dx",label:"Path integral",props:["sum over histories","weight e^{iS/ħ}","classical path = stationary phase"],d:"Quantizes using the classical action directly, so the action principle of Part I becomes the core of quantum theory."},
+{id:"feyn",t:"M",q:true,sym:"FD",label:"Feynman diagrams",props:["propagators and vertices","each vertex contributes √α","combinatorial rules"],d:"Pictorial rules for the terms of the perturbation series."},
+{id:"smatrix",t:"S",q:true,sym:"S_fi",label:"S-matrix",math:"Unitary operator on Fock space mapping incoming to outgoing states.",d:"Packages everything that can be measured in a scattering experiment."},
+{id:"xsec",t:"O",q:true,derived:true,sym:"σ",label:"Cross sections",d:"Scattering rates per unit flux, measured in collision experiments (Compton, Møller, Bhabha scattering)."},
+{id:"runalpha",t:"O",q:true,derived:true,sym:"α(Q)",label:"Running coupling",d:"The effective strength of electromagnetism at momentum transfer Q, measured at colliders: about 1/128 at the Z mass."},
+{id:"localgauge",t:"M",q:true,sym:"U(1)ₓ",label:"Local gauge principle",props:["phase change at each point","forces a covariant derivative","abelian"],d:"Demanding local phase invariance requires a connection, the electromagnetic potential, and fixes how it couples to charge."},
+{id:"qedL",t:"M",q:true,sym:"ℒ_QED",label:"QED Lagrangian",props:["Lorentz-invariant","local U(1) gauge-invariant","renormalizable"],d:"The complete specification of quantum electrodynamics in one line: Dirac field plus Maxwell field, coupled through the covariant derivative."},
+{id:"ward",t:"M",q:true,sym:"WT",label:"Ward–Takahashi identities",props:["consequence of gauge invariance","photon stays massless","universal charge renormalization"],d:"Relations among amplitudes implied by gauge symmetry; they protect the theory's consistency through renormalization."}
+);
+
+GATES.push(
+{id:"g_RJ",out:"bbspec",fail:true,title:"Rayleigh–Jeans law (classical)",d:"u(ν,T) = 8πν²kT/c³: correct at low frequency, infinite total energy.",in:[["vac","Count the radiation modes in the cavity."],["equip","Give each mode energy kT."]]},
+{id:"g_planckbb",out:"bbspec",title:"Planck's law",d:"u(ν,T) = (8πhν³/c³)/(e^{hν/kT} − 1).",in:[["vac","Count the radiation modes."],["planck","Each mode holds energy only in multiples of hν."],["hbar","Sets the size of the steps."]]},
+{id:"g_photowave",out:"photoel",fail:true,title:"Classical wave prediction",d:"Electron energy should grow with intensity and arrive after a delay; neither is observed.",in:[["S","Energy flux of the wave."],["wavedat","Frequency should not matter classically."]]},
+{id:"g_photoel",out:"photoel",title:"Einstein's photoelectric equation",d:"K_max = hν − W.",in:[["planck","Each quantum delivers energy hν."],["hbar","Slope of K_max against ν."],["wavedat","The light's frequency."]]},
+{id:"g_photon1",out:"photon",title:"Light quanta",d:"E = hν, p = h/λ (Einstein 1905, Compton 1923).",in:[["planck","Energy per quantum."],["hbar","Momentum per quantum ħk."],["wavedat","Frequency and wavelength of the light."]]},
+{id:"g_collapse",out:"spectra",fail:true,title:"Classical atom (Larmor)",d:"An orbiting electron radiates continuously and spirals into the nucleus within about 10⁻¹¹ s.",in:[["P","Larmor radiation from the accelerating electron."],["traj","Its shrinking orbit."],["coul","The nuclear attraction."]]},
+{id:"g_bohr",out:"bohr",title:"Bohr's quantization",d:"Angular momentum mvr = nħ selects the allowed orbits.",in:[["coul","Classical orbits in the Coulomb field."],["traj","Orbital motion."],["hbar","The unit of angular momentum."]]},
+{id:"g_bohrlines",out:"spectra",title:"Bohr's frequency rule",d:"hν = Eₙ − Eₘ between stationary orbits.",in:[["bohr","Energies of the stationary orbits."],["planck","Each jump emits one quantum."]]},
+{id:"g_dirac",out:"comm",title:"Dirac's quantization rule",d:"{A, B} → [Â, B̂]/iħ.",in:[["pb","The classical bracket, whose algebra is kept."],["hbar","The constant that makes the algebra non-commutative."]]},
+{id:"g_ops",out:"ops",title:"Phase-space functions become operators",d:"f(x, p) → f(x̂, p̂), with an ordering choice.",in:[["phase","Classical observables are functions on phase space."],["comm","Their quantum versions obey the commutator."]]},
+{id:"g_hilb",out:"hilb",title:"Canonical quantization of the state",d:"Points (x, p) are replaced by wave functions ψ(x); x̂ multiplies, p̂ = −iħ ∂/∂x.",in:[["phase","The classical state space being replaced."],["comm","Fixes how x̂ and p̂ act."],["ops","Operators act on the new states."]]},
+{id:"g_levels",out:"spectra",title:"Hydrogen from the Schrödinger equation",d:"Eₙ = −13.6 eV/n² as eigenvalues of Ĥ.",in:[["hilb","Bound-state wave functions."],["ops","The Hamiltonian operator."],["schro","Stationary states solve Ĥψ = Eψ."],["coul","The Coulomb potential of the nucleus."]]},
+{id:"g_expect",out:"expect",title:"Born rule statistics",d:"Prob(a) = |⟨a|ψ⟩|², ⟨Â⟩ = ⟨ψ|Â|ψ⟩.",in:[["hilb","The prepared state."],["born","Converts amplitudes into probabilities."],["ops","The measured observable."]]},
+{id:"g_ehren",out:"traj",title:"Ehrenfest's theorem (classical limit)",d:"d⟨x̂⟩/dt = ⟨p̂⟩/m, d⟨p̂⟩/dt = ⟨F⟩ ≈ F(⟨x̂⟩).",in:[["hilb","A narrow wave packet."],["schro","Its evolution."],["ops","Expectation values of x̂ and p̂."]]},
+{id:"g_mincoup",out:"mincoup",title:"Quantize the kinetic momentum",d:"π̂ = −iħ∇ − qA; a gauge change becomes a phase change of ψ.",in:[["pkin","The classical gauge-invariant momentum p − qA."],["gauge","The classical gauge freedom."],["comm","Turns p into −iħ∇."]]},
+{id:"g_landau",out:"landau",title:"Landau quantization",d:"Eₙ = ħω_c(n + ½), ω_c = qB/m.",in:[["hilb","Electron states in the plane."],["mincoup","Non-commuting kinetic momenta."],["Bfield","A uniform magnetic field."]]},
+{id:"g_ab",out:"abphase",title:"Aharonov–Bohm phase",d:"Δθ = q∮A·dl/ħ = qΦ_B/ħ.",in:[["hol","The classical holonomy around the solenoid."],["hilb","The electron's two interfering paths."],["mincoup","How A enters the wave function's phase."]]},
+{id:"g_diraceq",out:"dirac",title:"Dirac's relativistic equation",d:"(iħγ^μD_μ − mc)ψ = 0.",in:[["clifford","Matrices that square to the metric."],["lorentz","Required covariance."],["mincoup","The coupling to the potential."]]},
+{id:"g_spinor",out:"spinor",title:"Spinor solutions",d:"Solutions carry spin ½ and come with positive and negative energy.",in:[["dirac","The equation."],["hilb","Solutions as quantum states."]]},
+{id:"g_gfac",out:"gfac",title:"Dirac's magnetic moment",d:"g = 2 exactly at this level of the theory.",in:[["spinor","The electron's spin."],["dirac","Non-relativistic limit gives the Pauli term."],["Bfield","The field the moment couples to."]]},
+{id:"g_finestr",out:"spectra",title:"Fine structure of hydrogen",d:"Levels depend on n and total angular momentum j.",in:[["spinor","Spin–orbit coupled states."],["dirac","The equation solved exactly."],["coul","The nuclear potential."]]},
+{id:"g_positron",out:"positron",title:"Negative-energy solutions",d:"Holes in the Dirac sea behave as antiparticles.",in:[["spinor","Negative-energy components."],["dirac","The equation that forces them."]]},
+{id:"g_ladder",out:"ladder",title:"Each mode is a quantum oscillator",d:"a_k, a_k† with [a_k, a_k′†] = δ_kk′.",in:[["vac","Classical mode amplitudes."],["comm","Promotes them to operators."]]},
+{id:"g_photon2",out:"photon",title:"Photons as field quanta",d:"One photon = one excitation of a mode.",in:[["ladder","a† adds one quantum ħω."],["vac","The mode it belongs to."]]},
+{id:"g_fock",out:"fock",title:"Build Fock space",d:"Apply creation operators to the vacuum |0⟩.",in:[["ladder","Generates every multi-photon state."],["hilb","Each sector is a Hilbert space."]]},
+{id:"g_spont",out:"spont",title:"Vacuum fluctuations drive emission",d:"Dirac 1927: the rate scales as ω³ times the squared dipole matrix element.",in:[["fock","The vacuum and one-photon states."],["ladder","The emission operator a†."],["spectra","The atomic transition."]]},
+{id:"g_Aop",out:"Aop",title:"Canonical quantization of the field",d:"[Âᵢ(x), Π̂ⱼ(y)] = iħ δ⊥ᵢⱼ(x − y) in Coulomb gauge.",in:[["fphase","Classical field phase space."],["comm","Promotes field and conjugate momentum to operators."],["gfix","Coulomb gauge removes redundant components."]]},
+{id:"g_coherent",out:"EB",title:"Coherent states (classical limit)",d:"Glauber 1963: ⟨Ê⟩ and ⟨B̂⟩ obey Maxwell's equations; fluctuations are negligible for many photons.",in:[["fock","Superpositions of all photon numbers."],["ladder","Eigenstates of the annihilation operator."]]},
+{id:"g_casimir",out:"casimir",title:"Zero-point energy between plates",d:"F/A = −π²ħc/240d⁴.",in:[["ladder","Each mode has zero-point energy ½ħω."],["bc","Conducting plates restrict the allowed modes."]]},
+{id:"g_psiop",out:"psiop",title:"Quantize the Dirac field",d:"Expand ψ in modes with anticommuting operators.",in:[["spinor","Classical solutions as modes."],["ladder","Fermionic creation and annihilation operators."]]},
+{id:"g_alpha",out:"alpha",title:"Combine the constants",d:"α = e²/4πε₀ħc ≈ 1/137.036.",in:[["q","The elementary charge e."],["consts","The classical coupling ε₀."],["hbar","Planck's constant."],["c","The speed of light."]]},
+{id:"g_diverge",out:"lamb",fail:true,title:"Naive perturbation theory",d:"Self-energy corrections come out infinite.",in:[["pert","Expand beyond first order."],["Aop","The quantized field."],["psiop","The electron field."]]},
+{id:"g_lambdirac",out:"lamb",fail:true,title:"Dirac's prediction",d:"2S½ and 2P½ exactly degenerate: no shift.",in:[["spinor","Dirac states of hydrogen."],["dirac","The single-particle equation."],["coul","The nuclear potential."]]},
+{id:"g_ammdirac",out:"amm",fail:true,title:"Dirac's prediction",d:"g = 2 exactly, so a = 0.",in:[["gfac","Dirac's value."]]},
+{id:"g_pathint",out:"pathint",title:"Sum over histories",d:"Amplitude = ∫Dx e^{iS[x]/ħ}.",in:[["action","The classical action S."],["hbar","Sets the scale of the phase."],["hilb","Amplitudes between states."]]},
+{id:"g_pathclassical",out:"traj",title:"Stationary phase (classical limit)",d:"When S ≫ ħ, only paths near δS = 0 survive.",in:[["pathint","The sum over histories."],["action","Its stationary point."]]},
+{id:"g_feyn",out:"feyn",title:"Expand the path integral",d:"Each term of the series is a diagram.",in:[["pathint","The generating integral."],["pert","Expansion in α."],["Aop","Photon lines."],["psiop","Electron lines."]]},
+{id:"g_smat",out:"smatrix",title:"Sum diagrams into amplitudes",d:"⟨f|S|i⟩ = sum of diagrams.",in:[["feyn","The diagrams."],["fock","In and out states."]]},
+{id:"g_xsec",out:"xsec",title:"Cross sections from amplitudes",d:"σ ∝ |⟨f|S|i⟩|² summed over final states.",in:[["smatrix","Transition amplitudes."],["born","Squared amplitudes give rates."]]},
+{id:"g_amm",out:"amm",title:"Schwinger's correction",d:"a = α/2π + O(α²).",in:[["feyn","The one-loop vertex diagram."],["renorm","Removes the divergent part."],["alpha","Sets the size."]]},
+{id:"g_lamb",out:"lamb",title:"Renormalized Lamb shift",d:"Self-energy and vacuum polarization give about 1058 MHz.",in:[["feyn","Bound-state radiative diagrams."],["renorm","Subtract the free-electron self-energy."],["spinor","Dirac states of hydrogen."]]},
+{id:"g_runalpha",out:"runalpha",title:"Vacuum polarization",d:"Virtual pairs screen charge; α(Q) grows logarithmically with Q.",in:[["renorm","Scale dependence of the coupling."],["feyn","Loop diagrams of virtual pairs."],["alpha","The low-energy value."]]},
+{id:"g_localgauge",out:"localgauge",title:"Gauge the phase symmetry",d:"Require invariance under ψ → e^{iqχ(x)/ħ}ψ.",in:[["conn","Part I's U(1) connection supplies the covariant derivative."],["gauge","Classical gauge transformations of A."],["spinor","The matter field whose phase is changed."]]},
+{id:"g_qedL",out:"qedL",title:"Assemble the QED Lagrangian",d:"ℒ = ψ̄(iγ^μD_μ − m)ψ − ¼F_μνF^μν (natural units).",in:[["localgauge","Fixes the coupling."],["dirac","The matter term."],["Fmn","The Maxwell term."],["action","Everything follows from one action."]]},
+{id:"g_feyn2",out:"feyn",title:"Feynman rules from the Lagrangian",d:"Propagators and vertices read off ℒ_QED.",in:[["qedL","The Lagrangian."],["pathint","Its quantization."]]},
+{id:"g_ward",out:"ward",title:"Gauge symmetry in amplitudes",d:"k_μ M^μ = 0, Z₁ = Z₂.",in:[["qedL","Gauge-invariant Lagrangian."],["noether","Symmetry ↔ conserved current, now for operators."]]},
+{id:"g_ammprec",out:"amm",title:"Modern QED prediction",d:"a_e computed through order α⁵ (tenth-order diagrams), agreeing with measurement to about 10⁻¹² in g.",in:[["qedL","The full theory."],["feyn","Over 12,000 diagrams at the highest order."],["renorm","Finite renormalized results."],["alpha","Measured independently."],["ward","Guarantees consistency."]]}
+);
+
+/* ===================== DERIVED STRUCTURE ===================== */
+const TYPES = {
+  O:{name:"Observable", plural:"Observables", v:"--obs"},
+  M:{name:"Model", plural:"Models", v:"--model"},
+  S:{name:"State", plural:"States", v:"--state"}
+};
+const byId = {}; NODES.forEach(n=>{ byId[n.id]=n; n.era = n.q ? "q" : "c"; });
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const QSTART = STAGES.findIndex(s=>s.part)+1;
+
+function parse(raw){
+  const marks = [];
+  raw = raw.replace(/<<(\w+)>>/g, (m,g)=>{ marks.push(g); return ""; });
+  const refs = []; let html = "", last = 0, m;
+  const re = /\[\[(\w+)(?:\|([^\]]+))?\]\]/g;
+  while ((m = re.exec(raw))){
+    html += esc(raw.slice(last, m.index));
+    const n = byId[m[1]]; refs.push(m[1]);
+    html += `<button class="term t${n.t}${n.q?" tq":""}" data-node="${n.id}">${esc(m[2]||n.label)}</button>`;
+    last = re.lastIndex;
+  }
+  html += esc(raw.slice(last));
+  return {html, refs, marks};
+}
+
+const PARAS = [];
+STAGES.forEach((st,si)=>{
+  st.first = PARAS.length;
+  st.paras.forEach(raw=>{ const p = parse(raw); p.stage = si+1; p.k = PARAS.length; PARAS.push(p); });
+});
+const mentions = {};
+PARAS.forEach(p=>p.refs.forEach(id=>{ (mentions[id] ||= []); if (!mentions[id].includes(p.k)) mentions[id].push(p.k); }));
+NODES.forEach(n=>{ n.step = mentions[n.id] ? mentions[n.id][0] : PARAS.length-1; n.s = PARAS[n.step].stage; });
+const markStep = {};
+PARAS.forEach(p=>p.marks.forEach(g=>{ if (markStep[g]==null) markStep[g] = p.k; }));
+
+const ROUTES = GATES.map((g,i)=>{
+  const step = Math.max(byId[g.out].step, ...g.in.map(([s])=>byId[s].step), markStep[g.id] ?? -1);
+  const tq = byId[g.out].q, anyC = g.in.some(([s])=>!byId[s].q), anyQ = g.in.some(([s])=>byId[s].q);
+  const kind = g.fail ? "fail" : tq ? (anyC ? "quantize" : "quantum") : (anyQ ? "limit" : "classical");
+  return {id:g.id, order:i, target:g.out, inputs:g.in, title:g.title, d:g.d||"", fail:!!g.fail, kind, step, s:PARAS[step].stage};
+});
+const rById = {}; ROUTES.forEach(r=>rById[r.id]=r);
+const routesInto = {}, routesUsing = {};
+ROUTES.forEach(r=>{
+  (routesInto[r.target] ||= []).push(r);
+  r.inputs.forEach(([s])=>(routesUsing[s] ||= []).push(r));
+});
+Object.values(routesInto).forEach(a=>a.sort((x,y)=>x.step-y.step||x.order-y.order));
+const lab = id => byId[id].label;
+const KIND_TEXT = {
+  classical:"Classical route", quantum:"Quantum route", fail:"Failed classical prediction",
+  quantize:"Quantization: classical inputs give a quantum result", limit:"Classical limit: quantum structure gives back a classical result"
+};
+
+/* ===================== READER ===================== */
+const reader = document.getElementById("reader");
+let rh = `<div class="intro"><h2>From Maxwell to quantum electrodynamics</h2>
+<p>This note follows electromagnetism from rubbed amber to quantum electrodynamics. Part I builds the classical theory; Part II shows how it breaks and how quantum theory rebuilds it. As you read, the network beside the text grows with you: each quantity, law or mathematical structure appears at the paragraph that introduces it, and each connection appears where the text explains it.</p>
+<p>Coloured words are nodes: amber for observables, violet for models, teal for states, with a vermilion ring for quantum concepts. In the network, blue and magenta edges are classical, vermilion and gold edges are quantum, gradient edges cross between the two, and broken grey routes are classical predictions that fail.</p></div>`;
+STAGES.forEach((st,i)=>{
+  if (i===0) rh += `<div class="parthead"><span>Part I</span>The classical theory</div>`;
+  if (st.part) rh += `<div class="parthead q"><span>Part II</span>Toward quantum electrodynamics</div>`;
+  rh += `<section id="sec${i+1}" class="${i+1>=QSTART?"qsec":""}"><div class="secthead"><div class="yrs">${esc(st.years)}</div><h2><span class="num">${i+1}.</span>${esc(st.title)}</h2></div>`;
+  for (let k=st.first; k<st.first+st.paras.length; k++) rh += `<p class="para" data-k="${k}">${PARAS[k].html}</p>`;
+  rh += `<div class="eqs">${st.eqs.map(e=>`<div>${esc(e)}</div>`).join("")}</div></section>`;
+});
+rh += `<p class="endnote">End of the note. Scroll back to watch the network rewind to any earlier moment, or use “Whole network” to see everything at once.</p>`;
+reader.innerHTML = rh;
+const paraEls = [...reader.querySelectorAll("p.para")];
+
+/* ===================== STATE ===================== */
+let step = -1, stage = 0, selected = null, selRoute = null, selEdge = null, hoverIds = new Set();
+const typeOn = {O:true,M:true,S:true};
+let emphasize = false;
+const desktop = () => window.matchMedia("(min-width: 901px)").matches;
+
+/* ===================== GRAPH ===================== */
+const W = 1200, colX = {M:330, S:690, O:1040};
+const stageY = s => 70 + (s-1)*74 + (s>=QSTART ? 60 : 0);
+const BOUNDARY = (stageY(QSTART-1) + stageY(QSTART))/2;
+const LAST_Y = stageY(STAGES.length);
+const svg = d3.select("#graph");
+const defs = svg.append("defs");
+["--and","--or","--qand","--qor","--fail"].forEach(v=>{
+  defs.append("marker").attr("id","ar"+v).attr("viewBox","0 0 10 10").attr("refX",9).attr("refY",5)
+    .attr("markerWidth",6.5).attr("markerHeight",6.5).attr("orient","auto")
+    .append("path").attr("d","M0,1 L10,5 L0,9 z").style("fill",`var(${v})`);
+});
+const gradDefs = defs.append("g");
+const root = svg.append("g");
+const bgG = root.append("g"), routeG = root.append("g"), nodeG = root.append("g");
+const zoom = d3.zoom().scaleExtent([0.15,3.5]).on("zoom", e=>root.attr("transform", e.transform));
+svg.call(zoom).on("dblclick.zoom", null);
+svg.on("click", e=>{ if (e.target===svg.node()) closeCard(); });
+
+const eraG = bgG.append("g");
+Object.entries(colX).forEach(([t,x])=>{
+  bgG.append("rect").attr("class","colband").attr("x",x-150).attr("y",-50).attr("width",300).attr("height",LAST_Y+110).attr("rx",18);
+  bgG.append("text").attr("class","colhead").attr("x",x).attr("y",-22).attr("text-anchor","middle").text(TYPES[t].plural);
+});
+const stageLines = bgG.append("g");
+
+function drawEra(){
+  eraG.selectAll("*").remove();
+  eraG.append("text").attr("class","eralabel").attr("x",4).attr("y",-22).text("CLASSICAL");
+  if (stage < QSTART) return;
+  eraG.append("rect").attr("class","qband").attr("x",-20).attr("y",BOUNDARY).attr("width",W+40).attr("height",LAST_Y-BOUNDARY+80);
+  eraG.append("line").attr("class","qline").attr("x1",-20).attr("x2",W+20).attr("y1",BOUNDARY).attr("y2",BOUNDARY);
+  eraG.append("text").attr("class","eralabel q").attr("x",4).attr("y",BOUNDARY+18).text("QUANTUM");
+  eraG.append("text").attr("class","qlinelabel").attr("x",96).attr("y",BOUNDARY+18).text("Planck, 1900: the quantum of action ħ");
+}
+
+const radius = x => x.t==="M" ? 17 : 20;
+const symW = x => Math.max(30, [...x.sym.replace("_","")].length*8.2 + 14);
+function hexPath(hw,h){ const a=h/2, b=hw, c=hw-10; return `M${-b},0 L${-c},${-a} L${c},${-a} L${b},0 L${c},${a} L${-c},${a} Z`; }
+
+const sim = d3.forceSimulation()
+  .force("link", d3.forceLink().id(d=>d.id).distance(110).strength(l=> Math.abs(l.source.s-l.target.s)>3 ? 0.015 : 0.09))
+  .force("charge", d3.forceManyBody().strength(-300).distanceMax(400))
+  .force("x", d3.forceX(d=>colX[d.t]).strength(0.6))
+  .force("y", d3.forceY(d=>stageY(d.s)).strength(0.4))
+  .force("collide", d3.forceCollide(35))
+  .alphaDecay(0.04)
+  .on("tick", ticked)
+  .on("end", ()=>{ if (pendingFit){ pendingFit=false; if (document.getElementById("autofit").checked) fit(); } });
+let pendingFit = false;
+
+let nodeSel = nodeG.selectAll(".node"), visRoutes = [], visSet = new Set();
+
+function symText(sel){
+  sel.each(function(d){
+    const t = d3.select(this);
+    const [main, sub] = d.sym.split("_");
+    t.append("tspan").text(main);
+    if (sub) t.append("tspan").attr("dy","3").attr("font-size","10").text(sub);
+  });
+}
+const eraAnd = e => e==="q" ? "--qand" : "--and";
+const eraOr  = e => e==="q" ? "--qor"  : "--or";
+let gradCount = 0;
+
+function rebuild(){
+  const visNodes = NODES.filter(n=>n.step<=step && typeOn[n.t]);
+  visSet = new Set(visNodes.map(n=>n.id));
+  visRoutes = ROUTES.filter(r=>r.step<=step && visSet.has(r.target))
+    .map(r=>({...r, vin:r.inputs.filter(([s])=>visSet.has(s) && s!==r.target)})).filter(r=>r.vin.length);
+  const cnt = {}, ok = {};
+  visRoutes.forEach(r=>{ r.idx = cnt[r.target]||0; cnt[r.target] = r.idx+1; if (!r.fail) ok[r.target]=(ok[r.target]||0)+1; });
+  visRoutes.forEach(r=>{ r.n = cnt[r.target]; r.nOk = ok[r.target]||0; });
+
+  visNodes.forEach(x=>{
+    if (x.x!=null) return;
+    x.x = colX[x.t] + (Math.random()-.5)*60;
+    x.y = stageY(x.s) + (Math.random()-.5)*30;
+  });
+
+  const simLinks = [];
+  visRoutes.forEach(r=>r.vin.forEach(([s])=>simLinks.push({source:byId[s], target:byId[r.target]})));
+
+  routeG.selectAll("*").remove(); gradDefs.selectAll("*").remove(); gradCount = 0;
+  visRoutes.forEach(r=>{
+    const T = byId[r.target];
+    const g = routeG.append("g").attr("class",`route-g k-${r.kind}${r.step===step?" fresh":""}`).datum(r);
+    const multi = r.vin.length>1;
+    const stemVar = r.fail ? "--fail" : (r.nOk>1 ? eraOr(T.era) : eraAnd(T.era));
+    r.inEls = r.vin.map(([s])=>{
+      const S = byId[s];
+      let stroke, grad = null, endVar;
+      if (r.fail){ stroke = "var(--fail)"; endVar = "--fail"; }
+      else {
+        endVar = multi ? eraAnd(T.era) : stemVar;
+        if (S.era !== T.era){
+          const id = "eg"+(gradCount++);
+          grad = gradDefs.append("linearGradient").attr("id",id).attr("gradientUnits","userSpaceOnUse");
+          grad.append("stop").attr("offset","0%").style("stop-color",`var(${eraAnd(S.era)})`);
+          grad.append("stop").attr("offset","100%").style("stop-color",`var(${endVar})`);
+          stroke = `url(#${id})`;
+        } else stroke = `var(${endVar})`;
+      }
+      const p = g.append("path").attr("class","vis"+(S.era!==T.era&&!r.fail?" bridge":"")).style("stroke",stroke)
+        .attr("marker-end", multi ? null : `url(#ar${endVar})`);
+      if (r.fail) p.attr("stroke-dasharray","5 4");
+      const h = g.append("path").attr("class","hit").on("click",e=>{e.stopPropagation(); selectRoute(r.id,s);});
+      h.append("title").text(`${lab(s)} → ${lab(r.target)}`);
+      return {s,p,h,grad};
+    });
+    if (multi){
+      r.stem = g.append("path").attr("class","stem").style("stroke",`var(${stemVar})`).attr("marker-end",`url(#ar${stemVar})`);
+      if (r.fail) r.stem.attr("stroke-dasharray","5 4");
+      r.stemHit = g.append("path").attr("class","hit").on("click",e=>{e.stopPropagation(); selectRoute(r.id,null);});
+      r.stemHit.append("title").text(`${r.title} → ${lab(r.target)}`);
+      r.dot = g.append("circle").attr("class","junction").attr("r",3.6).style("fill",`var(${r.fail?"--fail":eraAnd(T.era)})`)
+        .on("click",e=>{e.stopPropagation(); selectRoute(r.id,null);});
+    }
+    if (r.fail){
+      r.cross = g.append("text").attr("class","failx").attr("text-anchor","middle").attr("dy","4").text("✕")
+        .on("click",e=>{e.stopPropagation(); selectRoute(r.id,null);});
+    }
+  });
+
+  nodeSel = nodeG.selectAll(".node").data(visNodes, d=>d.id).join(enter=>{
+    const g = enter.append("g").attr("class",d=>`node t${d.t} era-${d.era}`).attr("tabindex",0).attr("role","button")
+      .attr("aria-label",d=>`${d.q?"Quantum ":""}${TYPES[d.t].name.toLowerCase()}: ${d.label}`)
+      .on("click",(e,d)=>{e.stopPropagation(); select(d.id);})
+      .on("keydown",(e,d)=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault(); select(d.id);} })
+      .call(d3.drag()
+        .on("start",(e,d)=>{ if(!e.active) sim.alphaTarget(0.2).restart(); d.fx=d.x; d.fy=d.y; })
+        .on("drag",(e,d)=>{ d.fx=e.x; d.fy=e.y; })
+        .on("end",(e,d)=>{ if(!e.active) sim.alphaTarget(0); d.fx=null; d.fy=null; }));
+    g.each(function(d){
+      const s = d3.select(this), cv = `var(${TYPES[d.t].v})`;
+      const soft = d.q ? `color-mix(in srgb, ${cv} 22%, var(--qtint))` : `color-mix(in srgb, ${cv} 16%, var(--panel))`;
+      s.append("circle").attr("class","halo").attr("r",d.t==="O"?28:Math.max(27, symW(d)/2+11)).style("stroke",cv);
+      if (d.step===step) s.append("circle").attr("class","pulse").style("stroke",d.q?"var(--qnode)":cv);
+      if (d.t==="O"){
+        if (d.q) s.append("circle").attr("class","qring").attr("r",d.derived?25.5:22);
+        if (d.derived) s.append("circle").attr("r",21.5).style("fill","none").style("stroke",cv).attr("stroke-dasharray","3 3").attr("stroke-width",1.2);
+        s.append("circle").attr("class","shape").attr("r",17).style("fill",soft).style("stroke",cv).attr("stroke-width",2);
+      } else if (d.t==="M"){
+        const w = symW(d);
+        if (d.q) s.append("rect").attr("class","qring").attr("x",-w/2-5).attr("y",-19).attr("width",w+10).attr("height",38).attr("rx",8);
+        s.append("rect").attr("class","shape").attr("x",-w/2).attr("y",-14).attr("width",w).attr("height",28).attr("rx",5).style("fill",soft).style("stroke",cv).attr("stroke-width",2);
+      } else {
+        const hw = (symW(d)+12)/2;
+        if (d.q) s.append("path").attr("class","qring").attr("d",hexPath(hw+6,40));
+        s.append("path").attr("class","shape").attr("d",hexPath(hw,30)).style("fill",soft).style("stroke",cv).attr("stroke-width",2);
+      }
+      s.append("text").attr("class","sym").attr("text-anchor","middle").attr("dy","5").call(symText);
+      s.append("text").attr("class","lbl").attr("text-anchor","middle").attr("y",d.t==="O"?(d.derived&&d.q?41:37):(d.q?35:31)).text(d.label);
+    });
+    return g;
+  }, update=>update, exit=>exit.remove());
+  nodeSel.classed("curstage", d=>d.s===stage);
+
+  drawEra();
+  stageLines.selectAll("*").remove();
+  for (let s=1; s<=stage; s++){
+    stageLines.append("line").attr("class","stageline").attr("x1",150).attr("x2",1190).attr("y1",stageY(s)).attr("y2",stageY(s));
+    stageLines.append("text").attr("class","stagelabel"+(s===stage?" cur":"")+(s>=QSTART?" q":"")).attr("x",4).attr("y",stageY(s)+4).text(`${s}. ${STAGES[s-1].short}`);
+  }
+
+  sim.nodes(visNodes);
+  sim.force("link").links(simLinks);
+  sim.alpha(visNodes.length ? 0.6 : 0).restart();
+  ticked();
+
+  document.getElementById("emptyMsg").style.display = visNodes.length ? "none" : "grid";
+  const nQ = visNodes.filter(x=>x.q).length, nBr = visRoutes.filter(r=>r.kind==="quantize"||r.kind==="limit").length, nF = visRoutes.filter(r=>r.fail).length;
+  document.getElementById("cap2").textContent = visNodes.length
+    ? `${visNodes.length} nodes (${nQ} quantum), ${visRoutes.length} routes` + (stage>=QSTART ? `, ${nBr} crossing the classical–quantum boundary, ${nF} failed classical predictions` : "")
+    : "";
+  applyHighlight();
+}
+
+function shorten(ax,ay,bx,by,r){ const dx=bx-ax, dy=by-ay, l=Math.hypot(dx,dy)||1; return [ax+dx/l*r, ay+dy/l*r]; }
+function setGrad(e, x1,y1,x2,y2){ if (e.grad) e.grad.attr("x1",x1).attr("y1",y1).attr("x2",x2).attr("y2",y2); }
+function ticked(){
+  visRoutes.forEach(r=>{
+    const T = byId[r.target]; if (T.x==null) return;
+    const P = r.vin.map(([s])=>byId[s]);
+    if (r.vin.length===1){
+      const S = P[0], off = (r.idx-(r.n-1)/2)*22;
+      const dx=T.x-S.x, dy=T.y-S.y, l=Math.hypot(dx,dy)||1;
+      const cx=(S.x+T.x)/2 - dy/l*off, cy=(S.y+T.y)/2 + dx/l*off;
+      const [x1,y1]=shorten(S.x,S.y,cx,cy,radius(S)-2), [x2,y2]=shorten(T.x,T.y,cx,cy,radius(T)+5);
+      const d=`M${x1},${y1}Q${cx},${cy} ${x2},${y2}`;
+      r.inEls[0].p.attr("d",d); r.inEls[0].h.attr("d",d); setGrad(r.inEls[0],x1,y1,x2,y2);
+      if (r.cross) r.cross.attr("x",(x1+2*cx+x2)/4).attr("y",(y1+2*cy+y2)/4);
+      return;
+    }
+    const Cx=d3.mean(P,p=>p.x), Cy=d3.mean(P,p=>p.y);
+    let vx=Cx-T.x, vy=Cy-T.y; const dist=Math.hypot(vx,vy)||1; vx/=dist; vy/=dist;
+    const off=(r.idx-(r.n-1)/2)*20, reach=Math.min(72, Math.max(38, dist*0.42));
+    const Jx=T.x+vx*reach-vy*off, Jy=T.y+vy*reach+vx*off;
+    r.inEls.forEach(e=>{
+      const S=byId[e.s], pull=Math.min(70, Math.hypot(S.x-Jx,S.y-Jy)*0.5);
+      const cx=Jx+vx*pull, cy=Jy+vy*pull;
+      const [x1,y1]=shorten(S.x,S.y,cx,cy,radius(S)-2);
+      const d=`M${x1},${y1}Q${cx},${cy} ${Jx},${Jy}`;
+      e.p.attr("d",d); e.h.attr("d",d); setGrad(e,x1,y1,Jx,Jy);
+    });
+    const [x2,y2]=shorten(T.x,T.y,Jx,Jy,radius(T)+5);
+    const sd=`M${Jx},${Jy}L${x2},${y2}`;
+    r.stem.attr("d",sd); r.stemHit.attr("d",sd); r.dot.attr("cx",Jx).attr("cy",Jy);
+    if (r.cross) r.cross.attr("x",(Jx+x2)/2).attr("y",(Jy+y2)/2);
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+
+function fit(dur=650, mode="follow"){
+  let ns = sim.nodes(); if (!ns.length) return;
+  const follow = mode==="follow" && stage>5;
+  if (follow){ const near = ns.filter(d=>d.s>=stage-4); if (near.length) ns = near; }
+  const x0 = -20, x1 = W+20;
+  const y0=Math.min(follow ? stageY(stage-4)-50 : -50, d3.min(ns,d=>d.y)-45);
+  const y1=Math.max(d3.max(ns,d=>d.y)+60, stageY(stage)+50);
+  const el=svg.node(), w=el.clientWidth, h=el.clientHeight, topPad=desktop()?64:44;
+  const k=Math.min(w/(x1-x0), (h-topPad)/(y1-y0))*0.97;
+  let ty = topPad - k*y0;
+  if (follow && k*(y1-y0) < (h-topPad)) ty = h*0.97 - k*y1;   // spare height: keep current stage low, show history above
+  const tr=d3.zoomIdentity.translate((w-k*(x1+x0))/2, ty).scale(k);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (reduce||!dur) ? svg.call(zoom.transform,tr) : svg.transition().duration(dur).call(zoom.transform,tr);
+}
+let fitTimer = null;
+function scheduleFit(){
+  if (!document.getElementById("autofit").checked) return;
+  clearTimeout(fitTimer); pendingFit = true; fitTimer = setTimeout(()=>fit(), 450);
+}
+
+/* ===================== STEP (reading position) ===================== */
+function setStep(k){
+  if (k===step) return;
+  const prevCount = NODES.filter(n=>n.step<=step).length, prevStage = stage;
+  step = k; stage = k>=0 ? PARAS[k].stage : 0;
+  paraEls.forEach(p=>p.classList.toggle("active", +p.dataset.k===k));
+  if (selected && byId[selected].step>step) closeCard();
+  if (selRoute && rById[selRoute].step>step) closeCard();
+  rebuild();
+  renderRail();
+  document.getElementById("cap1").textContent = stage ? `${stage}. ${STAGES[stage-1].title}` : "Introduction";
+  document.querySelector(".caption").classList.toggle("q", stage>=QSTART);
+  if (selected || selRoute) renderCard();
+  const nowCount = NODES.filter(n=>n.step<=step).length;
+  if (nowCount!==prevCount || stage!==prevStage) scheduleFit();
+}
+function readingLine(){
+  if (desktop()){ const r = reader.getBoundingClientRect(); return r.top + r.height*0.38; }
+  const c = document.querySelector(".canvas").getBoundingClientRect();
+  return c.bottom + (window.innerHeight - c.bottom)*0.3;
+}
+function computeStep(){
+  const line = readingLine();
+  let k = -1;
+  for (const p of paraEls){ if (p.getBoundingClientRect().top <= line) k = +p.dataset.k; else break; }
+  const atEnd = desktop() ? reader.scrollTop + reader.clientHeight >= reader.scrollHeight - 4
+                          : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4;
+  if (atEnd) k = PARAS.length-1;
+  setStep(k);
+}
+let raf = null;
+const onScroll = ()=>{ if (raf) return; raf = requestAnimationFrame(()=>{ raf=null; computeStep(); }); };
+reader.addEventListener("scroll", onScroll, {passive:true});
+window.addEventListener("scroll", onScroll, {passive:true});
+function scrollToPara(k){
+  const el = paraEls[k]; if (!el) return;
+  const delta = el.getBoundingClientRect().top - (readingLine() - 12);
+  const smooth = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  if (desktop()) reader.scrollBy({top:delta, behavior:smooth}); else window.scrollBy({top:delta, behavior:smooth});
+}
+
+/* ===================== RAIL ===================== */
+const rail = document.getElementById("rail");
+function renderRail(){
+  rail.innerHTML = STAGES.map((s,i)=>{
+    const sep = s.part ? `<span class="railsep" aria-hidden="true">ħ</span>` : "";
+    return sep + `<button class="tick ${i+1>=QSTART?"qt":""} ${i+1<stage?"done":""} ${i+1===stage?"cur":""}" data-st="${i}" title="${esc(s.years)}: ${esc(s.title)}" ${i+1===stage?'aria-current="step"':""}><span class="bar"></span>${i+1}. ${esc(s.short)}</button>`;
+  }).join("");
+  const cur = rail.querySelector(".cur"); if (cur) rail.scrollLeft = cur.offsetLeft - rail.clientWidth/2 + cur.offsetWidth/2;
+}
+rail.addEventListener("click", e=>{ const b=e.target.closest("[data-st]"); if (b) scrollToPara(STAGES[+b.dataset.st].first); });
+
+/* ===================== HIGHLIGHT & SELECTION ===================== */
+function applyHighlight(){
+  const focus = new Set([...(step>=0?PARAS[step].refs:[]), ...hoverIds]);
+  nodeSel.classed("focus", d=>focus.has(d.id));
+  let nodes=null, routes=null;
+  if (selected && visSet.has(selected)){
+    nodes = new Set([selected]); routes = new Set();
+    visRoutes.forEach(r=>{ if (r.target===selected || r.vin.some(([s])=>s===selected)){ routes.add(r.id); nodes.add(r.target); r.vin.forEach(([s])=>nodes.add(s)); } });
+  } else if (selRoute){
+    const r = visRoutes.find(x=>x.id===selRoute);
+    if (r){ nodes = new Set([r.target, ...r.vin.map(([s])=>s)]); routes = new Set([r.id]); }
+  } else if (emphasize){
+    nodes = new Set(); routes = new Set();
+    visRoutes.forEach(r=>{ if (r.kind!=="classical"){ routes.add(r.id); nodes.add(r.target); r.vin.forEach(([s])=>nodes.add(s)); } });
+    visSet.forEach(id=>{ if (byId[id].q) nodes.add(id); });
+  }
+  nodeSel.classed("dim", d=>nodes && !nodes.has(d.id)).classed("sel", d=>d.id===selected);
+  routeG.selectAll(".route-g").classed("dim", r=>routes && !routes.has(r.id)).classed("sel", r=>!!selRoute && routes && routes.has(r.id));
+  visRoutes.forEach(r=>r.inEls.forEach(e=>e.p.classed("selEdge", !!selEdge && r.id===selRoute && e.s===selEdge)));
+}
+function select(id){ selected=id; selRoute=null; selEdge=null; applyHighlight(); renderCard(); }
+function selectRoute(rid, src){ selRoute=rid; selEdge=src; selected=null; applyHighlight(); renderCard(); }
+function closeCard(){ selected=null; selRoute=null; selEdge=null; document.getElementById("card").classList.remove("open"); applyHighlight(); }
+document.getElementById("cardX").onclick = closeCard;
+document.addEventListener("keydown", e=>{ if (e.key==="Escape") closeCard(); });
+reader.addEventListener("click", e=>{ const t=e.target.closest(".term"); if (t) select(t.dataset.node); });
+reader.addEventListener("mouseover", e=>{ const t=e.target.closest(".term"); if (t){ hoverIds=new Set([t.dataset.node]); applyHighlight(); } });
+reader.addEventListener("mouseout", e=>{ const t=e.target.closest(".term"); if (t){ hoverIds=new Set(); applyHighlight(); } });
+
+/* ===================== CARD ===================== */
+const cardBody = document.getElementById("cardBody");
+function chip(id){ const x=byId[id]; return `<button class="chip${x.q?" qchip":""}" data-sel="${id}"><span class="sw" style="background:var(${TYPES[x.t].v})"></span>${esc(x.label)}</button>`; }
+const where = k => `section ${PARAS[k].stage}, ${STAGES[PARAS[k].stage-1].short}`;
+function snippet(k){ const t = paraEls[k].textContent; return t.length>110 ? t.slice(0,110).replace(/\s\S*$/,"")+"…" : t; }
+function kindTag(r){ return `<span class="kind k-${r.kind}">${esc(KIND_TEXT[r.kind])}</span>`; }
+function routeBlock(r){
+  const and = r.inputs.length>1;
+  return `<div class="route ${r.fail?"failr":""}"><button class="rt" data-route="${r.id}"><span class="gl ${r.fail?"FAIL":and?"AND":"ONE"}">${r.fail?"FAILS":and?"AND":"ONE INPUT"}</span>${esc(r.title)}</button>
+   <div style="margin-top:4px">${kindTag(r)}</div>
+   <div class="hint" style="margin-top:3px">${esc(r.d)}</div>
+   <ul>${r.inputs.map(([s,d])=>`<li><button class="lnk" data-sel="${s}">${esc(lab(s))}</button>${byId[s].q?' <span class="qmini">quantum</span>':""} <span>${esc(d)}</span></li>`).join("")}</ul>
+   <div class="hint" style="margin-top:4px">Appears in ${where(r.step)}.</div></div>`;
+}
+function renderCard(){
+  let h = "";
+  if (selected){
+    const x = byId[selected], ty = TYPES[x.t];
+    h += `<span class="badge" style="background:var(${ty.v})">${ty.name}${x.derived?", derived":""}</span> <span class="badge era ${x.q?"q":"c"}">${x.q?"Quantum":"Classical"}</span>
+      <div class="sym-big">${esc(x.sym.replace("_",""))}</div><h2>${esc(x.label)}</h2>`;
+    if (x.step>step) h += `<p class="hint">This appears later in the note, in ${where(x.step)}.</p>`;
+    else h += `<div class="kv">Introduced in ${where(x.step)}</div>`;
+    if (x.math) h += `<h3>Mathematical structure</h3><div class="mstruct">${esc(x.math)}</div>`;
+    if (x.props) h += `<h3>Mathematical properties</h3><div class="props">${x.props.map(p=>`<span class="prop">${esc(p)}</span>`).join("")}</div>`;
+    h += `<p class="desc">${esc(x.d)}</p>`;
+    const all = routesInto[x.id]||[], now = all.filter(r=>r.step<=step), later = all.length-now.length;
+    const nowOk = now.filter(r=>!r.fail);
+    h += `<h3>How it is obtained so far</h3>`;
+    if (!now.length) h += `<p class="hint">${x.t==="M"?"Taken as a given law or mathematical structure at this point.":"Primitive: taken from measurement or specification at this point."}${later?` ${later} route${later>1?"s":""} to it appear${later>1?"":"s"} later.`:""}</p>`;
+    else {
+      if (nowOk.length>1) h += `<p class="hint"><span class="gl OR">OR</span> ${nowOk.length} working routes; any one is enough, and where several apply they agree.${later?` ${later} more later.`:""}</p>`;
+      else if (later) h += `<p class="hint">${later} further route${later>1?"s":""} appear${later>1?"":"s"} later in the note.</p>`;
+      if (now.some(r=>r.fail)) h += `<p class="hint"><span class="gl FAIL">FAILS</span> Broken grey routes show classical predictions that disagree with experiment.</p>`;
+      h += now.map(routeBlock).join("");
+    }
+    const uses = (routesUsing[x.id]||[]).filter(r=>r.step<=step);
+    h += `<h3>Feeds into</h3>` + (uses.length ? `<div class="chips">${[...new Set(uses.map(r=>r.target))].map(chip).join("")}</div>` : `<p class="hint">Nothing yet at this point in the note.</p>`);
+    const ms = mentions[x.id]||[];
+    h += `<h3>Discussed in the note</h3>` + ms.map(k=>`<button class="mention ${k>step?"future":""}" data-para="${k}"><b>${where(k)}</b><br>${esc(snippet(k))}</button>`).join("");
+  } else if (selRoute){
+    const r = rById[selRoute], and = r.inputs.length>1, T = byId[r.target];
+    const n = (routesInto[r.target]||[]).filter(o=>o.step<=step && !o.fail).length;
+    const col = r.fail ? "--fail" : (n>1 ? eraOr(T.era) : eraAnd(T.era));
+    if (selEdge){
+      const d = (r.inputs.find(([s])=>s===selEdge)||[])[1];
+      h += `<span class="badge" style="background:var(${col})">Edge</span>
+        <h2 style="margin-top:8px">${esc(lab(selEdge))} → ${esc(lab(r.target))}</h2><p class="desc">${esc(d)}</p>`;
+      if (byId[selEdge].era!==T.era && !r.fail) h += `<p class="hint">This edge crosses the boundary: ${byId[selEdge].q?"quantum structure feeding a classical result (classical limit)":"a classical ingredient feeding a quantum result (quantization)"}. It is drawn as a colour gradient.</p>`;
+      h += `<h3>Part of the route</h3>`;
+    } else h += `<span class="badge" style="background:var(${col})">${r.fail?"Failed route":"Route"}</span>`;
+    h += `<h2 style="margin-top:8px">${esc(r.title)}</h2><div style="margin:4px 0 6px">${kindTag(r)}</div><div class="kv">${r.fail?"Attempts to produce":"Produces"}</div><div class="chips" style="margin:4px 0">${chip(r.target)}</div>`;
+    if (r.fail) h += `<p class="desc">This is what the classical (or not-yet-complete) theory predicts. Experiment disagrees, so the route is drawn broken and grey. It stays in the network because the failure is what forced the next step.</p>`;
+    else h += `<p class="desc">${and?`AND: the ${r.inputs.length} inputs below are needed together; their edges converge at one junction.`:`A single input suffices for this route.`}${n>1?` It is one of ${n} working alternatives (OR) into ${esc(lab(r.target).toLowerCase())} at this point.`:""}</p>`;
+    if (r.d) h += `<p class="desc" style="font-family:var(--math)">${esc(r.d)}</p>`;
+    h += `<h3>Inputs and their roles</h3>${r.inputs.map(([s,d])=>`<div style="margin:6px 0">${chip(s)}<div class="hint" style="margin-top:3px">${esc(d)}</div></div>`).join("")}`;
+    h += `<h3>Where the note introduces it</h3><button class="mention" data-para="${r.step}"><b>${where(r.step)}</b><br>${esc(snippet(r.step))}</button>`;
+  }
+  cardBody.innerHTML = h;
+  cardBody.scrollTop = 0;
+  document.getElementById("card").classList.add("open");
+}
+cardBody.addEventListener("click", e=>{
+  const s = e.target.closest("[data-sel]"); if (s) return select(s.dataset.sel);
+  const r = e.target.closest("[data-route]"); if (r) return selectRoute(r.dataset.route, null);
+  const p = e.target.closest("[data-para]"); if (p){ scrollToPara(+p.dataset.para); if (!desktop()) closeCard(); }
+});
+
+/* ===================== CONTROLS ===================== */
+document.getElementById("fit").onclick = ()=>fit(650,"follow");
+document.getElementById("autofit").onchange = e=>{ if (e.target.checked) fit(650,"follow"); };
+document.getElementById("whole").onclick = ()=>{ document.getElementById("autofit").checked = false; pendingFit = false; fit(650,"whole"); };
+document.getElementById("emph").onchange = e=>{ emphasize = e.target.checked; applyHighlight(); };
+document.getElementById("theme").onclick = ()=>{
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+};
+const sw = (a,b)=>`<svg width="30" height="14"><defs><linearGradient id="lg${a.slice(2)}${b.slice(2)}" gradientUnits="userSpaceOnUse" x1="2" y1="0" x2="28" y2="0"><stop offset="0" style="stop-color:var(${a})"/><stop offset="1" style="stop-color:var(${b})"/></linearGradient></defs><path d="M2,7 L28,7" style="stroke:url(#lg${a.slice(2)}${b.slice(2)})" stroke-width="3"/></svg>`;
+const line = (v,dash)=>`<svg width="30" height="14"><path d="M2,7 L28,7" style="stroke:var(${v})" stroke-width="2.6" ${dash?'stroke-dasharray="4 3"':""}/></svg>`;
+const legend = document.getElementById("legend");
+legend.innerHTML = `
+ <div class="lgsec">Nodes</div>
+ <svg width="30" height="20"><circle cx="15" cy="10" r="7.5" style="fill:color-mix(in srgb,var(--obs) 16%,var(--panel));stroke:var(--obs)" stroke-width="2"/></svg><span>Observable (dashed ring: derived)</span>
+ <svg width="30" height="20"><rect x="5" y="3" width="20" height="14" rx="3" style="fill:color-mix(in srgb,var(--model) 16%,var(--panel));stroke:var(--model)" stroke-width="2"/></svg><span>Model: law or mathematical structure</span>
+ <svg width="30" height="20"><path transform="translate(15,10)" d="${hexPath(11,14)}" style="fill:color-mix(in srgb,var(--state) 16%,var(--panel));stroke:var(--state)" stroke-width="2"/></svg><span>State: mathematical form of the system</span>
+ <svg width="30" height="22"><circle cx="15" cy="11" r="10" style="fill:none;stroke:var(--qnode)" stroke-width="2.4"/><circle cx="15" cy="11" r="6.5" style="fill:color-mix(in srgb,var(--obs) 22%,var(--qtint));stroke:var(--obs)" stroke-width="2"/></svg><span>Vermilion ring: quantum concept</span>
+ <div class="lgsec">Edges</div>
+ <span class="pair">${line("--and")}${line("--or")}</span><span>Classical: AND (converging) / OR (alternative)</span>
+ <span class="pair">${line("--qand")}${line("--qor")}</span><span>Quantum: AND / OR</span>
+ ${sw("--and","--qand")}<span>Quantization: classical → quantum</span>
+ ${sw("--qand","--and")}<span>Classical limit: quantum → classical</span>
+ <span>${line("--fail",true)}</span><span>✕ Failed prediction</span>
+ <div class="filt">${["O","M","S"].map(t=>`<label><input type="checkbox" data-t="${t}" checked>${TYPES[t].plural}</label>`).join("")}</div>`;
+legend.addEventListener("change", e=>{ if (e.target.dataset.t){ typeOn[e.target.dataset.t]=e.target.checked; rebuild(); } });
+document.getElementById("keyBtn").onclick = ()=>{ if (desktop()) legend.classList.toggle("hide"); else legend.classList.toggle("show"); };
+window.addEventListener("resize", ()=>{ computeStep(); fit(0); });
+
+renderRail();
+computeStep();
+if (step<0){ rebuild(); document.getElementById("cap1").textContent = "Introduction"; }
+
+</script>
+<script src="../assets/versions.js"></script>
+</body>
+</html>

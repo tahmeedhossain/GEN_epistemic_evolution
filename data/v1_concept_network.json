@@ -1,0 +1,4447 @@
+{
+ "schema": "gen-epistemic-network/1",
+ "version": [
+  "v1.0",
+  "v1.1"
+ ],
+ "title": "Classical electromagnetism as a growing network (concept note)",
+ "time_axis": "stage",
+ "sections": [
+  {
+   "index": 1,
+   "title": "Electrostatics",
+   "paragraphs": [
+    "Charges at rest push and pull on one another. Coulomb measured the force between two small charged bodies and found it proportional to the product of the charges and inversely proportional to the square of their separation, directed along the line joining them.",
+    "Forces from many charges add as vectors. That superposition lets us define a field: the force per unit charge on a small test charge, E = F/q. The field belongs to the source configuration and exists whether or not a probe is present. For a continuous distribution we integrate the point-charge field against the density ρ.",
+    "Gauss's law says the flux of E through any closed surface counts the enclosed charge. Locally this is ∇·E = ρ/ε₀. When symmetry fixes the shape of the field, Gauss's law gives it without any integration."
+   ],
+   "equations": [
+    "F = (1/4πε₀) q₁q₂ r̂ / r²",
+    "E(x) = (1/4πε₀) ∫ ρ(x′)(x − x′)/|x − x′|³ d³x′",
+    "∮ E·dA = Q_enc/ε₀  ⇔  ∇·E = ρ/ε₀"
+   ]
+  },
+  {
+   "index": 2,
+   "title": "Potential and energy",
+   "paragraphs": [
+    "A static electric field has zero curl, so its line integral between two points does not depend on the path. That makes a scalar potential possible: E = −∇φ.",
+    "The potential is defined only up to an additive constant, because the gradient of a constant vanishes. Only differences, voltages, are measurable. This is the first time the description of the state contains a redundancy that no experiment can detect.",
+    "Combining E = −∇φ with Gauss's law gives Poisson's equation, which has a unique solution once boundary values on conductors are given. The work to assemble a configuration can be written as charge times potential or as an integral of |E|² over space, suggesting that energy is stored in the field itself."
+   ],
+   "equations": [
+    "E = −∇φ,   φ ~ φ + const",
+    "∇²φ = −ρ/ε₀",
+    "U = ½∫ρφ dV = (ε₀/2)∫|E|² dV,   C = Q/ΔV"
+   ]
+  },
+  {
+   "index": 3,
+   "title": "Currents and magnetostatics",
+   "paragraphs": [
+    "Moving charge is current. Local conservation of charge is the continuity equation: whatever leaves a volume through its surface is lost from inside.",
+    "Steady currents produce a magnetic field, given by the Biot–Savart law or, with symmetry, Ampère's law. The field has no sources: ∇·B = 0.",
+    "A charge moving with velocity v feels F = q(E + v×B). The cross product makes the magnetic force perpendicular to the motion, so it does no work, and it makes B a pseudovector."
+   ],
+   "equations": [
+    "∂ρ/∂t + ∇·J = 0",
+    "dB = (μ₀/4π) I dl × r̂ / r²,   ∇×B = μ₀J,   ∇·B = 0",
+    "F = q(E + v×B)"
+   ]
+  },
+  {
+   "index": 4,
+   "title": "Electrodynamics and Maxwell's equations",
+   "paragraphs": [
+    "A changing magnetic flux induces an electromotive force around any loop that bounds it (Faraday), so in general ∇×E = −∂B/∂t and E is no longer curl-free.",
+    "Ampère's law ∇×B = μ₀J cannot hold when charge densities change, because the divergence of a curl is zero while ∇·J is not. Maxwell's displacement current μ₀ε₀∂E/∂t repairs this.",
+    "The result is a closed evolution system for the pair (E, B) with two constraint equations. Its solutions include waves travelling at 1/√(μ₀ε₀), which matched the measured speed of light."
+   ],
+   "equations": [
+    "∇·E = ρ/ε₀,   ∇·B = 0",
+    "∇×E = −∂B/∂t",
+    "∇×B = μ₀J + μ₀ε₀ ∂E/∂t"
+   ]
+  },
+  {
+   "index": 5,
+   "title": "Potentials and gauge freedom",
+   "paragraphs": [
+    "Because ∇·B = 0, the magnetic field is the curl of a vector potential A. Faraday's law then lets us write E = −∇φ − ∂A/∂t.",
+    "Many pairs (φ, A) produce the same fields: shifting A by a gradient and φ by the matching time derivative changes nothing observable. The physical state is the whole equivalence class, a gauge orbit.",
+    "Choosing a gauge picks one representative. In Lorenz gauge the equations decouple into wave equations for φ and A, solved by retarded potentials: each point feels its sources as they were one light-travel time ago."
+   ],
+   "equations": [
+    "B = ∇×A,   E = −∇φ − ∂A/∂t",
+    "A → A + ∇χ,   φ → φ − ∂χ/∂t",
+    "□φ = ρ/ε₀,   □A = μ₀J   (□ = c⁻²∂²ₜ − ∇²)"
+   ]
+  },
+  {
+   "index": 6,
+   "title": "Waves, energy and momentum",
+   "paragraphs": [
+    "Away from sources the fields obey the wave equation and split into plane waves with ω = c|k| and two transverse polarizations.",
+    "Poynting's theorem is local energy conservation: field energy density changes because energy flows through the Poynting vector or is handed to charges as J·E. Fields also carry momentum, and forces on charges can be computed as surface integrals of the Maxwell stress tensor.",
+    "An accelerating charge sends energy to infinity. For slow motion the radiated power is given by Larmor's formula."
+   ],
+   "equations": [
+    "u = ½(ε₀|E|² + |B|²/μ₀),   S = E×B/μ₀",
+    "∂u/∂t + ∇·S = −J·E,   g = S/c²",
+    "P = q²a² / (6πε₀c³)"
+   ]
+  },
+  {
+   "index": 7,
+   "title": "Lagrangian and Hamiltonian form",
+   "paragraphs": [
+    "A charge in a field follows from the Lagrangian L = ½mv² − qφ + q v·A. A gauge change adds a total time derivative to L, which leaves the equations of motion, the Lorentz force law, unchanged.",
+    "The canonical momentum p = mv + qA depends on the gauge, so it is a coordinate on phase space rather than an observable. The kinetic momentum mv = p − qA is gauge-invariant. In a magnetic field the kinetic momenta have non-zero Poisson brackets with one another.",
+    "The field has its own Lagrangian density. Noether's theorem ties its symmetries to conservation laws: time and space translations give energy and momentum of matter plus field, and gauge invariance gives charge conservation."
+   ],
+   "equations": [
+    "L = ½mv² − qφ + q v·A,   p = mv + qA",
+    "H = (p − qA)²/2m + qφ,   {πᵢ, πⱼ} = q εᵢⱼₖ Bₖ",
+    "ℒ = (ε₀/2)(|E|² − c²|B|²) − ρφ + J·A"
+   ]
+  },
+  {
+   "index": 8,
+   "title": "Covariant and geometric form",
+   "paragraphs": [
+    "φ/c and A combine into a four-potential, and E and B become components of one antisymmetric tensor F_μν. Which parts count as electric or magnetic depends on the observer, but E·B and |E|² − c²|B|² do not.",
+    "In differential forms, F = dA and Maxwell's equations read dF = 0 and d⋆F = μ₀⋆J. The identity d² = 0 contains both curl∘grad = 0 and div∘curl = 0, and applied to the second equation it gives charge conservation automatically. All metric information sits in the Hodge star.",
+    "Globally, the potential is a connection on a U(1) bundle and F is its curvature. Because U(1) is commutative, F = dA has no quadratic term and the theory is linear. The loop integral ∮A·dl is gauge-invariant and can be non-zero where B vanishes, the classical seed of the Aharonov–Bohm effect."
+   ],
+   "equations": [
+    "A^μ = (φ/c, A),   F_μν = ∂_μA_ν − ∂_νA_μ",
+    "dF = 0,   d⋆F = μ₀⋆J   ⇒   d⋆J = 0",
+    "E·B,   |E|² − c²|B|²   are Lorentz invariant"
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "q",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "q",
+   "label": "Electric charge",
+   "derived": false,
+   "description": "A scalar property of bodies, inferred from the forces they exert on one another (torsion balance, electrometer). Experimentally additive, conserved and quantized in units of e. A primitive observable.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 1
+  },
+  {
+   "id": "r",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "x",
+   "label": "Position",
+   "derived": false,
+   "description": "Where a charged body sits in Euclidean 3-space, measured with rulers (and later clocks). Separations r = x − x′ enter every force law. A primitive geometric observable.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 1
+  },
+  {
+   "id": "F",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "F",
+   "label": "Force on a charge",
+   "derived": false,
+   "description": "Measured from a body's acceleration (F = ma) or by balancing it against a known force. It is the quantity every force law predicts, so as the note proceeds more alternative routes lead to it.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 1
+  },
+  {
+   "id": "E",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "E",
+   "label": "Electric field value",
+   "derived": true,
+   "description": "Operationally E = lim F/q for a small test charge at rest: a derived observable built from force and charge measurements. The limit q → 0 keeps the probe from disturbing the sources.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 1
+  },
+  {
+   "id": "PhiE",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "ΦE",
+   "label": "Electric flux",
+   "derived": true,
+   "description": "Φ_E = ∮E·dA through a closed surface. Gauss's law says it equals Q_enc/ε₀ however the enclosed charges are arranged.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 1
+  },
+  {
+   "id": "vec",
+   "type": "model",
+   "era": "classical",
+   "symbol": "+",
+   "label": "Vector addition",
+   "derived": false,
+   "description": "How forces and fields combine. Because order and grouping of contributions do not matter, the total force from any number of sources is well defined.",
+   "math_structure": null,
+   "properties": [
+    "commutative",
+    "associative",
+    "identity 0",
+    "inverses",
+    "abelian group"
+   ],
+   "stage": 1
+  },
+  {
+   "id": "sup",
+   "type": "model",
+   "era": "classical",
+   "symbol": "Σ",
+   "label": "Linear superposition",
+   "derived": false,
+   "description": "The map from sources to fields is linear: field(ρ₁ + ρ₂) = field(ρ₁) + field(ρ₂) and field(λρ) = λ·field(ρ). Any field can be built from point-charge fields. Exact in vacuum Maxwell theory.",
+   "math_structure": null,
+   "properties": [
+    "additive",
+    "homogeneous",
+    "linear operator"
+   ],
+   "stage": 1
+  },
+  {
+   "id": "coul",
+   "type": "model",
+   "era": "classical",
+   "symbol": "1/r²",
+   "label": "Coulomb kernel",
+   "derived": false,
+   "description": "k q₁q₂ r̂/r² with k = 1/4πε₀. Exchange symmetry gives Newton's third law; the inverse-square form is exactly what makes Gauss's law hold.",
+   "math_structure": null,
+   "properties": [
+    "inverse-square",
+    "central",
+    "exchange-symmetric",
+    "rotation-invariant",
+    "homogeneous of degree −2"
+   ],
+   "stage": 1
+  },
+  {
+   "id": "div",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∇·",
+   "label": "Divergence and flux",
+   "derived": false,
+   "description": "Converts local source statements into surface statements and back. Also used for any flux integral through a surface.",
+   "math_structure": null,
+   "properties": [
+    "linear",
+    "Gauss theorem ∫∇·F dV = ∮F·dA",
+    "∇·(r̂/r²) = 4πδ³"
+   ],
+   "stage": 1
+  },
+  {
+   "id": "sym",
+   "type": "model",
+   "era": "classical",
+   "symbol": "G",
+   "label": "Symmetry arguments",
+   "derived": false,
+   "description": "If a source distribution is unchanged by rotations, translations or reflections, the field it produces must transform the same way. Combined with Gauss's or Ampère's law this fixes fields without integration.",
+   "math_structure": null,
+   "properties": [
+    "group action on space",
+    "equivariance",
+    "invariance"
+   ],
+   "stage": 1
+  },
+  {
+   "id": "delta",
+   "type": "model",
+   "era": "classical",
+   "symbol": "δ",
+   "label": "Distributions (Dirac δ)",
+   "derived": false,
+   "description": "Lets point charges and smooth densities live in one space: ρ = Σ qᵢ δ³(x − xᵢ).",
+   "math_structure": null,
+   "properties": [
+    "linear functional",
+    "∫δ(x − a)f = f(a)",
+    "support at a point"
+   ],
+   "stage": 1
+  },
+  {
+   "id": "pts",
+   "type": "state",
+   "era": "classical",
+   "symbol": "{xᵢ}",
+   "label": "Point-charge configuration",
+   "derived": false,
+   "description": "The simplest state of an electrostatic system: which charges there are and where they sit.",
+   "math_structure": "A point in ℝ³ᴺ with a charge label qᵢ on each of N points.",
+   "properties": null,
+   "stage": 1
+  },
+  {
+   "id": "rho",
+   "type": "state",
+   "era": "classical",
+   "symbol": "ρ",
+   "label": "Charge density",
+   "derived": false,
+   "description": "Charge per unit volume. Smooth densities and point charges (via δ functions) are both elements of this space.",
+   "math_structure": "Scalar distribution (signed measure) on ℝ³.",
+   "properties": null,
+   "stage": 1
+  },
+  {
+   "id": "Efield",
+   "type": "state",
+   "era": "classical",
+   "symbol": "E(·)",
+   "label": "Electrostatic field",
+   "derived": false,
+   "description": "The whole field as one object, a function on space. Measured values E(x₀) are evaluations of this state.",
+   "math_structure": "Curl-free vector field ℝ³ → ℝ³.",
+   "properties": null,
+   "stage": 1
+  },
+  {
+   "id": "dV",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "ΔV",
+   "label": "Voltage",
+   "derived": true,
+   "description": "Potential difference φ(b) − φ(a), what a voltmeter reads. It is invariant under φ → φ + const, which is exactly why it is measurable while φ itself is not.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 2
+  },
+  {
+   "id": "U",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "U",
+   "label": "Electrostatic energy",
+   "derived": true,
+   "description": "Work needed to assemble a configuration from charges at infinity. Measured through work done or heat released on discharge.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 2
+  },
+  {
+   "id": "C",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "C",
+   "label": "Capacitance",
+   "derived": true,
+   "description": "C = Q/ΔV for a pair of conductors. Depends only on geometry (and the medium) because electrostatics is linear.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 2
+  },
+  {
+   "id": "line",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∫dl",
+   "label": "Line integrals (Stokes)",
+   "derived": false,
+   "description": "Integrals along curves. Path independence holds for curl-free fields on domains without holes; the exception for domains with holes returns in the last stage.",
+   "math_structure": null,
+   "properties": [
+    "additive over joined paths",
+    "sign flips on reversal",
+    "path-independent ⇔ curl-free (simply connected)"
+   ],
+   "stage": 2
+  },
+  {
+   "id": "grad",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∇",
+   "label": "Gradient",
+   "derived": false,
+   "description": "Because ∇ kills constants, φ and φ + c give the same E. This is the first gauge redundancy.",
+   "math_structure": null,
+   "properties": [
+    "linear",
+    "kernel = constants",
+    "∇×∇f = 0"
+   ],
+   "stage": 2
+  },
+  {
+   "id": "lap",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∇²",
+   "label": "Poisson problem",
+   "derived": false,
+   "description": "∇²φ = −ρ/ε₀. Linearity means solutions superpose; uniqueness means boundary data plus sources fully determine the state.",
+   "math_structure": null,
+   "properties": [
+    "linear",
+    "elliptic",
+    "self-adjoint",
+    "Green's function −1/4π|x − x′|",
+    "unique with boundary data"
+   ],
+   "stage": 2
+  },
+  {
+   "id": "bil",
+   "type": "model",
+   "era": "classical",
+   "symbol": "½⟨,⟩",
+   "label": "Quadratic energy form",
+   "derived": false,
+   "description": "U(E₁ + E₂) = U(E₁) + U(E₂) + cross term. The cross term is why energies do not simply add even though fields do.",
+   "math_structure": null,
+   "properties": [
+    "symmetric bilinear",
+    "positive definite",
+    "not additive in fields"
+   ],
+   "stage": 2
+  },
+  {
+   "id": "phi",
+   "type": "state",
+   "era": "classical",
+   "symbol": "[φ]",
+   "label": "Potential up to a constant",
+   "derived": false,
+   "description": "The electrostatic state written as one scalar function, with the redundancy made explicit.",
+   "math_structure": "Element of the quotient C^∞(ℝ³)/ℝ: an equivalence class of functions differing by constants.",
+   "properties": null,
+   "stage": 2
+  },
+  {
+   "id": "bc",
+   "type": "state",
+   "era": "classical",
+   "symbol": "∂Ω",
+   "label": "Boundary data",
+   "derived": false,
+   "description": "The part of the state fixed by conductors and the outside world. Required to make the Poisson problem well posed.",
+   "math_structure": "Values φ|∂Ω (Dirichlet) or ∂φ/∂n (Neumann) on boundary surfaces.",
+   "properties": null,
+   "stage": 2
+  },
+  {
+   "id": "I",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "I",
+   "label": "Current",
+   "derived": true,
+   "description": "I = dQ/dt through a surface, read by an ammeter. Equal to the flux of the current density.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 3
+  },
+  {
+   "id": "v",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "v",
+   "label": "Velocity",
+   "derived": true,
+   "description": "v = dx/dt from successive position measurements. Needed because magnetic forces depend on motion.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 3
+  },
+  {
+   "id": "B",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "B",
+   "label": "Magnetic field value",
+   "derived": true,
+   "description": "Inferred from the velocity-dependent part of the force on a moving test charge, F − qE = q v×B, probed with several directions of v.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 3
+  },
+  {
+   "id": "PhiB",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "ΦB",
+   "label": "Magnetic flux",
+   "derived": true,
+   "description": "Φ_B = ∫B·dA through a surface bounded by a loop. Its rate of change drives induction.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 3
+  },
+  {
+   "id": "cross",
+   "type": "model",
+   "era": "classical",
+   "symbol": "×",
+   "label": "Cross product",
+   "derived": false,
+   "description": "a×b = −b×a and a×(b×c) ≠ (a×b)×c. Its dependence on orientation makes B a pseudovector, and since v×B ⟂ v the magnetic force does no work.",
+   "math_structure": null,
+   "properties": [
+    "bilinear",
+    "anticommutative",
+    "non-associative",
+    "Jacobi identity",
+    "orientation-dependent"
+   ],
+   "stage": 3
+  },
+  {
+   "id": "bs",
+   "type": "model",
+   "era": "classical",
+   "symbol": "BS",
+   "label": "Biot–Savart kernel",
+   "derived": false,
+   "description": "Field of a current element, (μ₀/4π) I dl × r̂/r². The magnetostatic counterpart of the Coulomb kernel.",
+   "math_structure": null,
+   "properties": [
+    "linear in current",
+    "inverse-square",
+    "⟂ to dl and r̂"
+   ],
+   "stage": 3
+  },
+  {
+   "id": "curl",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∇×",
+   "label": "Curl and Stokes",
+   "derived": false,
+   "description": "Measures circulation. The identity div∘curl = 0 is what forces the displacement current in stage 4.",
+   "math_structure": null,
+   "properties": [
+    "linear",
+    "∇·(∇×F) = 0",
+    "∮F·dl = ∫(∇×F)·dA"
+   ],
+   "stage": 3
+  },
+  {
+   "id": "cont",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∂ₜρ",
+   "label": "Continuity equation",
+   "derived": false,
+   "description": "Charge cannot vanish in one place and reappear in another; change inside a volume equals flux through its boundary. Later stages derive it rather than assume it.",
+   "math_structure": null,
+   "properties": [
+    "local conservation",
+    "∂ρ/∂t + ∇·J = 0"
+   ],
+   "stage": 3
+  },
+  {
+   "id": "J",
+   "type": "state",
+   "era": "classical",
+   "symbol": "J",
+   "label": "Current density",
+   "derived": false,
+   "description": "Charge flux per unit area. Together with ρ it is the full specification of sources.",
+   "math_structure": "Vector field J(x, t); steady case ∇·J = 0.",
+   "properties": null,
+   "stage": 3
+  },
+  {
+   "id": "Bfield",
+   "type": "state",
+   "era": "classical",
+   "symbol": "B(·)",
+   "label": "Magnetostatic field",
+   "derived": false,
+   "description": "The magnetic field as one object on space.",
+   "math_structure": "Divergence-free pseudovector field on ℝ³.",
+   "properties": null,
+   "stage": 3
+  },
+  {
+   "id": "traj",
+   "type": "state",
+   "era": "classical",
+   "symbol": "(x,v)",
+   "label": "Particle kinematic state",
+   "derived": false,
+   "description": "Position and velocity of a charge. Magnetic forces need the velocity, so the particle state grows from configuration to tangent bundle.",
+   "math_structure": "Point of the tangent bundle Tℝ³; over time a curve x(t).",
+   "properties": null,
+   "stage": 3
+  },
+  {
+   "id": "emf",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "ℰ",
+   "label": "EMF",
+   "derived": true,
+   "description": "ℰ = ∮(E + v×B)·dl around a circuit, measured as the voltage across a small gap in the loop.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 4
+  },
+  {
+   "id": "consts",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "ε₀μ₀",
+   "label": "Couplings ε₀, μ₀",
+   "derived": false,
+   "description": "Set by the measured strength of electric forces between charges and magnetic forces between currents. (In the 2019 SI they are fixed through the measured fine-structure constant.)",
+   "math_structure": null,
+   "properties": null,
+   "stage": 4
+  },
+  {
+   "id": "c",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "c",
+   "label": "Speed of light",
+   "derived": true,
+   "description": "Maxwell's equations predict waves at 1/√(μ₀ε₀). The match with optical measurements identified light as an electromagnetic wave.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 4
+  },
+  {
+   "id": "ddt",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∂ₜ",
+   "label": "Time derivative",
+   "derived": false,
+   "description": "Generates time evolution. Its commuting with spatial derivatives is used when combining the curl equations into wave equations.",
+   "math_structure": null,
+   "properties": [
+    "linear",
+    "commutes with ∇ (smooth fields)",
+    "Leibniz rule"
+   ],
+   "stage": 4
+  },
+  {
+   "id": "faraday",
+   "type": "model",
+   "era": "classical",
+   "symbol": "−Φ̇",
+   "label": "Faraday's law",
+   "derived": false,
+   "description": "A changing magnetic flux induces circulation of E; the minus sign makes induced currents oppose the change.",
+   "math_structure": null,
+   "properties": [
+    "linear",
+    "∇×E = −∂B/∂t",
+    "Lenz sign"
+   ],
+   "stage": 4
+  },
+  {
+   "id": "maxwell",
+   "type": "model",
+   "era": "classical",
+   "symbol": "Mx",
+   "label": "Maxwell's equations",
+   "derived": false,
+   "description": "The complete field law. Gauss's two laws constrain each time slice; Faraday and Ampère–Maxwell evolve it.",
+   "math_structure": null,
+   "properties": [
+    "linear",
+    "first-order hyperbolic",
+    "2 constraints + 2 evolution eqs",
+    "constraints preserved iff continuity"
+   ],
+   "stage": 4
+  },
+  {
+   "id": "EB",
+   "type": "state",
+   "era": "classical",
+   "symbol": "(E,B)",
+   "label": "Field state on a time slice",
+   "derived": false,
+   "description": "Electric and magnetic fields are no longer independent subjects; they form one dynamical state that evolves in time.",
+   "math_structure": "Pair of vector fields with ∇·E = ρ/ε₀, ∇·B = 0: Cauchy data.",
+   "properties": null,
+   "stage": 4
+  },
+  {
+   "id": "poinc",
+   "type": "model",
+   "era": "classical",
+   "symbol": "P",
+   "label": "Poincaré lemma",
+   "derived": false,
+   "description": "∇·B = 0 ⇒ B = ∇×A; ∇×(E + ∂A/∂t) = 0 ⇒ E + ∂A/∂t = −∇φ. It can fail on regions with holes, which is where the holonomy of stage 8 lives.",
+   "math_structure": null,
+   "properties": [
+    "closed ⇒ exact",
+    "only on contractible domains",
+    "topology-dependent"
+   ],
+   "stage": 5
+  },
+  {
+   "id": "gauge",
+   "type": "model",
+   "era": "classical",
+   "symbol": "χ",
+   "label": "Gauge group U(1)",
+   "derived": false,
+   "description": "(φ, A) → (φ − ∂χ/∂t, A + ∇χ). Two transformations compose in either order to χ₁ + χ₂: the group is commutative.",
+   "math_structure": null,
+   "properties": [
+    "abelian (commutative)",
+    "associative",
+    "acts on (φ, A)",
+    "leaves E, B invariant"
+   ],
+   "stage": 5
+  },
+  {
+   "id": "gfix",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∂·A",
+   "label": "Gauge fixing",
+   "derived": false,
+   "description": "A rule for picking one representative of each gauge class, chosen to simplify the equations.",
+   "math_structure": null,
+   "properties": [
+    "selects orbit representative",
+    "Coulomb ∇·A = 0",
+    "Lorenz ∇·A + c⁻²∂ₜφ = 0",
+    "residual freedom remains"
+   ],
+   "stage": 5
+  },
+  {
+   "id": "wave",
+   "type": "model",
+   "era": "classical",
+   "symbol": "□",
+   "label": "Wave operator",
+   "derived": false,
+   "description": "□ = c⁻²∂²/∂t² − ∇². Choosing the retarded Green's function means effects propagate at c from the past light cone.",
+   "math_structure": null,
+   "properties": [
+    "linear",
+    "hyperbolic",
+    "Lorentz-invariant",
+    "retarded and advanced Green's functions"
+   ],
+   "stage": 5
+  },
+  {
+   "id": "A",
+   "type": "state",
+   "era": "classical",
+   "symbol": "A",
+   "label": "Vector potential",
+   "derived": false,
+   "description": "A concrete potential in a chosen gauge. Useful for calculation, not observable by itself.",
+   "math_structure": "Vector field A(x, t): one representative.",
+   "properties": null,
+   "stage": 5
+  },
+  {
+   "id": "pot",
+   "type": "state",
+   "era": "classical",
+   "symbol": "[φ,A]",
+   "label": "Gauge class of potentials",
+   "derived": false,
+   "description": "The physical state in the potential picture. Everything observable is a function on these classes.",
+   "math_structure": "Orbit of the gauge group in the space of pairs (φ, A): a point of a quotient space.",
+   "properties": null,
+   "stage": 5
+  },
+  {
+   "id": "u",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "u",
+   "label": "Energy density",
+   "derived": true,
+   "description": "u = ½(ε₀|E|² + |B|²/μ₀). Integrates to the total field energy.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 6
+  },
+  {
+   "id": "S",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "S",
+   "label": "Poynting vector",
+   "derived": true,
+   "description": "S = E×B/μ₀, energy flux in W/m². Its time average is the intensity a detector measures.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 6
+  },
+  {
+   "id": "g",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "g",
+   "label": "Field momentum density",
+   "derived": true,
+   "description": "g = S/c². Observed as radiation pressure on mirrors and absorbers.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 6
+  },
+  {
+   "id": "wavedat",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "ω,k",
+   "label": "Wave data",
+   "derived": true,
+   "description": "Frequency, wave vector and polarization, measured with spectrometers, interferometers and polarizers. In vacuum ω = c|k| and k ⟂ E ⟂ B.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 6
+  },
+  {
+   "id": "P",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "P",
+   "label": "Radiated power",
+   "derived": true,
+   "description": "Energy per time leaving an accelerating charge through a distant sphere.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 6
+  },
+  {
+   "id": "poynt",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∇·S",
+   "label": "Poynting's theorem",
+   "derived": false,
+   "description": "∂u/∂t + ∇·S = −J·E: field energy changes by flowing away or by doing work on charges.",
+   "math_structure": null,
+   "properties": [
+    "local conservation law",
+    "quadratic in fields"
+   ],
+   "stage": 6
+  },
+  {
+   "id": "fourier",
+   "type": "model",
+   "era": "classical",
+   "symbol": "ℱ",
+   "label": "Plane-wave decomposition",
+   "derived": false,
+   "description": "Writes any field as a superposition of modes e^{i(k·x − ωt)}, in which the field equations become algebraic.",
+   "math_structure": null,
+   "properties": [
+    "linear isomorphism",
+    "unitary (Parseval)",
+    "diagonalizes ∇ and □"
+   ],
+   "stage": 6
+  },
+  {
+   "id": "stress",
+   "type": "model",
+   "era": "classical",
+   "symbol": "σ",
+   "label": "Maxwell stress tensor",
+   "derived": false,
+   "description": "Turns the force on charges inside a volume into a surface integral over the field outside them.",
+   "math_structure": null,
+   "properties": [
+    "symmetric rank-2 tensor",
+    "quadratic in fields",
+    "momentum balance"
+   ],
+   "stage": 6
+  },
+  {
+   "id": "vac",
+   "type": "state",
+   "era": "classical",
+   "symbol": "ak",
+   "label": "Radiation modes",
+   "derived": false,
+   "description": "The source-free part of the field described by its modes rather than its values at points.",
+   "math_structure": "Amplitudes a(k, λ) for wave vectors k and two transverse polarizations λ.",
+   "properties": null,
+   "stage": 6
+  },
+  {
+   "id": "pkin",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "mv",
+   "label": "Kinetic momentum",
+   "derived": true,
+   "description": "π = mv = p − qA. Gauge-invariant and measurable, for example from the curvature of a track in a magnetic field. The canonical momentum p is not.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 7
+  },
+  {
+   "id": "cons",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "E,P,L",
+   "label": "Conserved totals",
+   "derived": true,
+   "description": "Total energy, momentum and angular momentum of matter plus field. Conservation holds only when the field contributions are included.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 7
+  },
+  {
+   "id": "action",
+   "type": "model",
+   "era": "classical",
+   "symbol": "δS",
+   "label": "Stationary action",
+   "derived": false,
+   "description": "Under a gauge change L shifts by q dχ/dt, a total time derivative, so the equations of motion are unchanged.",
+   "math_structure": null,
+   "properties": [
+    "variational",
+    "Euler–Lagrange equations",
+    "L defined up to total derivative"
+   ],
+   "stage": 7
+  },
+  {
+   "id": "legendre",
+   "type": "model",
+   "era": "classical",
+   "symbol": "ℒ→H",
+   "label": "Legendre transform",
+   "derived": false,
+   "description": "Maps the velocity description to the momentum description: p = ∂L/∂v, H = p·v − L.",
+   "math_structure": null,
+   "properties": [
+    "involutive",
+    "requires convexity",
+    "velocities ↦ momenta"
+   ],
+   "stage": 7
+  },
+  {
+   "id": "pb",
+   "type": "model",
+   "era": "classical",
+   "symbol": "{,}",
+   "label": "Poisson bracket",
+   "derived": false,
+   "description": "dF/dt = {F, H}. In a magnetic field the kinetic momenta do not commute: a classical non-commutativity that becomes Landau levels in quantum mechanics.",
+   "math_structure": null,
+   "properties": [
+    "bilinear",
+    "antisymmetric",
+    "Jacobi identity (Lie algebra)",
+    "Leibniz rule",
+    "{πᵢ, πⱼ} = q εᵢⱼₖBₖ"
+   ],
+   "stage": 7
+  },
+  {
+   "id": "noether",
+   "type": "model",
+   "era": "classical",
+   "symbol": "N",
+   "label": "Noether's theorem",
+   "derived": false,
+   "description": "Each continuous symmetry of the action yields a conservation law.",
+   "math_structure": null,
+   "properties": [
+    "continuous symmetry ↔ conserved current"
+   ],
+   "stage": 7
+  },
+  {
+   "id": "phase",
+   "type": "state",
+   "era": "classical",
+   "symbol": "(x,p)",
+   "label": "Particle phase space",
+   "derived": false,
+   "description": "The Hamiltonian state of a charge. With kinetic momenta as coordinates the magnetic field appears inside the symplectic form instead.",
+   "math_structure": "Cotangent bundle T*ℝ³ with symplectic form ω = dp∧dx.",
+   "properties": null,
+   "stage": 7
+  },
+  {
+   "id": "fphase",
+   "type": "state",
+   "era": "classical",
+   "symbol": "(A,Π)",
+   "label": "Field phase space",
+   "derived": false,
+   "description": "The field as a constrained Hamiltonian system. Gauss's law generates gauge transformations.",
+   "math_structure": "Canonical pairs (A, Π = −ε₀E) with the Gauss constraint, reduced by gauge orbits.",
+   "properties": null,
+   "stage": 7
+  },
+  {
+   "id": "inv",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "E·B",
+   "label": "Lorentz invariants",
+   "derived": true,
+   "description": "E·B and |E|² − c²|B|² take the same value for every inertial observer. For instance, if E ⟂ B and |E| < c|B|, some frame sees a purely magnetic field.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 8
+  },
+  {
+   "id": "T",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "Tμν",
+   "label": "Energy–momentum tensor",
+   "derived": true,
+   "description": "One symmetric tensor whose components, for a given observer, are the energy density, Poynting flux, momentum density and Maxwell stress.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 8
+  },
+  {
+   "id": "hol",
+   "type": "observable",
+   "era": "classical",
+   "symbol": "∮A",
+   "label": "Holonomy",
+   "derived": true,
+   "description": "∮A·dl around a closed loop: gauge-invariant and equal to the enclosed flux. Around a long solenoid it is non-zero on loops where B = 0. With ħ, the phase exp(iq∮A·dl/ħ) is the Aharonov–Bohm phase.",
+   "math_structure": null,
+   "properties": null,
+   "stage": 8
+  },
+  {
+   "id": "lorentz",
+   "type": "model",
+   "era": "classical",
+   "symbol": "Λ",
+   "label": "Lorentz group",
+   "derived": false,
+   "description": "Two non-parallel boosts compose to a boost plus a rotation (Wigner rotation). Under boosts, E and B mix.",
+   "math_structure": null,
+   "properties": [
+    "associative",
+    "non-commutative",
+    "preserves Minkowski metric"
+   ],
+   "stage": 8
+  },
+  {
+   "id": "ext",
+   "type": "model",
+   "era": "classical",
+   "symbol": "d",
+   "label": "Exterior derivative",
+   "derived": false,
+   "description": "Unifies grad, curl and div. d² = 0 contains both curl∘grad = 0 and div∘curl = 0.",
+   "math_structure": null,
+   "properties": [
+    "linear",
+    "d∘d = 0",
+    "graded Leibniz rule",
+    "metric-free"
+   ],
+   "stage": 8
+  },
+  {
+   "id": "wedge",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∧",
+   "label": "Wedge product",
+   "derived": false,
+   "description": "α∧β = (−1)^{pq} β∧α: 1-forms anticommute, 2-forms commute. F∧F is a 4-form proportional to E·B.",
+   "math_structure": null,
+   "properties": [
+    "associative",
+    "graded-commutative",
+    "bilinear"
+   ],
+   "stage": 8
+  },
+  {
+   "id": "hodge",
+   "type": "model",
+   "era": "classical",
+   "symbol": "⋆",
+   "label": "Hodge star",
+   "derived": false,
+   "description": "Carries all metric (and constitutive) information. In form language it is the only place c and spacetime geometry enter Maxwell's equations.",
+   "math_structure": null,
+   "properties": [
+    "linear",
+    "metric-dependent",
+    "⋆⋆ = ±1"
+   ],
+   "stage": 8
+  },
+  {
+   "id": "conn",
+   "type": "model",
+   "era": "classical",
+   "symbol": "∇A",
+   "label": "U(1) connection",
+   "derived": false,
+   "description": "In a non-abelian theory the curvature is dA + A∧A. Electromagnetism's commutative group is what keeps it linear.",
+   "math_structure": null,
+   "properties": [
+    "abelian structure group",
+    "curvature F = dA (no A∧A)",
+    "gauge = bundle automorphism",
+    "defines holonomy"
+   ],
+   "stage": 8
+  },
+  {
+   "id": "Amu",
+   "type": "state",
+   "era": "classical",
+   "symbol": "Aμ",
+   "label": "Four-potential",
+   "derived": false,
+   "description": "Scalar and vector potentials as a single spacetime object.",
+   "math_structure": "1-form A on Minkowski spacetime, components (φ/c, A).",
+   "properties": null,
+   "stage": 8
+  },
+  {
+   "id": "Fmn",
+   "type": "state",
+   "era": "classical",
+   "symbol": "Fμν",
+   "label": "Field tensor",
+   "derived": false,
+   "description": "Electric and magnetic fields as one observer-independent object.",
+   "math_structure": "Antisymmetric rank-2 tensor (2-form) on spacetime; F_{0i} ∝ Eᵢ/c, F_{ij} ∝ εᵢⱼₖBₖ.",
+   "properties": null,
+   "stage": 8
+  },
+  {
+   "id": "bundle",
+   "type": "state",
+   "era": "classical",
+   "symbol": "P→M",
+   "label": "U(1) bundle with connection",
+   "derived": false,
+   "description": "The global geometric state. It can carry information, such as holonomy around holes, that no single local potential captures.",
+   "math_structure": "Principal U(1)-bundle over spacetime with connection 1-form; potentials are its local expressions.",
+   "properties": null,
+   "stage": 8
+  },
+  {
+   "id": "jmu",
+   "type": "state",
+   "era": "classical",
+   "symbol": "J^μ",
+   "label": "Four-current",
+   "derived": false,
+   "description": "Charge and current density as one spacetime object.",
+   "math_structure": "Vector field on spacetime (cρ, J), equivalently the 3-form ⋆J.",
+   "properties": null,
+   "stage": 8
+  }
+ ],
+ "gates": [
+  {
+   "id": "g_pos",
+   "logic": "AND",
+   "output": "or_r",
+   "title": "Read positions off the configuration",
+   "formula": "A coordinate of the configuration state is a position measurement.",
+   "inputs": [
+    {
+     "node": "pts",
+     "role": "Each configuration lists where every charge is."
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_rtraj",
+   "logic": "AND",
+   "output": "or_r",
+   "title": "Position along a trajectory",
+   "formula": "The position component of the kinematic state.",
+   "inputs": [
+    {
+     "node": "traj",
+     "role": "Supplies x(t) at the moment of measurement."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "or_r",
+   "logic": "OR",
+   "output": "r",
+   "title": "Routes to position",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_pos"
+    },
+    {
+     "gate": "g_rtraj"
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_rho",
+   "logic": "AND",
+   "output": "or_rho",
+   "title": "Point charges as a density",
+   "formula": "ρ(x) = Σ qᵢ δ³(x − xᵢ).",
+   "inputs": [
+    {
+     "node": "pts",
+     "role": "Supplies the discrete charges qᵢ at points xᵢ."
+    },
+    {
+     "node": "delta",
+     "role": "Turns each point charge into a density spike, so points and continua share one description."
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_rhoevol",
+   "logic": "AND",
+   "output": "or_rho",
+   "title": "Density evolves by continuity",
+   "formula": "∂ρ/∂t = −∇·J updates ρ in time.",
+   "inputs": [
+    {
+     "node": "J",
+     "role": "Flux of charge out of each region."
+    },
+    {
+     "node": "cont",
+     "role": "Converts outflow into a decrease of density."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "or_rho",
+   "logic": "OR",
+   "output": "rho",
+   "title": "Routes to the charge density",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_rho"
+    },
+    {
+     "gate": "g_rhoevol"
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_Q",
+   "logic": "AND",
+   "output": "q",
+   "title": "Total charge from density",
+   "formula": "Q = ∫ρ dV. Charge is additive over regions.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "The density to integrate."
+    },
+    {
+     "node": "sup",
+     "role": "Additivity: the charge of a region is the sum (integral) of its parts."
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_Fc",
+   "logic": "AND",
+   "output": "or_F",
+   "title": "Coulomb force sum",
+   "formula": "Fᵢ = Σⱼ k qᵢqⱼ(xᵢ − xⱼ)/|xᵢ − xⱼ|³.",
+   "inputs": [
+    {
+     "node": "pts",
+     "role": "Every pair of charges and their separation vectors."
+    },
+    {
+     "node": "coul",
+     "role": "The force each pair exerts on the other."
+    },
+    {
+     "node": "vec",
+     "role": "Adds the pairwise forces; commutativity and associativity make the sum independent of ordering."
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_FL",
+   "logic": "AND",
+   "output": "or_F",
+   "title": "Lorentz force law",
+   "formula": "F = q(E + v×B).",
+   "inputs": [
+    {
+     "node": "q",
+     "role": "Charge of the particle."
+    },
+    {
+     "node": "E",
+     "role": "Electric field at its location."
+    },
+    {
+     "node": "B",
+     "role": "Magnetic field at its location."
+    },
+    {
+     "node": "v",
+     "role": "Its velocity."
+    },
+    {
+     "node": "cross",
+     "role": "Builds the magnetic part q v×B, perpendicular to v."
+    },
+    {
+     "node": "vec",
+     "role": "Adds electric and magnetic parts."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_Fstress",
+   "logic": "AND",
+   "output": "or_F",
+   "title": "Force from the Maxwell stress",
+   "formula": "F = ∮σ·dA − d/dt∫g dV over a surface enclosing the charges.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Fields on a surface surrounding the charges."
+    },
+    {
+     "node": "stress",
+     "role": "Momentum flux through that surface."
+    },
+    {
+     "node": "ddt",
+     "role": "Subtracts the rate of change of field momentum inside."
+    }
+   ],
+   "stage": 6
+  },
+  {
+   "id": "g_FEL",
+   "logic": "AND",
+   "output": "or_F",
+   "title": "Euler–Lagrange equation for a charge",
+   "formula": "Gauge-dependent terms cancel and the result is q(E + v×B).",
+   "inputs": [
+    {
+     "node": "traj",
+     "role": "The path being varied."
+    },
+    {
+     "node": "pot",
+     "role": "Enters through L = ½mv² − qφ + q v·A."
+    },
+    {
+     "node": "action",
+     "role": "Stationarity gives the Euler–Lagrange equation."
+    }
+   ],
+   "stage": 7
+  },
+  {
+   "id": "or_F",
+   "logic": "OR",
+   "output": "F",
+   "title": "Routes to the force on a charge",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_Fc"
+    },
+    {
+     "gate": "g_FL"
+    },
+    {
+     "gate": "g_Fstress"
+    },
+    {
+     "gate": "g_FEL"
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_Etest",
+   "logic": "AND",
+   "output": "or_E",
+   "title": "Test-charge definition",
+   "formula": "E = lim F/q as q → 0.",
+   "inputs": [
+    {
+     "node": "F",
+     "role": "Force measured on a small test charge at rest."
+    },
+    {
+     "node": "q",
+     "role": "The test charge; dividing removes the dependence on the probe."
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_Eeval",
+   "logic": "AND",
+   "output": "or_E",
+   "title": "Evaluate the field state at a point",
+   "formula": "The observable E(x₀) is the state E(·) evaluated at x₀.",
+   "inputs": [
+    {
+     "node": "Efield",
+     "role": "The full field configuration."
+    },
+    {
+     "node": "r",
+     "role": "The point at which it is read."
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "or_E",
+   "logic": "OR",
+   "output": "E",
+   "title": "Routes to a measured electric field",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_Etest"
+    },
+    {
+     "gate": "g_Eeval"
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_Ecoul",
+   "logic": "AND",
+   "output": "or_Ef",
+   "title": "Coulomb integral",
+   "formula": "E(x) = (1/4πε₀)∫ρ(x′)(x − x′)/|x − x′|³ d³x′.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "Source distribution to integrate over."
+    },
+    {
+     "node": "coul",
+     "role": "Field of a unit point source."
+    },
+    {
+     "node": "sup",
+     "role": "Total field is the integral of point-source fields."
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_Egauss",
+   "logic": "AND",
+   "output": "or_Ef",
+   "title": "Gauss's law with symmetry",
+   "formula": "Avoids integration when symmetry pins down the field's shape.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "Must be highly symmetric (sphere, line, plane)."
+    },
+    {
+     "node": "div",
+     "role": "∮E·dA = Q_enc/ε₀ links field and enclosed charge."
+    },
+    {
+     "node": "sym",
+     "role": "Makes |E| constant on a chosen surface so the integral can be inverted."
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_Egrad",
+   "logic": "AND",
+   "output": "or_Ef",
+   "title": "Field from the potential",
+   "formula": "E = −∇φ.",
+   "inputs": [
+    {
+     "node": "phi",
+     "role": "Any representative of the potential class."
+    },
+    {
+     "node": "grad",
+     "role": "The constant ambiguity drops out because ∇(const) = 0."
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "g_static",
+   "logic": "AND",
+   "output": "or_Ef",
+   "title": "Static limit of the dynamical field",
+   "formula": "With ∂/∂t = 0 the electric part decouples and becomes curl-free.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "The full dynamical state."
+    },
+    {
+     "node": "ddt",
+     "role": "Set all time derivatives to zero."
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "or_Ef",
+   "logic": "OR",
+   "output": "Efield",
+   "title": "Routes to the electrostatic field state",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_Ecoul"
+    },
+    {
+     "gate": "g_Egauss"
+    },
+    {
+     "gate": "g_Egrad"
+    },
+    {
+     "gate": "g_static"
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_flux",
+   "logic": "AND",
+   "output": "or_PhiE",
+   "title": "Direct flux integral",
+   "formula": "Φ_E = ∮E·dA.",
+   "inputs": [
+    {
+     "node": "Efield",
+     "role": "The field to integrate over the surface."
+    },
+    {
+     "node": "div",
+     "role": "The surface integral."
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_gausslaw",
+   "logic": "AND",
+   "output": "or_PhiE",
+   "title": "Gauss's law",
+   "formula": "Φ_E = Q_enc/ε₀.",
+   "inputs": [
+    {
+     "node": "q",
+     "role": "Charge enclosed by the surface."
+    },
+    {
+     "node": "div",
+     "role": "Gauss's theorem with ∇·E = ρ/ε₀."
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "or_PhiE",
+   "logic": "OR",
+   "output": "PhiE",
+   "title": "Routes to electric flux",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_flux"
+    },
+    {
+     "gate": "g_gausslaw"
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "id": "g_philine",
+   "logic": "AND",
+   "output": "or_phi",
+   "title": "Potential from a line integral",
+   "formula": "φ(x) = −∫ E·dl from an arbitrary reference point.",
+   "inputs": [
+    {
+     "node": "Efield",
+     "role": "A curl-free field, so the integral is path-independent."
+    },
+    {
+     "node": "line",
+     "role": "The integral itself; changing the reference point shifts φ by a constant."
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "g_poisson",
+   "logic": "AND",
+   "output": "or_phi",
+   "title": "Solve Poisson's equation",
+   "formula": "∇²φ = −ρ/ε₀ with boundary conditions.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "Source term."
+    },
+    {
+     "node": "lap",
+     "role": "Linear elliptic equation solved with a Green's function."
+    },
+    {
+     "node": "bc",
+     "role": "Boundary values make the solution unique."
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "g_phistatic",
+   "logic": "AND",
+   "output": "or_phi",
+   "title": "Static limit of the gauge potential",
+   "formula": "For static fields in Coulomb gauge, the scalar part of the representative is the electrostatic potential.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "The gauge class of potentials."
+    },
+    {
+     "node": "gfix",
+     "role": "Fixes a representative in which φ is time-independent."
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "id": "or_phi",
+   "logic": "OR",
+   "output": "phi",
+   "title": "Routes to the scalar potential",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_philine"
+    },
+    {
+     "gate": "g_poisson"
+    },
+    {
+     "gate": "g_phistatic"
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "g_dV1",
+   "logic": "AND",
+   "output": "or_dV",
+   "title": "Difference of potential values",
+   "formula": "ΔV = φ(b) − φ(a); the arbitrary constant cancels.",
+   "inputs": [
+    {
+     "node": "phi",
+     "role": "Potential at two points."
+    },
+    {
+     "node": "r",
+     "role": "The two endpoints."
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "g_dV2",
+   "logic": "AND",
+   "output": "or_dV",
+   "title": "Line integral of the field",
+   "formula": "ΔV = −∫ₐᵇ E·dl, path-independent in statics.",
+   "inputs": [
+    {
+     "node": "Efield",
+     "role": "Field along a path."
+    },
+    {
+     "node": "line",
+     "role": "Integrates −E·dl."
+    },
+    {
+     "node": "r",
+     "role": "The endpoints."
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "or_dV",
+   "logic": "OR",
+   "output": "dV",
+   "title": "Routes to voltage",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_dV1"
+    },
+    {
+     "gate": "g_dV2"
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "g_U1",
+   "logic": "AND",
+   "output": "or_U",
+   "title": "Energy as charge times potential",
+   "formula": "U = ½∫ρφ dV.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "The charges being assembled."
+    },
+    {
+     "node": "phi",
+     "role": "The potential they sit in."
+    },
+    {
+     "node": "bil",
+     "role": "The ½ corrects for counting each pair twice."
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "g_U2",
+   "logic": "AND",
+   "output": "or_U",
+   "title": "Energy stored in the field",
+   "formula": "U = (ε₀/2)∫|E|² dV.",
+   "inputs": [
+    {
+     "node": "Efield",
+     "role": "Field everywhere in space."
+    },
+    {
+     "node": "bil",
+     "role": "Positive-definite quadratic form in the field."
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "or_U",
+   "logic": "OR",
+   "output": "U",
+   "title": "Routes to electrostatic energy",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_U1"
+    },
+    {
+     "gate": "g_U2"
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "g_C",
+   "logic": "AND",
+   "output": "C",
+   "title": "Capacitance",
+   "formula": "C = Q/ΔV; linearity makes the ratio independent of Q.",
+   "inputs": [
+    {
+     "node": "q",
+     "role": "Charges +Q and −Q on the conductors."
+    },
+    {
+     "node": "dV",
+     "role": "The voltage between them."
+    },
+    {
+     "node": "bc",
+     "role": "Conductor geometry, which fixes the ratio."
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "id": "g_v",
+   "logic": "AND",
+   "output": "v",
+   "title": "Read off velocity",
+   "formula": "v = dx/dt.",
+   "inputs": [
+    {
+     "node": "traj",
+     "role": "Velocity component of the kinematic state."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_I",
+   "logic": "AND",
+   "output": "I",
+   "title": "Current as flux of J",
+   "formula": "I = ∫J·dA.",
+   "inputs": [
+    {
+     "node": "J",
+     "role": "Current density across the surface."
+    },
+    {
+     "node": "div",
+     "role": "The flux integral."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_Bbs",
+   "logic": "AND",
+   "output": "or_Bf",
+   "title": "Biot–Savart integral",
+   "formula": "B(x) = (μ₀/4π)∫J × (x − x′)/|x − x′|³ d³x′.",
+   "inputs": [
+    {
+     "node": "J",
+     "role": "The current distribution."
+    },
+    {
+     "node": "bs",
+     "role": "Field of one current element."
+    },
+    {
+     "node": "sup",
+     "role": "Integrate over all elements."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_Bamp",
+   "logic": "AND",
+   "output": "or_Bf",
+   "title": "Ampère's law with symmetry",
+   "formula": "∮B·dl = μ₀I_enc.",
+   "inputs": [
+    {
+     "node": "J",
+     "role": "A symmetric current (wire, solenoid, sheet)."
+    },
+    {
+     "node": "curl",
+     "role": "Stokes form of Ampère's law."
+    },
+    {
+     "node": "sym",
+     "role": "Makes |B| constant along the loop."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_Bcurl",
+   "logic": "AND",
+   "output": "or_Bf",
+   "title": "Field from the vector potential",
+   "formula": "B = ∇×A.",
+   "inputs": [
+    {
+     "node": "A",
+     "role": "Any representative vector potential."
+    },
+    {
+     "node": "curl",
+     "role": "Gradient shifts drop out because ∇×∇χ = 0."
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "id": "or_Bf",
+   "logic": "OR",
+   "output": "Bfield",
+   "title": "Routes to the magnetic field state",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_Bbs"
+    },
+    {
+     "gate": "g_Bamp"
+    },
+    {
+     "gate": "g_Bcurl"
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_Beval",
+   "logic": "AND",
+   "output": "or_B",
+   "title": "Evaluate the field state at a point",
+   "formula": "B(x₀) from the state B(·).",
+   "inputs": [
+    {
+     "node": "Bfield",
+     "role": "The field configuration."
+    },
+    {
+     "node": "r",
+     "role": "Where it is read."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_Bforce",
+   "logic": "AND",
+   "output": "or_B",
+   "title": "Infer B from the velocity-dependent force",
+   "formula": "Solve F − qE = q v×B for B using several velocities.",
+   "inputs": [
+    {
+     "node": "F",
+     "role": "Total force on a moving test charge."
+    },
+    {
+     "node": "q",
+     "role": "Its charge."
+    },
+    {
+     "node": "v",
+     "role": "Its velocity, varied in direction."
+    },
+    {
+     "node": "cross",
+     "role": "Inverting the cross product needs at least two independent v."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "or_B",
+   "logic": "OR",
+   "output": "B",
+   "title": "Routes to a measured magnetic field",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_Beval"
+    },
+    {
+     "gate": "g_Bforce"
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_PhiB",
+   "logic": "AND",
+   "output": "or_PhiB",
+   "title": "Flux integral of B",
+   "formula": "Φ_B = ∫B·dA; any surface with the same boundary gives the same answer because ∇·B = 0.",
+   "inputs": [
+    {
+     "node": "Bfield",
+     "role": "The field to integrate."
+    },
+    {
+     "node": "div",
+     "role": "The surface integral."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_PhiBA",
+   "logic": "AND",
+   "output": "or_PhiB",
+   "title": "Flux from the loop integral of A",
+   "formula": "Φ_B = ∮A·dl by Stokes' theorem.",
+   "inputs": [
+    {
+     "node": "A",
+     "role": "Vector potential around the loop."
+    },
+    {
+     "node": "line",
+     "role": "Integrate A along the loop."
+    },
+    {
+     "node": "curl",
+     "role": "Stokes: ∮A·dl = ∫(∇×A)·dA."
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "id": "or_PhiB",
+   "logic": "OR",
+   "output": "PhiB",
+   "title": "Routes to magnetic flux",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_PhiB"
+    },
+    {
+     "gate": "g_PhiBA"
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_disp",
+   "logic": "AND",
+   "output": "or_maxwell",
+   "title": "Displacement current",
+   "formula": "Adding μ₀ε₀∂E/∂t to Ampère's law restores consistency with charge conservation.",
+   "inputs": [
+    {
+     "node": "cont",
+     "role": "∇·J = −∂ρ/∂t, non-zero when charge accumulates."
+    },
+    {
+     "node": "curl",
+     "role": "∇·(∇×B) = 0 would force ∇·J = 0: a contradiction to repair."
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "id": "g_maxform",
+   "logic": "AND",
+   "output": "or_maxwell",
+   "title": "Maxwell's equations as forms",
+   "formula": "dF = 0 and d⋆F = μ₀⋆J.",
+   "inputs": [
+    {
+     "node": "ext",
+     "role": "dF = 0 packages ∇·B = 0 and Faraday's law."
+    },
+    {
+     "node": "hodge",
+     "role": "d⋆F = μ₀⋆J packages Gauss and Ampère–Maxwell; ⋆ supplies the metric."
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "or_maxwell",
+   "logic": "OR",
+   "output": "maxwell",
+   "title": "Routes to Maxwell's equations",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_disp"
+    },
+    {
+     "gate": "g_maxform"
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "g_evolve",
+   "logic": "AND",
+   "output": "or_EB",
+   "title": "Time evolution by Maxwell",
+   "formula": "∂E/∂t = c²∇×B − J/ε₀, ∂B/∂t = −∇×E.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Current field state (Cauchy data)."
+    },
+    {
+     "node": "rho",
+     "role": "Sources entering the constraints."
+    },
+    {
+     "node": "J",
+     "role": "Sources entering the evolution."
+    },
+    {
+     "node": "maxwell",
+     "role": "The evolution equations."
+    },
+    {
+     "node": "ddt",
+     "role": "Steps the state forward in time."
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "g_EBpot",
+   "logic": "AND",
+   "output": "or_EB",
+   "title": "Fields from potentials",
+   "formula": "E = −∇φ − ∂A/∂t, B = ∇×A; the same for every member of the gauge class.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "Any representative (φ, A)."
+    },
+    {
+     "node": "grad",
+     "role": "The −∇φ term."
+    },
+    {
+     "node": "curl",
+     "role": "The ∇×A term."
+    },
+    {
+     "node": "ddt",
+     "role": "The −∂A/∂t term."
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "id": "g_EBF",
+   "logic": "AND",
+   "output": "or_EB",
+   "title": "Split F by an observer",
+   "formula": "E and B are the components of F relative to an observer's four-velocity.",
+   "inputs": [
+    {
+     "node": "Fmn",
+     "role": "The spacetime field tensor."
+    },
+    {
+     "node": "lorentz",
+     "role": "Choice of inertial frame; different frames give different splits."
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "or_EB",
+   "logic": "OR",
+   "output": "EB",
+   "title": "Routes to the field state",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_evolve"
+    },
+    {
+     "gate": "g_EBpot"
+    },
+    {
+     "gate": "g_EBF"
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "g_emf1",
+   "logic": "AND",
+   "output": "or_emf",
+   "title": "Flux rule",
+   "formula": "ℰ = −dΦ_B/dt.",
+   "inputs": [
+    {
+     "node": "PhiB",
+     "role": "Flux through the circuit."
+    },
+    {
+     "node": "ddt",
+     "role": "Its rate of change."
+    },
+    {
+     "node": "faraday",
+     "role": "Supplies the law and the Lenz sign."
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "g_emf2",
+   "logic": "AND",
+   "output": "or_emf",
+   "title": "Direct loop integral",
+   "formula": "ℰ = ∮(E + v×B)·dl.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Fields along the circuit."
+    },
+    {
+     "node": "traj",
+     "role": "Motion of the circuit's elements."
+    },
+    {
+     "node": "line",
+     "role": "Integration around the loop."
+    },
+    {
+     "node": "cross",
+     "role": "The motional part v×B."
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "or_emf",
+   "logic": "OR",
+   "output": "emf",
+   "title": "Routes to EMF",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_emf1"
+    },
+    {
+     "gate": "g_emf2"
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "g_eps",
+   "logic": "AND",
+   "output": "consts",
+   "title": "Measure the couplings",
+   "formula": "ε₀ from the strength of Coulomb forces, μ₀ from forces between currents.",
+   "inputs": [
+    {
+     "node": "F",
+     "role": "Measured forces."
+    },
+    {
+     "node": "q",
+     "role": "Charges involved."
+    },
+    {
+     "node": "r",
+     "role": "Separations."
+    },
+    {
+     "node": "I",
+     "role": "Currents in parallel wires."
+    },
+    {
+     "node": "coul",
+     "role": "Electric force law containing ε₀."
+    },
+    {
+     "node": "bs",
+     "role": "Magnetic force law containing μ₀."
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "g_c",
+   "logic": "AND",
+   "output": "c",
+   "title": "Predicted wave speed",
+   "formula": "Taking the curl of the curl equations gives wave equations with speed 1/√(μ₀ε₀).",
+   "inputs": [
+    {
+     "node": "consts",
+     "role": "Measured ε₀ and μ₀."
+    },
+    {
+     "node": "maxwell",
+     "role": "The coupled curl equations."
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "g_newton",
+   "logic": "AND",
+   "output": "or_traj",
+   "title": "Newton's law of motion",
+   "formula": "m dv/dt = F, dx/dt = v, integrated forward in time.",
+   "inputs": [
+    {
+     "node": "F",
+     "role": "Force at each instant."
+    },
+    {
+     "node": "ddt",
+     "role": "Integrates the equations of motion."
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "g_ham",
+   "logic": "AND",
+   "output": "or_traj",
+   "title": "Hamilton's equations",
+   "formula": "dx/dt = {x, H}, dp/dt = {p, H}.",
+   "inputs": [
+    {
+     "node": "phase",
+     "role": "State in phase space."
+    },
+    {
+     "node": "pb",
+     "role": "Generates the flow from H."
+    }
+   ],
+   "stage": 7
+  },
+  {
+   "id": "or_traj",
+   "logic": "OR",
+   "output": "traj",
+   "title": "Routes to the particle's motion",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_newton"
+    },
+    {
+     "gate": "g_ham"
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "id": "g_pot1",
+   "logic": "AND",
+   "output": "or_pot",
+   "title": "Existence of potentials",
+   "formula": "Fields obeying ∇·B = 0 and Faraday's law come from some (φ, A), at least locally.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "The fields and their two homogeneous equations."
+    },
+    {
+     "node": "poinc",
+     "role": "Closed implies exact on contractible regions."
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "id": "g_pot2",
+   "logic": "AND",
+   "output": "or_pot",
+   "title": "Gauge orbit of a pair",
+   "formula": "All pairs related by gauge transformations form one class.",
+   "inputs": [
+    {
+     "node": "phi",
+     "role": "A scalar potential, now allowed to depend on time."
+    },
+    {
+     "node": "A",
+     "role": "A vector potential."
+    },
+    {
+     "node": "gauge",
+     "role": "Sweeps out the whole orbit."
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "id": "g_ret",
+   "logic": "AND",
+   "output": "or_pot",
+   "title": "Retarded potentials",
+   "formula": "φ(x,t) = (1/4πε₀)∫ρ(x′, t − |x − x′|/c)/|x − x′| d³x′, and likewise for A.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "Charge sources."
+    },
+    {
+     "node": "J",
+     "role": "Current sources."
+    },
+    {
+     "node": "gfix",
+     "role": "Lorenz gauge decouples the equations into □φ = ρ/ε₀, □A = μ₀J."
+    },
+    {
+     "node": "wave",
+     "role": "The retarded Green's function."
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "id": "or_pot",
+   "logic": "OR",
+   "output": "pot",
+   "title": "Routes to the gauge class",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_pot1"
+    },
+    {
+     "gate": "g_pot2"
+    },
+    {
+     "gate": "g_ret"
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "id": "g_Arep",
+   "logic": "AND",
+   "output": "A",
+   "title": "Pick a representative",
+   "formula": "A gauge condition selects a concrete A from the class.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "The gauge class."
+    },
+    {
+     "node": "gfix",
+     "role": "The selection rule (e.g. Coulomb gauge)."
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "id": "g_u",
+   "logic": "AND",
+   "output": "u",
+   "title": "Energy density",
+   "formula": "u = ½(ε₀|E|² + |B|²/μ₀).",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Fields at the point."
+    },
+    {
+     "node": "bil",
+     "role": "The quadratic form, now including the magnetic part."
+    }
+   ],
+   "stage": 6
+  },
+  {
+   "id": "g_S",
+   "logic": "AND",
+   "output": "S",
+   "title": "Poynting vector",
+   "formula": "S = E×B/μ₀.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Fields at the point."
+    },
+    {
+     "node": "cross",
+     "role": "Forms E×B."
+    },
+    {
+     "node": "poynt",
+     "role": "Identifies it as the energy flux in the conservation law."
+    }
+   ],
+   "stage": 6
+  },
+  {
+   "id": "g_g",
+   "logic": "AND",
+   "output": "g",
+   "title": "Momentum density",
+   "formula": "g = S/c².",
+   "inputs": [
+    {
+     "node": "S",
+     "role": "Energy flux."
+    },
+    {
+     "node": "c",
+     "role": "Converts energy flux into momentum density."
+    }
+   ],
+   "stage": 6
+  },
+  {
+   "id": "g_vac",
+   "logic": "AND",
+   "output": "vac",
+   "title": "Mode expansion of free fields",
+   "formula": "Source-free solutions as sums of plane waves.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Fields in a source-free region."
+    },
+    {
+     "node": "wave",
+     "role": "□E = □B = 0 there."
+    },
+    {
+     "node": "fourier",
+     "role": "Expands in modes e^{i(k·x − ωt)}."
+    }
+   ],
+   "stage": 6
+  },
+  {
+   "id": "g_wave",
+   "logic": "AND",
+   "output": "wavedat",
+   "title": "Read off wave data",
+   "formula": "Each mode has definite k, ω = c|k| and polarization.",
+   "inputs": [
+    {
+     "node": "vac",
+     "role": "Mode amplitudes."
+    },
+    {
+     "node": "fourier",
+     "role": "Labels modes by k and polarization."
+    }
+   ],
+   "stage": 6
+  },
+  {
+   "id": "g_P1",
+   "logic": "AND",
+   "output": "or_P",
+   "title": "Larmor formula",
+   "formula": "P = q²a²/(6πε₀c³) for slow charges.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "Liénard–Wiechert potentials of the moving charge."
+    },
+    {
+     "node": "traj",
+     "role": "Its acceleration."
+    },
+    {
+     "node": "wave",
+     "role": "Far-field part of the retarded solution."
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "id": "g_P2",
+   "logic": "AND",
+   "output": "or_P",
+   "title": "Flux of the Poynting vector",
+   "formula": "P = ∮S·dA over a large sphere.",
+   "inputs": [
+    {
+     "node": "S",
+     "role": "Energy flux far from the charge."
+    },
+    {
+     "node": "div",
+     "role": "Integrates the flux over the sphere."
+    }
+   ],
+   "stage": 6
+  },
+  {
+   "id": "or_P",
+   "logic": "OR",
+   "output": "P",
+   "title": "Routes to radiated power",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_P1"
+    },
+    {
+     "gate": "g_P2"
+    }
+   ],
+   "stage": 6
+  },
+  {
+   "id": "g_phase",
+   "logic": "AND",
+   "output": "phase",
+   "title": "Canonical momentum",
+   "formula": "p = ∂L/∂v = mv + qA.",
+   "inputs": [
+    {
+     "node": "traj",
+     "role": "Position and velocity."
+    },
+    {
+     "node": "pot",
+     "role": "A appears in the canonical momentum."
+    },
+    {
+     "node": "legendre",
+     "role": "Converts velocities into momenta."
+    }
+   ],
+   "stage": 7
+  },
+  {
+   "id": "g_pkin",
+   "logic": "AND",
+   "output": "pkin",
+   "title": "Subtract the potential",
+   "formula": "π = p − qA; the gauge shifts of p and qA cancel.",
+   "inputs": [
+    {
+     "node": "phase",
+     "role": "Canonical momentum p."
+    },
+    {
+     "node": "pot",
+     "role": "The term qA to subtract."
+    }
+   ],
+   "stage": 7
+  },
+  {
+   "id": "g_fphase",
+   "logic": "AND",
+   "output": "fphase",
+   "title": "Hamiltonian field theory",
+   "formula": "Canonical pairs from the field Lagrangian, with Gauss's law as a constraint.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "Field variables."
+    },
+    {
+     "node": "action",
+     "role": "Field Lagrangian density."
+    },
+    {
+     "node": "gauge",
+     "role": "The constraint generates gauge transformations; orbits are identified."
+    }
+   ],
+   "stage": 7
+  },
+  {
+   "id": "g_noethcont",
+   "logic": "AND",
+   "output": "or_cont",
+   "title": "Noether: gauge symmetry gives charge conservation",
+   "formula": "Invariance of the action under gauge changes forces ∂ρ/∂t + ∇·J = 0.",
+   "inputs": [
+    {
+     "node": "noether",
+     "role": "Symmetry ↔ conserved current."
+    },
+    {
+     "node": "gauge",
+     "role": "The symmetry in question."
+    }
+   ],
+   "stage": 7
+  },
+  {
+   "id": "g_d2cont",
+   "logic": "AND",
+   "output": "or_cont",
+   "title": "Conservation from d² = 0",
+   "formula": "d⋆J = μ₀⁻¹ d(d⋆F) = 0.",
+   "inputs": [
+    {
+     "node": "jmu",
+     "role": "The four-current."
+    },
+    {
+     "node": "ext",
+     "role": "d∘d = 0."
+    },
+    {
+     "node": "maxwell",
+     "role": "d⋆F = μ₀⋆J."
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "or_cont",
+   "logic": "OR",
+   "output": "cont",
+   "title": "Routes to the continuity equation",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_noethcont"
+    },
+    {
+     "gate": "g_d2cont"
+    }
+   ],
+   "stage": 7
+  },
+  {
+   "id": "g_cons",
+   "logic": "AND",
+   "output": "cons",
+   "title": "Noether charges of matter plus field",
+   "formula": "Time translations give energy, space translations momentum, rotations angular momentum.",
+   "inputs": [
+    {
+     "node": "fphase",
+     "role": "Field degrees of freedom."
+    },
+    {
+     "node": "phase",
+     "role": "Particle degrees of freedom."
+    },
+    {
+     "node": "noether",
+     "role": "Turns each symmetry into a conserved total."
+    }
+   ],
+   "stage": 7
+  },
+  {
+   "id": "g_Amu",
+   "logic": "AND",
+   "output": "Amu",
+   "title": "Assemble the four-potential",
+   "formula": "(φ/c, A) transform together as a four-vector.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "Scalar and vector potentials."
+    },
+    {
+     "node": "lorentz",
+     "role": "Tells how they transform together."
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "g_FdA",
+   "logic": "AND",
+   "output": "or_Fmn",
+   "title": "F = dA",
+   "formula": "Gauge shifts A → A + dχ drop out since d²χ = 0.",
+   "inputs": [
+    {
+     "node": "Amu",
+     "role": "The four-potential."
+    },
+    {
+     "node": "ext",
+     "role": "Exterior derivative."
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "g_Fcurv",
+   "logic": "AND",
+   "output": "or_Fmn",
+   "title": "Curvature of the connection",
+   "formula": "F is the curvature 2-form of the U(1) connection.",
+   "inputs": [
+    {
+     "node": "bundle",
+     "role": "The global geometric state."
+    },
+    {
+     "node": "conn",
+     "role": "Curvature of the connection."
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "or_Fmn",
+   "logic": "OR",
+   "output": "Fmn",
+   "title": "Routes to the field tensor",
+   "formula": null,
+   "inputs": [
+    {
+     "gate": "g_FdA"
+    },
+    {
+     "gate": "g_Fcurv"
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "g_inv",
+   "logic": "AND",
+   "output": "inv",
+   "title": "Invariants from F",
+   "formula": "F∧F ∝ E·B and F∧⋆F ∝ |E|² − c²|B|².",
+   "inputs": [
+    {
+     "node": "Fmn",
+     "role": "The field tensor."
+    },
+    {
+     "node": "hodge",
+     "role": "Needed for F∧⋆F."
+    },
+    {
+     "node": "wedge",
+     "role": "Builds the top-degree forms."
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "g_T",
+   "logic": "AND",
+   "output": "T",
+   "title": "Stress–energy tensor",
+   "formula": "T^{μν} = (1/μ₀)(F^{μα}F^ν_α − ¼g^{μν}F_{αβ}F^{αβ}).",
+   "inputs": [
+    {
+     "node": "Fmn",
+     "role": "The field tensor."
+    },
+    {
+     "node": "hodge",
+     "role": "Metric contraction."
+    },
+    {
+     "node": "lorentz",
+     "role": "Its components transform as a tensor."
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "g_bundle",
+   "logic": "AND",
+   "output": "bundle",
+   "title": "Glue local potentials",
+   "formula": "Potentials on overlapping patches differ by gauge transformations, which glue them into a bundle.",
+   "inputs": [
+    {
+     "node": "Amu",
+     "role": "Local potentials on patches."
+    },
+    {
+     "node": "conn",
+     "role": "Interprets them as a connection."
+    },
+    {
+     "node": "gauge",
+     "role": "Transition functions on overlaps."
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "g_hol",
+   "logic": "AND",
+   "output": "hol",
+   "title": "Parallel transport around a loop",
+   "formula": "Holonomy exp(i∮A) (classically, ∮A·dl itself).",
+   "inputs": [
+    {
+     "node": "bundle",
+     "role": "The connection to transport with."
+    },
+    {
+     "node": "line",
+     "role": "The closed path."
+    }
+   ],
+   "stage": 8
+  },
+  {
+   "id": "g_jmu",
+   "logic": "AND",
+   "output": "jmu",
+   "title": "Assemble the four-current",
+   "formula": "J^μ = (cρ, J).",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "Charge density."
+    },
+    {
+     "node": "J",
+     "role": "Current density."
+    },
+    {
+     "node": "lorentz",
+     "role": "They transform together as a four-vector."
+    }
+   ],
+   "stage": 8
+  }
+ ],
+ "routes": [
+  {
+   "id": "g_pos",
+   "target": "r",
+   "via_or_gate": "or_r",
+   "title": "Read positions off the configuration",
+   "formula": "A coordinate of the configuration state is a position measurement.",
+   "inputs": [
+    {
+     "node": "pts",
+     "role": "Each configuration lists where every charge is."
+    }
+   ],
+   "logic": "single",
+   "stage": 1
+  },
+  {
+   "id": "g_rtraj",
+   "target": "r",
+   "via_or_gate": "or_r",
+   "title": "Position along a trajectory",
+   "formula": "The position component of the kinematic state.",
+   "inputs": [
+    {
+     "node": "traj",
+     "role": "Supplies x(t) at the moment of measurement."
+    }
+   ],
+   "logic": "single",
+   "stage": 3
+  },
+  {
+   "id": "g_rho",
+   "target": "rho",
+   "via_or_gate": "or_rho",
+   "title": "Point charges as a density",
+   "formula": "ρ(x) = Σ qᵢ δ³(x − xᵢ).",
+   "inputs": [
+    {
+     "node": "pts",
+     "role": "Supplies the discrete charges qᵢ at points xᵢ."
+    },
+    {
+     "node": "delta",
+     "role": "Turns each point charge into a density spike, so points and continua share one description."
+    }
+   ],
+   "logic": "AND",
+   "stage": 1
+  },
+  {
+   "id": "g_rhoevol",
+   "target": "rho",
+   "via_or_gate": "or_rho",
+   "title": "Density evolves by continuity",
+   "formula": "∂ρ/∂t = −∇·J updates ρ in time.",
+   "inputs": [
+    {
+     "node": "J",
+     "role": "Flux of charge out of each region."
+    },
+    {
+     "node": "cont",
+     "role": "Converts outflow into a decrease of density."
+    }
+   ],
+   "logic": "AND",
+   "stage": 3
+  },
+  {
+   "id": "g_Q",
+   "target": "q",
+   "via_or_gate": null,
+   "title": "Total charge from density",
+   "formula": "Q = ∫ρ dV. Charge is additive over regions.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "The density to integrate."
+    },
+    {
+     "node": "sup",
+     "role": "Additivity: the charge of a region is the sum (integral) of its parts."
+    }
+   ],
+   "logic": "AND",
+   "stage": 1
+  },
+  {
+   "id": "g_Fc",
+   "target": "F",
+   "via_or_gate": "or_F",
+   "title": "Coulomb force sum",
+   "formula": "Fᵢ = Σⱼ k qᵢqⱼ(xᵢ − xⱼ)/|xᵢ − xⱼ|³.",
+   "inputs": [
+    {
+     "node": "pts",
+     "role": "Every pair of charges and their separation vectors."
+    },
+    {
+     "node": "coul",
+     "role": "The force each pair exerts on the other."
+    },
+    {
+     "node": "vec",
+     "role": "Adds the pairwise forces; commutativity and associativity make the sum independent of ordering."
+    }
+   ],
+   "logic": "AND",
+   "stage": 1
+  },
+  {
+   "id": "g_FL",
+   "target": "F",
+   "via_or_gate": "or_F",
+   "title": "Lorentz force law",
+   "formula": "F = q(E + v×B).",
+   "inputs": [
+    {
+     "node": "q",
+     "role": "Charge of the particle."
+    },
+    {
+     "node": "E",
+     "role": "Electric field at its location."
+    },
+    {
+     "node": "B",
+     "role": "Magnetic field at its location."
+    },
+    {
+     "node": "v",
+     "role": "Its velocity."
+    },
+    {
+     "node": "cross",
+     "role": "Builds the magnetic part q v×B, perpendicular to v."
+    },
+    {
+     "node": "vec",
+     "role": "Adds electric and magnetic parts."
+    }
+   ],
+   "logic": "AND",
+   "stage": 3
+  },
+  {
+   "id": "g_Fstress",
+   "target": "F",
+   "via_or_gate": "or_F",
+   "title": "Force from the Maxwell stress",
+   "formula": "F = ∮σ·dA − d/dt∫g dV over a surface enclosing the charges.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Fields on a surface surrounding the charges."
+    },
+    {
+     "node": "stress",
+     "role": "Momentum flux through that surface."
+    },
+    {
+     "node": "ddt",
+     "role": "Subtracts the rate of change of field momentum inside."
+    }
+   ],
+   "logic": "AND",
+   "stage": 6
+  },
+  {
+   "id": "g_FEL",
+   "target": "F",
+   "via_or_gate": "or_F",
+   "title": "Euler–Lagrange equation for a charge",
+   "formula": "Gauge-dependent terms cancel and the result is q(E + v×B).",
+   "inputs": [
+    {
+     "node": "traj",
+     "role": "The path being varied."
+    },
+    {
+     "node": "pot",
+     "role": "Enters through L = ½mv² − qφ + q v·A."
+    },
+    {
+     "node": "action",
+     "role": "Stationarity gives the Euler–Lagrange equation."
+    }
+   ],
+   "logic": "AND",
+   "stage": 7
+  },
+  {
+   "id": "g_Etest",
+   "target": "E",
+   "via_or_gate": "or_E",
+   "title": "Test-charge definition",
+   "formula": "E = lim F/q as q → 0.",
+   "inputs": [
+    {
+     "node": "F",
+     "role": "Force measured on a small test charge at rest."
+    },
+    {
+     "node": "q",
+     "role": "The test charge; dividing removes the dependence on the probe."
+    }
+   ],
+   "logic": "AND",
+   "stage": 1
+  },
+  {
+   "id": "g_Eeval",
+   "target": "E",
+   "via_or_gate": "or_E",
+   "title": "Evaluate the field state at a point",
+   "formula": "The observable E(x₀) is the state E(·) evaluated at x₀.",
+   "inputs": [
+    {
+     "node": "Efield",
+     "role": "The full field configuration."
+    },
+    {
+     "node": "r",
+     "role": "The point at which it is read."
+    }
+   ],
+   "logic": "AND",
+   "stage": 1
+  },
+  {
+   "id": "g_Ecoul",
+   "target": "Efield",
+   "via_or_gate": "or_Ef",
+   "title": "Coulomb integral",
+   "formula": "E(x) = (1/4πε₀)∫ρ(x′)(x − x′)/|x − x′|³ d³x′.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "Source distribution to integrate over."
+    },
+    {
+     "node": "coul",
+     "role": "Field of a unit point source."
+    },
+    {
+     "node": "sup",
+     "role": "Total field is the integral of point-source fields."
+    }
+   ],
+   "logic": "AND",
+   "stage": 1
+  },
+  {
+   "id": "g_Egauss",
+   "target": "Efield",
+   "via_or_gate": "or_Ef",
+   "title": "Gauss's law with symmetry",
+   "formula": "Avoids integration when symmetry pins down the field's shape.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "Must be highly symmetric (sphere, line, plane)."
+    },
+    {
+     "node": "div",
+     "role": "∮E·dA = Q_enc/ε₀ links field and enclosed charge."
+    },
+    {
+     "node": "sym",
+     "role": "Makes |E| constant on a chosen surface so the integral can be inverted."
+    }
+   ],
+   "logic": "AND",
+   "stage": 1
+  },
+  {
+   "id": "g_Egrad",
+   "target": "Efield",
+   "via_or_gate": "or_Ef",
+   "title": "Field from the potential",
+   "formula": "E = −∇φ.",
+   "inputs": [
+    {
+     "node": "phi",
+     "role": "Any representative of the potential class."
+    },
+    {
+     "node": "grad",
+     "role": "The constant ambiguity drops out because ∇(const) = 0."
+    }
+   ],
+   "logic": "AND",
+   "stage": 2
+  },
+  {
+   "id": "g_static",
+   "target": "Efield",
+   "via_or_gate": "or_Ef",
+   "title": "Static limit of the dynamical field",
+   "formula": "With ∂/∂t = 0 the electric part decouples and becomes curl-free.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "The full dynamical state."
+    },
+    {
+     "node": "ddt",
+     "role": "Set all time derivatives to zero."
+    }
+   ],
+   "logic": "AND",
+   "stage": 4
+  },
+  {
+   "id": "g_flux",
+   "target": "PhiE",
+   "via_or_gate": "or_PhiE",
+   "title": "Direct flux integral",
+   "formula": "Φ_E = ∮E·dA.",
+   "inputs": [
+    {
+     "node": "Efield",
+     "role": "The field to integrate over the surface."
+    },
+    {
+     "node": "div",
+     "role": "The surface integral."
+    }
+   ],
+   "logic": "AND",
+   "stage": 1
+  },
+  {
+   "id": "g_gausslaw",
+   "target": "PhiE",
+   "via_or_gate": "or_PhiE",
+   "title": "Gauss's law",
+   "formula": "Φ_E = Q_enc/ε₀.",
+   "inputs": [
+    {
+     "node": "q",
+     "role": "Charge enclosed by the surface."
+    },
+    {
+     "node": "div",
+     "role": "Gauss's theorem with ∇·E = ρ/ε₀."
+    }
+   ],
+   "logic": "AND",
+   "stage": 1
+  },
+  {
+   "id": "g_philine",
+   "target": "phi",
+   "via_or_gate": "or_phi",
+   "title": "Potential from a line integral",
+   "formula": "φ(x) = −∫ E·dl from an arbitrary reference point.",
+   "inputs": [
+    {
+     "node": "Efield",
+     "role": "A curl-free field, so the integral is path-independent."
+    },
+    {
+     "node": "line",
+     "role": "The integral itself; changing the reference point shifts φ by a constant."
+    }
+   ],
+   "logic": "AND",
+   "stage": 2
+  },
+  {
+   "id": "g_poisson",
+   "target": "phi",
+   "via_or_gate": "or_phi",
+   "title": "Solve Poisson's equation",
+   "formula": "∇²φ = −ρ/ε₀ with boundary conditions.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "Source term."
+    },
+    {
+     "node": "lap",
+     "role": "Linear elliptic equation solved with a Green's function."
+    },
+    {
+     "node": "bc",
+     "role": "Boundary values make the solution unique."
+    }
+   ],
+   "logic": "AND",
+   "stage": 2
+  },
+  {
+   "id": "g_phistatic",
+   "target": "phi",
+   "via_or_gate": "or_phi",
+   "title": "Static limit of the gauge potential",
+   "formula": "For static fields in Coulomb gauge, the scalar part of the representative is the electrostatic potential.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "The gauge class of potentials."
+    },
+    {
+     "node": "gfix",
+     "role": "Fixes a representative in which φ is time-independent."
+    }
+   ],
+   "logic": "AND",
+   "stage": 5
+  },
+  {
+   "id": "g_dV1",
+   "target": "dV",
+   "via_or_gate": "or_dV",
+   "title": "Difference of potential values",
+   "formula": "ΔV = φ(b) − φ(a); the arbitrary constant cancels.",
+   "inputs": [
+    {
+     "node": "phi",
+     "role": "Potential at two points."
+    },
+    {
+     "node": "r",
+     "role": "The two endpoints."
+    }
+   ],
+   "logic": "AND",
+   "stage": 2
+  },
+  {
+   "id": "g_dV2",
+   "target": "dV",
+   "via_or_gate": "or_dV",
+   "title": "Line integral of the field",
+   "formula": "ΔV = −∫ₐᵇ E·dl, path-independent in statics.",
+   "inputs": [
+    {
+     "node": "Efield",
+     "role": "Field along a path."
+    },
+    {
+     "node": "line",
+     "role": "Integrates −E·dl."
+    },
+    {
+     "node": "r",
+     "role": "The endpoints."
+    }
+   ],
+   "logic": "AND",
+   "stage": 2
+  },
+  {
+   "id": "g_U1",
+   "target": "U",
+   "via_or_gate": "or_U",
+   "title": "Energy as charge times potential",
+   "formula": "U = ½∫ρφ dV.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "The charges being assembled."
+    },
+    {
+     "node": "phi",
+     "role": "The potential they sit in."
+    },
+    {
+     "node": "bil",
+     "role": "The ½ corrects for counting each pair twice."
+    }
+   ],
+   "logic": "AND",
+   "stage": 2
+  },
+  {
+   "id": "g_U2",
+   "target": "U",
+   "via_or_gate": "or_U",
+   "title": "Energy stored in the field",
+   "formula": "U = (ε₀/2)∫|E|² dV.",
+   "inputs": [
+    {
+     "node": "Efield",
+     "role": "Field everywhere in space."
+    },
+    {
+     "node": "bil",
+     "role": "Positive-definite quadratic form in the field."
+    }
+   ],
+   "logic": "AND",
+   "stage": 2
+  },
+  {
+   "id": "g_C",
+   "target": "C",
+   "via_or_gate": null,
+   "title": "Capacitance",
+   "formula": "C = Q/ΔV; linearity makes the ratio independent of Q.",
+   "inputs": [
+    {
+     "node": "q",
+     "role": "Charges +Q and −Q on the conductors."
+    },
+    {
+     "node": "dV",
+     "role": "The voltage between them."
+    },
+    {
+     "node": "bc",
+     "role": "Conductor geometry, which fixes the ratio."
+    }
+   ],
+   "logic": "AND",
+   "stage": 2
+  },
+  {
+   "id": "g_v",
+   "target": "v",
+   "via_or_gate": null,
+   "title": "Read off velocity",
+   "formula": "v = dx/dt.",
+   "inputs": [
+    {
+     "node": "traj",
+     "role": "Velocity component of the kinematic state."
+    }
+   ],
+   "logic": "single",
+   "stage": 3
+  },
+  {
+   "id": "g_I",
+   "target": "I",
+   "via_or_gate": null,
+   "title": "Current as flux of J",
+   "formula": "I = ∫J·dA.",
+   "inputs": [
+    {
+     "node": "J",
+     "role": "Current density across the surface."
+    },
+    {
+     "node": "div",
+     "role": "The flux integral."
+    }
+   ],
+   "logic": "AND",
+   "stage": 3
+  },
+  {
+   "id": "g_Bbs",
+   "target": "Bfield",
+   "via_or_gate": "or_Bf",
+   "title": "Biot–Savart integral",
+   "formula": "B(x) = (μ₀/4π)∫J × (x − x′)/|x − x′|³ d³x′.",
+   "inputs": [
+    {
+     "node": "J",
+     "role": "The current distribution."
+    },
+    {
+     "node": "bs",
+     "role": "Field of one current element."
+    },
+    {
+     "node": "sup",
+     "role": "Integrate over all elements."
+    }
+   ],
+   "logic": "AND",
+   "stage": 3
+  },
+  {
+   "id": "g_Bamp",
+   "target": "Bfield",
+   "via_or_gate": "or_Bf",
+   "title": "Ampère's law with symmetry",
+   "formula": "∮B·dl = μ₀I_enc.",
+   "inputs": [
+    {
+     "node": "J",
+     "role": "A symmetric current (wire, solenoid, sheet)."
+    },
+    {
+     "node": "curl",
+     "role": "Stokes form of Ampère's law."
+    },
+    {
+     "node": "sym",
+     "role": "Makes |B| constant along the loop."
+    }
+   ],
+   "logic": "AND",
+   "stage": 3
+  },
+  {
+   "id": "g_Bcurl",
+   "target": "Bfield",
+   "via_or_gate": "or_Bf",
+   "title": "Field from the vector potential",
+   "formula": "B = ∇×A.",
+   "inputs": [
+    {
+     "node": "A",
+     "role": "Any representative vector potential."
+    },
+    {
+     "node": "curl",
+     "role": "Gradient shifts drop out because ∇×∇χ = 0."
+    }
+   ],
+   "logic": "AND",
+   "stage": 5
+  },
+  {
+   "id": "g_Beval",
+   "target": "B",
+   "via_or_gate": "or_B",
+   "title": "Evaluate the field state at a point",
+   "formula": "B(x₀) from the state B(·).",
+   "inputs": [
+    {
+     "node": "Bfield",
+     "role": "The field configuration."
+    },
+    {
+     "node": "r",
+     "role": "Where it is read."
+    }
+   ],
+   "logic": "AND",
+   "stage": 3
+  },
+  {
+   "id": "g_Bforce",
+   "target": "B",
+   "via_or_gate": "or_B",
+   "title": "Infer B from the velocity-dependent force",
+   "formula": "Solve F − qE = q v×B for B using several velocities.",
+   "inputs": [
+    {
+     "node": "F",
+     "role": "Total force on a moving test charge."
+    },
+    {
+     "node": "q",
+     "role": "Its charge."
+    },
+    {
+     "node": "v",
+     "role": "Its velocity, varied in direction."
+    },
+    {
+     "node": "cross",
+     "role": "Inverting the cross product needs at least two independent v."
+    }
+   ],
+   "logic": "AND",
+   "stage": 3
+  },
+  {
+   "id": "g_PhiB",
+   "target": "PhiB",
+   "via_or_gate": "or_PhiB",
+   "title": "Flux integral of B",
+   "formula": "Φ_B = ∫B·dA; any surface with the same boundary gives the same answer because ∇·B = 0.",
+   "inputs": [
+    {
+     "node": "Bfield",
+     "role": "The field to integrate."
+    },
+    {
+     "node": "div",
+     "role": "The surface integral."
+    }
+   ],
+   "logic": "AND",
+   "stage": 3
+  },
+  {
+   "id": "g_PhiBA",
+   "target": "PhiB",
+   "via_or_gate": "or_PhiB",
+   "title": "Flux from the loop integral of A",
+   "formula": "Φ_B = ∮A·dl by Stokes' theorem.",
+   "inputs": [
+    {
+     "node": "A",
+     "role": "Vector potential around the loop."
+    },
+    {
+     "node": "line",
+     "role": "Integrate A along the loop."
+    },
+    {
+     "node": "curl",
+     "role": "Stokes: ∮A·dl = ∫(∇×A)·dA."
+    }
+   ],
+   "logic": "AND",
+   "stage": 5
+  },
+  {
+   "id": "g_disp",
+   "target": "maxwell",
+   "via_or_gate": "or_maxwell",
+   "title": "Displacement current",
+   "formula": "Adding μ₀ε₀∂E/∂t to Ampère's law restores consistency with charge conservation.",
+   "inputs": [
+    {
+     "node": "cont",
+     "role": "∇·J = −∂ρ/∂t, non-zero when charge accumulates."
+    },
+    {
+     "node": "curl",
+     "role": "∇·(∇×B) = 0 would force ∇·J = 0: a contradiction to repair."
+    }
+   ],
+   "logic": "AND",
+   "stage": 4
+  },
+  {
+   "id": "g_maxform",
+   "target": "maxwell",
+   "via_or_gate": "or_maxwell",
+   "title": "Maxwell's equations as forms",
+   "formula": "dF = 0 and d⋆F = μ₀⋆J.",
+   "inputs": [
+    {
+     "node": "ext",
+     "role": "dF = 0 packages ∇·B = 0 and Faraday's law."
+    },
+    {
+     "node": "hodge",
+     "role": "d⋆F = μ₀⋆J packages Gauss and Ampère–Maxwell; ⋆ supplies the metric."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  },
+  {
+   "id": "g_evolve",
+   "target": "EB",
+   "via_or_gate": "or_EB",
+   "title": "Time evolution by Maxwell",
+   "formula": "∂E/∂t = c²∇×B − J/ε₀, ∂B/∂t = −∇×E.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Current field state (Cauchy data)."
+    },
+    {
+     "node": "rho",
+     "role": "Sources entering the constraints."
+    },
+    {
+     "node": "J",
+     "role": "Sources entering the evolution."
+    },
+    {
+     "node": "maxwell",
+     "role": "The evolution equations."
+    },
+    {
+     "node": "ddt",
+     "role": "Steps the state forward in time."
+    }
+   ],
+   "logic": "AND",
+   "stage": 4
+  },
+  {
+   "id": "g_EBpot",
+   "target": "EB",
+   "via_or_gate": "or_EB",
+   "title": "Fields from potentials",
+   "formula": "E = −∇φ − ∂A/∂t, B = ∇×A; the same for every member of the gauge class.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "Any representative (φ, A)."
+    },
+    {
+     "node": "grad",
+     "role": "The −∇φ term."
+    },
+    {
+     "node": "curl",
+     "role": "The ∇×A term."
+    },
+    {
+     "node": "ddt",
+     "role": "The −∂A/∂t term."
+    }
+   ],
+   "logic": "AND",
+   "stage": 5
+  },
+  {
+   "id": "g_EBF",
+   "target": "EB",
+   "via_or_gate": "or_EB",
+   "title": "Split F by an observer",
+   "formula": "E and B are the components of F relative to an observer's four-velocity.",
+   "inputs": [
+    {
+     "node": "Fmn",
+     "role": "The spacetime field tensor."
+    },
+    {
+     "node": "lorentz",
+     "role": "Choice of inertial frame; different frames give different splits."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  },
+  {
+   "id": "g_emf1",
+   "target": "emf",
+   "via_or_gate": "or_emf",
+   "title": "Flux rule",
+   "formula": "ℰ = −dΦ_B/dt.",
+   "inputs": [
+    {
+     "node": "PhiB",
+     "role": "Flux through the circuit."
+    },
+    {
+     "node": "ddt",
+     "role": "Its rate of change."
+    },
+    {
+     "node": "faraday",
+     "role": "Supplies the law and the Lenz sign."
+    }
+   ],
+   "logic": "AND",
+   "stage": 4
+  },
+  {
+   "id": "g_emf2",
+   "target": "emf",
+   "via_or_gate": "or_emf",
+   "title": "Direct loop integral",
+   "formula": "ℰ = ∮(E + v×B)·dl.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Fields along the circuit."
+    },
+    {
+     "node": "traj",
+     "role": "Motion of the circuit's elements."
+    },
+    {
+     "node": "line",
+     "role": "Integration around the loop."
+    },
+    {
+     "node": "cross",
+     "role": "The motional part v×B."
+    }
+   ],
+   "logic": "AND",
+   "stage": 4
+  },
+  {
+   "id": "g_eps",
+   "target": "consts",
+   "via_or_gate": null,
+   "title": "Measure the couplings",
+   "formula": "ε₀ from the strength of Coulomb forces, μ₀ from forces between currents.",
+   "inputs": [
+    {
+     "node": "F",
+     "role": "Measured forces."
+    },
+    {
+     "node": "q",
+     "role": "Charges involved."
+    },
+    {
+     "node": "r",
+     "role": "Separations."
+    },
+    {
+     "node": "I",
+     "role": "Currents in parallel wires."
+    },
+    {
+     "node": "coul",
+     "role": "Electric force law containing ε₀."
+    },
+    {
+     "node": "bs",
+     "role": "Magnetic force law containing μ₀."
+    }
+   ],
+   "logic": "AND",
+   "stage": 4
+  },
+  {
+   "id": "g_c",
+   "target": "c",
+   "via_or_gate": null,
+   "title": "Predicted wave speed",
+   "formula": "Taking the curl of the curl equations gives wave equations with speed 1/√(μ₀ε₀).",
+   "inputs": [
+    {
+     "node": "consts",
+     "role": "Measured ε₀ and μ₀."
+    },
+    {
+     "node": "maxwell",
+     "role": "The coupled curl equations."
+    }
+   ],
+   "logic": "AND",
+   "stage": 4
+  },
+  {
+   "id": "g_newton",
+   "target": "traj",
+   "via_or_gate": "or_traj",
+   "title": "Newton's law of motion",
+   "formula": "m dv/dt = F, dx/dt = v, integrated forward in time.",
+   "inputs": [
+    {
+     "node": "F",
+     "role": "Force at each instant."
+    },
+    {
+     "node": "ddt",
+     "role": "Integrates the equations of motion."
+    }
+   ],
+   "logic": "AND",
+   "stage": 4
+  },
+  {
+   "id": "g_ham",
+   "target": "traj",
+   "via_or_gate": "or_traj",
+   "title": "Hamilton's equations",
+   "formula": "dx/dt = {x, H}, dp/dt = {p, H}.",
+   "inputs": [
+    {
+     "node": "phase",
+     "role": "State in phase space."
+    },
+    {
+     "node": "pb",
+     "role": "Generates the flow from H."
+    }
+   ],
+   "logic": "AND",
+   "stage": 7
+  },
+  {
+   "id": "g_pot1",
+   "target": "pot",
+   "via_or_gate": "or_pot",
+   "title": "Existence of potentials",
+   "formula": "Fields obeying ∇·B = 0 and Faraday's law come from some (φ, A), at least locally.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "The fields and their two homogeneous equations."
+    },
+    {
+     "node": "poinc",
+     "role": "Closed implies exact on contractible regions."
+    }
+   ],
+   "logic": "AND",
+   "stage": 5
+  },
+  {
+   "id": "g_pot2",
+   "target": "pot",
+   "via_or_gate": "or_pot",
+   "title": "Gauge orbit of a pair",
+   "formula": "All pairs related by gauge transformations form one class.",
+   "inputs": [
+    {
+     "node": "phi",
+     "role": "A scalar potential, now allowed to depend on time."
+    },
+    {
+     "node": "A",
+     "role": "A vector potential."
+    },
+    {
+     "node": "gauge",
+     "role": "Sweeps out the whole orbit."
+    }
+   ],
+   "logic": "AND",
+   "stage": 5
+  },
+  {
+   "id": "g_ret",
+   "target": "pot",
+   "via_or_gate": "or_pot",
+   "title": "Retarded potentials",
+   "formula": "φ(x,t) = (1/4πε₀)∫ρ(x′, t − |x − x′|/c)/|x − x′| d³x′, and likewise for A.",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "Charge sources."
+    },
+    {
+     "node": "J",
+     "role": "Current sources."
+    },
+    {
+     "node": "gfix",
+     "role": "Lorenz gauge decouples the equations into □φ = ρ/ε₀, □A = μ₀J."
+    },
+    {
+     "node": "wave",
+     "role": "The retarded Green's function."
+    }
+   ],
+   "logic": "AND",
+   "stage": 5
+  },
+  {
+   "id": "g_Arep",
+   "target": "A",
+   "via_or_gate": null,
+   "title": "Pick a representative",
+   "formula": "A gauge condition selects a concrete A from the class.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "The gauge class."
+    },
+    {
+     "node": "gfix",
+     "role": "The selection rule (e.g. Coulomb gauge)."
+    }
+   ],
+   "logic": "AND",
+   "stage": 5
+  },
+  {
+   "id": "g_u",
+   "target": "u",
+   "via_or_gate": null,
+   "title": "Energy density",
+   "formula": "u = ½(ε₀|E|² + |B|²/μ₀).",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Fields at the point."
+    },
+    {
+     "node": "bil",
+     "role": "The quadratic form, now including the magnetic part."
+    }
+   ],
+   "logic": "AND",
+   "stage": 6
+  },
+  {
+   "id": "g_S",
+   "target": "S",
+   "via_or_gate": null,
+   "title": "Poynting vector",
+   "formula": "S = E×B/μ₀.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Fields at the point."
+    },
+    {
+     "node": "cross",
+     "role": "Forms E×B."
+    },
+    {
+     "node": "poynt",
+     "role": "Identifies it as the energy flux in the conservation law."
+    }
+   ],
+   "logic": "AND",
+   "stage": 6
+  },
+  {
+   "id": "g_g",
+   "target": "g",
+   "via_or_gate": null,
+   "title": "Momentum density",
+   "formula": "g = S/c².",
+   "inputs": [
+    {
+     "node": "S",
+     "role": "Energy flux."
+    },
+    {
+     "node": "c",
+     "role": "Converts energy flux into momentum density."
+    }
+   ],
+   "logic": "AND",
+   "stage": 6
+  },
+  {
+   "id": "g_vac",
+   "target": "vac",
+   "via_or_gate": null,
+   "title": "Mode expansion of free fields",
+   "formula": "Source-free solutions as sums of plane waves.",
+   "inputs": [
+    {
+     "node": "EB",
+     "role": "Fields in a source-free region."
+    },
+    {
+     "node": "wave",
+     "role": "□E = □B = 0 there."
+    },
+    {
+     "node": "fourier",
+     "role": "Expands in modes e^{i(k·x − ωt)}."
+    }
+   ],
+   "logic": "AND",
+   "stage": 6
+  },
+  {
+   "id": "g_wave",
+   "target": "wavedat",
+   "via_or_gate": null,
+   "title": "Read off wave data",
+   "formula": "Each mode has definite k, ω = c|k| and polarization.",
+   "inputs": [
+    {
+     "node": "vac",
+     "role": "Mode amplitudes."
+    },
+    {
+     "node": "fourier",
+     "role": "Labels modes by k and polarization."
+    }
+   ],
+   "logic": "AND",
+   "stage": 6
+  },
+  {
+   "id": "g_P1",
+   "target": "P",
+   "via_or_gate": "or_P",
+   "title": "Larmor formula",
+   "formula": "P = q²a²/(6πε₀c³) for slow charges.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "Liénard–Wiechert potentials of the moving charge."
+    },
+    {
+     "node": "traj",
+     "role": "Its acceleration."
+    },
+    {
+     "node": "wave",
+     "role": "Far-field part of the retarded solution."
+    }
+   ],
+   "logic": "AND",
+   "stage": 6
+  },
+  {
+   "id": "g_P2",
+   "target": "P",
+   "via_or_gate": "or_P",
+   "title": "Flux of the Poynting vector",
+   "formula": "P = ∮S·dA over a large sphere.",
+   "inputs": [
+    {
+     "node": "S",
+     "role": "Energy flux far from the charge."
+    },
+    {
+     "node": "div",
+     "role": "Integrates the flux over the sphere."
+    }
+   ],
+   "logic": "AND",
+   "stage": 6
+  },
+  {
+   "id": "g_phase",
+   "target": "phase",
+   "via_or_gate": null,
+   "title": "Canonical momentum",
+   "formula": "p = ∂L/∂v = mv + qA.",
+   "inputs": [
+    {
+     "node": "traj",
+     "role": "Position and velocity."
+    },
+    {
+     "node": "pot",
+     "role": "A appears in the canonical momentum."
+    },
+    {
+     "node": "legendre",
+     "role": "Converts velocities into momenta."
+    }
+   ],
+   "logic": "AND",
+   "stage": 7
+  },
+  {
+   "id": "g_pkin",
+   "target": "pkin",
+   "via_or_gate": null,
+   "title": "Subtract the potential",
+   "formula": "π = p − qA; the gauge shifts of p and qA cancel.",
+   "inputs": [
+    {
+     "node": "phase",
+     "role": "Canonical momentum p."
+    },
+    {
+     "node": "pot",
+     "role": "The term qA to subtract."
+    }
+   ],
+   "logic": "AND",
+   "stage": 7
+  },
+  {
+   "id": "g_fphase",
+   "target": "fphase",
+   "via_or_gate": null,
+   "title": "Hamiltonian field theory",
+   "formula": "Canonical pairs from the field Lagrangian, with Gauss's law as a constraint.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "Field variables."
+    },
+    {
+     "node": "action",
+     "role": "Field Lagrangian density."
+    },
+    {
+     "node": "gauge",
+     "role": "The constraint generates gauge transformations; orbits are identified."
+    }
+   ],
+   "logic": "AND",
+   "stage": 7
+  },
+  {
+   "id": "g_noethcont",
+   "target": "cont",
+   "via_or_gate": "or_cont",
+   "title": "Noether: gauge symmetry gives charge conservation",
+   "formula": "Invariance of the action under gauge changes forces ∂ρ/∂t + ∇·J = 0.",
+   "inputs": [
+    {
+     "node": "noether",
+     "role": "Symmetry ↔ conserved current."
+    },
+    {
+     "node": "gauge",
+     "role": "The symmetry in question."
+    }
+   ],
+   "logic": "AND",
+   "stage": 7
+  },
+  {
+   "id": "g_d2cont",
+   "target": "cont",
+   "via_or_gate": "or_cont",
+   "title": "Conservation from d² = 0",
+   "formula": "d⋆J = μ₀⁻¹ d(d⋆F) = 0.",
+   "inputs": [
+    {
+     "node": "jmu",
+     "role": "The four-current."
+    },
+    {
+     "node": "ext",
+     "role": "d∘d = 0."
+    },
+    {
+     "node": "maxwell",
+     "role": "d⋆F = μ₀⋆J."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  },
+  {
+   "id": "g_cons",
+   "target": "cons",
+   "via_or_gate": null,
+   "title": "Noether charges of matter plus field",
+   "formula": "Time translations give energy, space translations momentum, rotations angular momentum.",
+   "inputs": [
+    {
+     "node": "fphase",
+     "role": "Field degrees of freedom."
+    },
+    {
+     "node": "phase",
+     "role": "Particle degrees of freedom."
+    },
+    {
+     "node": "noether",
+     "role": "Turns each symmetry into a conserved total."
+    }
+   ],
+   "logic": "AND",
+   "stage": 7
+  },
+  {
+   "id": "g_Amu",
+   "target": "Amu",
+   "via_or_gate": null,
+   "title": "Assemble the four-potential",
+   "formula": "(φ/c, A) transform together as a four-vector.",
+   "inputs": [
+    {
+     "node": "pot",
+     "role": "Scalar and vector potentials."
+    },
+    {
+     "node": "lorentz",
+     "role": "Tells how they transform together."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  },
+  {
+   "id": "g_FdA",
+   "target": "Fmn",
+   "via_or_gate": "or_Fmn",
+   "title": "F = dA",
+   "formula": "Gauge shifts A → A + dχ drop out since d²χ = 0.",
+   "inputs": [
+    {
+     "node": "Amu",
+     "role": "The four-potential."
+    },
+    {
+     "node": "ext",
+     "role": "Exterior derivative."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  },
+  {
+   "id": "g_Fcurv",
+   "target": "Fmn",
+   "via_or_gate": "or_Fmn",
+   "title": "Curvature of the connection",
+   "formula": "F is the curvature 2-form of the U(1) connection.",
+   "inputs": [
+    {
+     "node": "bundle",
+     "role": "The global geometric state."
+    },
+    {
+     "node": "conn",
+     "role": "Curvature of the connection."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  },
+  {
+   "id": "g_inv",
+   "target": "inv",
+   "via_or_gate": null,
+   "title": "Invariants from F",
+   "formula": "F∧F ∝ E·B and F∧⋆F ∝ |E|² − c²|B|².",
+   "inputs": [
+    {
+     "node": "Fmn",
+     "role": "The field tensor."
+    },
+    {
+     "node": "hodge",
+     "role": "Needed for F∧⋆F."
+    },
+    {
+     "node": "wedge",
+     "role": "Builds the top-degree forms."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  },
+  {
+   "id": "g_T",
+   "target": "T",
+   "via_or_gate": null,
+   "title": "Stress–energy tensor",
+   "formula": "T^{μν} = (1/μ₀)(F^{μα}F^ν_α − ¼g^{μν}F_{αβ}F^{αβ}).",
+   "inputs": [
+    {
+     "node": "Fmn",
+     "role": "The field tensor."
+    },
+    {
+     "node": "hodge",
+     "role": "Metric contraction."
+    },
+    {
+     "node": "lorentz",
+     "role": "Its components transform as a tensor."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  },
+  {
+   "id": "g_bundle",
+   "target": "bundle",
+   "via_or_gate": null,
+   "title": "Glue local potentials",
+   "formula": "Potentials on overlapping patches differ by gauge transformations, which glue them into a bundle.",
+   "inputs": [
+    {
+     "node": "Amu",
+     "role": "Local potentials on patches."
+    },
+    {
+     "node": "conn",
+     "role": "Interprets them as a connection."
+    },
+    {
+     "node": "gauge",
+     "role": "Transition functions on overlaps."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  },
+  {
+   "id": "g_hol",
+   "target": "hol",
+   "via_or_gate": null,
+   "title": "Parallel transport around a loop",
+   "formula": "Holonomy exp(i∮A) (classically, ∮A·dl itself).",
+   "inputs": [
+    {
+     "node": "bundle",
+     "role": "The connection to transport with."
+    },
+    {
+     "node": "line",
+     "role": "The closed path."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  },
+  {
+   "id": "g_jmu",
+   "target": "jmu",
+   "via_or_gate": null,
+   "title": "Assemble the four-current",
+   "formula": "J^μ = (cρ, J).",
+   "inputs": [
+    {
+     "node": "rho",
+     "role": "Charge density."
+    },
+    {
+     "node": "J",
+     "role": "Current density."
+    },
+    {
+     "node": "lorentz",
+     "role": "They transform together as a four-vector."
+    }
+   ],
+   "logic": "AND",
+   "stage": 8
+  }
+ ]
+}

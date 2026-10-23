@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en" data-gen-version="v1.1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Classical electromagnetism as a growing network (v1.1)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Instrument+Sans:wght@400;500;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+:root{
+  --bg:#E9EDF0; --panel:#F7F9FA; --ink:#1C2430; --muted:#5A6573; --line:#C9D1D9;
+  --obs:#A86C12; --model:#6D45B8; --state:#0D7F72; --and:#1F6CD0; --or:#C42A72;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+  --sans:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --math:"STIX Two Text", "Cambria Math", "Times New Roman", serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121A23; --panel:#1A2430; --ink:#E4E9EE; --muted:#93A0AE; --line:#2D3947;
+    --obs:#E2A64A; --model:#B49AF0; --state:#41C3AF; --and:#5EA3F5; --or:#F06AA8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121A23; --panel:#1A2430; --ink:#E4E9EE; --muted:#93A0AE; --line:#2D3947;
+  --obs:#E2A64A; --model:#B49AF0; --state:#41C3AF; --and:#5EA3F5; --or:#F06AA8;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%; scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.45}
+.app{display:flex; flex-direction:column; height:100%}
+header{padding:16px 20px 10px; display:flex; flex-wrap:wrap; gap:10px 28px; align-items:flex-end; border-bottom:1px solid var(--line)}
+.title h1{font-family:var(--serif); font-weight:600; font-size:1.55rem; line-height:1.1; margin:0}
+.title p{margin:4px 0 0; color:var(--muted); font-size:.88rem; max-width:62ch}
+.timeline{display:flex; gap:4px; flex-wrap:wrap; align-items:center; flex:1; min-width:280px}
+.stage-btn{font:inherit; font-size:.8rem; border:1px solid var(--line); background:transparent; color:var(--muted); padding:5px 9px 5px 6px; border-radius:999px; cursor:pointer; display:flex; gap:6px; align-items:center; white-space:nowrap}
+.stage-btn .n{display:inline-grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--line); color:var(--ink); font-weight:600; font-size:.72rem}
+.stage-btn.done{color:var(--ink)}
+.stage-btn.done .n{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.stage-btn.cur{border-color:var(--ink); color:var(--ink); background:var(--panel)}
+.stage-btn.cur .n{background:var(--ink); color:var(--bg)}
+.navbtns{display:flex; gap:6px}
+.btn{font:inherit; font-size:.82rem; border:1px solid var(--line); background:var(--panel); color:var(--ink); padding:6px 11px; border-radius:7px; cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+button:focus-visible{outline:2px solid var(--model); outline-offset:2px}
+main{flex:1; display:grid; grid-template-columns:minmax(0,1fr) 400px; min-height:0}
+.canvas{position:relative; min-height:0; overflow:hidden}
+#graph{width:100%; height:100%; display:block; touch-action:none; cursor:grab}
+.overlay{position:absolute; left:12px; bottom:12px; display:flex; flex-direction:column; gap:8px; pointer-events:none}
+.legend, .filters{pointer-events:auto; background:color-mix(in srgb,var(--panel) 92%,transparent); border:1px solid var(--line); border-radius:9px; padding:8px 10px; font-size:.76rem; color:var(--muted)}
+.legend{display:grid; grid-template-columns:auto 1fr; gap:3px 8px; align-items:center}
+.legend svg{display:block}
+.filters{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+.filters label{display:flex; gap:4px; align-items:center; cursor:pointer; color:var(--ink)}
+.tools{position:absolute; right:12px; top:12px; display:flex; gap:6px}
+.count{position:absolute; left:12px; top:12px; font-size:.78rem; color:var(--muted); background:color-mix(in srgb,var(--bg) 80%,transparent); padding:3px 6px; border-radius:6px}
+aside{border-left:1px solid var(--line); background:var(--panel); display:flex; flex-direction:column; min-height:0}
+.tabs{display:flex; border-bottom:1px solid var(--line)}
+.tab{flex:1; font:inherit; font-size:.86rem; background:none; border:none; padding:10px; color:var(--muted); cursor:pointer; border-bottom:2px solid transparent}
+.tab.on{color:var(--ink); border-bottom-color:var(--ink); font-weight:600}
+.pane{overflow-y:auto; padding:16px 20px 28px; flex:1}
+.pane h2{font-family:var(--serif); font-weight:600; font-size:1.3rem; margin:0 0 8px; line-height:1.2}
+.pane h3{font-size:.8rem; font-weight:600; color:var(--muted); margin:18px 0 6px}
+.note p{font-family:var(--serif); font-size:1.02rem; line-height:1.6; margin:0 0 10px; max-width:66ch}
+.eqs{font-family:var(--math); font-size:1.02rem; background:var(--bg); border-radius:8px; padding:8px 12px; margin:10px 0}
+.eqs div{padding:2px 0}
+.chips{display:flex; flex-wrap:wrap; gap:5px}
+.chip{font:inherit; font-size:.8rem; border:1px solid var(--line); background:var(--bg); color:var(--ink); padding:3px 8px 3px 6px; border-radius:6px; cursor:pointer; display:inline-flex; gap:6px; align-items:center; text-align:left}
+.chip:hover{border-color:var(--muted)}
+.chip .sw{width:9px; height:9px; border-radius:2px; flex:none}
+.chip .m{font-family:var(--math)}
+.badge{display:inline-block; font-size:.74rem; font-weight:600; padding:2px 8px; border-radius:999px; color:var(--panel)}
+.sym-big{font-family:var(--math); font-size:2rem; line-height:1; margin:8px 0 4px}
+.kv{font-size:.84rem; color:var(--muted); margin:2px 0}
+.desc{font-family:var(--serif); font-size:1.02rem; line-height:1.6; margin:10px 0}
+.props{display:flex; flex-wrap:wrap; gap:4px}
+.prop{font-size:.78rem; border-radius:5px; padding:2px 7px; background:color-mix(in srgb,var(--model) 14%,transparent); color:var(--ink)}
+.math-struct{font-family:var(--math); font-size:1rem; background:color-mix(in srgb,var(--state) 12%,transparent); padding:6px 10px; border-radius:7px}
+.route{border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:6px 0; background:var(--bg)}
+.route .rt{display:flex; gap:8px; align-items:center; font-weight:600; font-size:.86rem; cursor:pointer; background:none; border:none; padding:0; color:var(--ink); font-family:inherit; text-align:left}
+.route ul{margin:6px 0 0; padding-left:16px; font-size:.84rem}
+.route li{margin:3px 0}
+.route li button{font:inherit; background:none; border:none; padding:0; color:var(--ink); text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:2px; cursor:pointer}
+.route li span{color:var(--muted)}
+.gl{display:inline-block; font-size:.66rem; font-weight:600; padding:1px 6px; border-radius:6px; border:1.5px solid}
+.gl.AND{color:var(--and); border-color:var(--and)}
+.gl.OR{color:var(--or); border-color:var(--or)}
+.hint{color:var(--muted); font-size:.84rem}
+.empty{color:var(--muted); font-size:.9rem}
+/* svg */
+.colhead{font-family:var(--serif); font-size:20px; font-weight:600; fill:var(--muted)}
+.colband{fill:color-mix(in srgb,var(--ink) 3.5%,transparent)}
+.stageline{stroke:var(--line); stroke-dasharray:3 5}
+.stagelabel{font-size:12px; fill:var(--muted); font-family:var(--sans)}
+.stagelabel.cur{fill:var(--ink); font-weight:600}
+.link path.vis{fill:none; stroke-width:1.3; opacity:.55}
+.link path.hit{fill:none; stroke:transparent; stroke-width:11; cursor:pointer}
+.link.fresh path.vis{stroke-width:2.1; opacity:.95}
+.link.sel path.vis{stroke-width:3; opacity:1}
+.route path.e.vis{fill:none; stroke-width:1.3; opacity:.6}
+.route path.stem{fill:none; stroke-width:2; opacity:.85}
+.route path.hit{fill:none; stroke:transparent; stroke-width:11; cursor:pointer}
+.route .junction{cursor:pointer}
+.route.fresh path.e.vis{stroke-width:2.2; opacity:.95}
+.route.fresh path.stem{stroke-width:3}
+.route.sel path.e.vis{stroke-width:2.6; opacity:1}
+.route.sel path.stem{stroke-width:3.4; opacity:1}
+.route path.selEdge{stroke-width:4 !important}
+.node{cursor:pointer; outline:none}
+.node:focus-visible .shape{stroke-width:3.5; stroke-dasharray:3 2}
+.node .lbl{font-size:11px; fill:var(--muted); paint-order:stroke; stroke:var(--bg); stroke-width:3.5px; stroke-linejoin:round; pointer-events:none}
+.node.fresh .lbl{fill:var(--ink); font-weight:600}
+.node .sym{font-family:var(--math); font-size:14px; fill:var(--ink); pointer-events:none}
+.node.gate text{font-size:8.5px; font-weight:600; pointer-events:none; font-family:var(--sans)}
+.node.sel .shape{stroke-width:3.2}
+.dim{opacity:.13}
+.pulse{fill:none; stroke-width:2; animation:pulse 1.4s ease-out 1 forwards}
+@keyframes pulse{from{r:16; opacity:.9} to{r:44; opacity:0}}
+@media (prefers-reduced-motion: reduce){ .pulse{animation:none; opacity:0} }
+@media (max-width: 900px){
+  main{grid-template-columns:1fr; grid-template-rows:62vh auto; overflow-y:auto}
+  aside{border-left:none; border-top:1px solid var(--line)}
+  .pane{overflow:visible}
+  .stage-btn .t{display:none}
+  .stage-btn.cur .t{display:inline}
+  .legend{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="title">
+    <h1>Classical electromagnetism as a growing network</h1>
+    <p>Step through the note. Each stage adds the observables, models and states you have just met. Blue edges that converge are AND inputs; magenta stems mark OR alternatives.</p>
+  </div>
+  <nav class="timeline" id="timeline" aria-label="Stages of the note"></nav>
+  <div class="navbtns">
+    <button class="btn" id="prev" aria-label="Previous stage">Back</button>
+    <button class="btn" id="next" aria-label="Next stage">Next stage</button>
+    <button class="btn" id="play">Play</button>
+  </div>
+</header>
+<main>
+  <section class="canvas">
+    <svg id="graph" aria-label="Network graph"></svg>
+    <div class="count" id="count"></div>
+    <div class="tools">
+      <span id="gen-version"></span>
+      <button class="btn" id="fit">Fit view</button>
+      <button class="btn" id="theme" aria-label="Toggle light or dark">Theme</button>
+    </div>
+    <div class="overlay">
+      <div class="legend" id="legend"></div>
+      <div class="filters" id="filters"></div>
+    </div>
+  </section>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button class="tab on" id="tabNote" role="tab">Note</button>
+      <button class="tab" id="tabDet" role="tab">Details</button>
+    </div>
+    <div class="pane" id="pane"></div>
+  </aside>
+</main>
+</div>
+
+<script>
+/* ===================== CONTENT ===================== */
+const STAGES = [
+ {title:"Electrostatics", note:[
+  "Charges at rest push and pull on one another. Coulomb measured the force between two small charged bodies and found it proportional to the product of the charges and inversely proportional to the square of their separation, directed along the line joining them.",
+  "Forces from many charges add as vectors. That superposition lets us define a field: the force per unit charge on a small test charge, E = F/q. The field belongs to the source configuration and exists whether or not a probe is present. For a continuous distribution we integrate the point-charge field against the density ρ.",
+  "Gauss's law says the flux of E through any closed surface counts the enclosed charge. Locally this is ∇·E = ρ/ε₀. When symmetry fixes the shape of the field, Gauss's law gives it without any integration."],
+  eqs:["F = (1/4πε₀) q₁q₂ r̂ / r²","E(x) = (1/4πε₀) ∫ ρ(x′)(x − x′)/|x − x′|³ d³x′","∮ E·dA = Q_enc/ε₀  ⇔  ∇·E = ρ/ε₀"]},
+ {title:"Potential and energy", note:[
+  "A static electric field has zero curl, so its line integral between two points does not depend on the path. That makes a scalar potential possible: E = −∇φ.",
+  "The potential is defined only up to an additive constant, because the gradient of a constant vanishes. Only differences, voltages, are measurable. This is the first time the description of the state contains a redundancy that no experiment can detect.",
+  "Combining E = −∇φ with Gauss's law gives Poisson's equation, which has a unique solution once boundary values on conductors are given. The work to assemble a configuration can be written as charge times potential or as an integral of |E|² over space, suggesting that energy is stored in the field itself."],
+  eqs:["E = −∇φ,   φ ~ φ + const","∇²φ = −ρ/ε₀","U = ½∫ρφ dV = (ε₀/2)∫|E|² dV,   C = Q/ΔV"]},
+ {title:"Currents and magnetostatics", note:[
+  "Moving charge is current. Local conservation of charge is the continuity equation: whatever leaves a volume through its surface is lost from inside.",
+  "Steady currents produce a magnetic field, given by the Biot–Savart law or, with symmetry, Ampère's law. The field has no sources: ∇·B = 0.",
+  "A charge moving with velocity v feels F = q(E + v×B). The cross product makes the magnetic force perpendicular to the motion, so it does no work, and it makes B a pseudovector."],
+  eqs:["∂ρ/∂t + ∇·J = 0","dB = (μ₀/4π) I dl × r̂ / r²,   ∇×B = μ₀J,   ∇·B = 0","F = q(E + v×B)"]},
+ {title:"Electrodynamics and Maxwell's equations", note:[
+  "A changing magnetic flux induces an electromotive force around any loop that bounds it (Faraday), so in general ∇×E = −∂B/∂t and E is no longer curl-free.",
+  "Ampère's law ∇×B = μ₀J cannot hold when charge densities change, because the divergence of a curl is zero while ∇·J is not. Maxwell's displacement current μ₀ε₀∂E/∂t repairs this.",
+  "The result is a closed evolution system for the pair (E, B) with two constraint equations. Its solutions include waves travelling at 1/√(μ₀ε₀), which matched the measured speed of light."],
+  eqs:["∇·E = ρ/ε₀,   ∇·B = 0","∇×E = −∂B/∂t","∇×B = μ₀J + μ₀ε₀ ∂E/∂t"]},
+ {title:"Potentials and gauge freedom", note:[
+  "Because ∇·B = 0, the magnetic field is the curl of a vector potential A. Faraday's law then lets us write E = −∇φ − ∂A/∂t.",
+  "Many pairs (φ, A) produce the same fields: shifting A by a gradient and φ by the matching time derivative changes nothing observable. The physical state is the whole equivalence class, a gauge orbit.",
+  "Choosing a gauge picks one representative. In Lorenz gauge the equations decouple into wave equations for φ and A, solved by retarded potentials: each point feels its sources as they were one light-travel time ago."],
+  eqs:["B = ∇×A,   E = −∇φ − ∂A/∂t","A → A + ∇χ,   φ → φ − ∂χ/∂t","□φ = ρ/ε₀,   □A = μ₀J   (□ = c⁻²∂²ₜ − ∇²)"]},
+ {title:"Waves, energy and momentum", note:[
+  "Away from sources the fields obey the wave equation and split into plane waves with ω = c|k| and two transverse polarizations.",
+  "Poynting's theorem is local energy conservation: field energy density changes because energy flows through the Poynting vector or is handed to charges as J·E. Fields also carry momentum, and forces on charges can be computed as surface integrals of the Maxwell stress tensor.",
+  "An accelerating charge sends energy to infinity. For slow motion the radiated power is given by Larmor's formula."],
+  eqs:["u = ½(ε₀|E|² + |B|²/μ₀),   S = E×B/μ₀","∂u/∂t + ∇·S = −J·E,   g = S/c²","P = q²a² / (6πε₀c³)"]},
+ {title:"Lagrangian and Hamiltonian form", note:[
+  "A charge in a field follows from the Lagrangian L = ½mv² − qφ + q v·A. A gauge change adds a total time derivative to L, which leaves the equations of motion, the Lorentz force law, unchanged.",
+  "The canonical momentum p = mv + qA depends on the gauge, so it is a coordinate on phase space rather than an observable. The kinetic momentum mv = p − qA is gauge-invariant. In a magnetic field the kinetic momenta have non-zero Poisson brackets with one another.",
+  "The field has its own Lagrangian density. Noether's theorem ties its symmetries to conservation laws: time and space translations give energy and momentum of matter plus field, and gauge invariance gives charge conservation."],
+  eqs:["L = ½mv² − qφ + q v·A,   p = mv + qA","H = (p − qA)²/2m + qφ,   {πᵢ, πⱼ} = q εᵢⱼₖ Bₖ","ℒ = (ε₀/2)(|E|² − c²|B|²) − ρφ + J·A"]},
+ {title:"Covariant and geometric form", note:[
+  "φ/c and A combine into a four-potential, and E and B become components of one antisymmetric tensor F_μν. Which parts count as electric or magnetic depends on the observer, but E·B and |E|² − c²|B|² do not.",
+  "In differential forms, F = dA and Maxwell's equations read dF = 0 and d⋆F = μ₀⋆J. The identity d² = 0 contains both curl∘grad = 0 and div∘curl = 0, and applied to the second equation it gives charge conservation automatically. All metric information sits in the Hodge star.",
+  "Globally, the potential is a connection on a U(1) bundle and F is its curvature. Because U(1) is commutative, F = dA has no quadratic term and the theory is linear. The loop integral ∮A·dl is gauge-invariant and can be non-zero where B vanishes, the classical seed of the Aharonov–Bohm effect."],
+  eqs:["A^μ = (φ/c, A),   F_μν = ∂_μA_ν − ∂_νA_μ","dF = 0,   d⋆F = μ₀⋆J   ⇒   d⋆J = 0","E·B,   |E|² − c²|B|²   are Lorentz invariant"]}
+];
+
+/* t: O observable, M model, S state */
+const NODES = [
+// ---- stage 1
+{id:"q",t:"O",s:1,sym:"q",label:"Electric charge",d:"A scalar property of bodies, inferred from the forces they exert on one another (torsion balance, electrometer). Experimentally additive, conserved and quantized in units of e. A primitive observable."},
+{id:"r",t:"O",s:1,sym:"x",label:"Position",d:"Where a charged body sits in Euclidean 3-space, measured with rulers (and later clocks). Separations r = x − x′ enter every force law. A primitive geometric observable."},
+{id:"F",t:"O",s:1,sym:"F",label:"Force on a charge",d:"Measured from a body's acceleration (F = ma) or by balancing it against a known force. It is the quantity every force law predicts, so as the note proceeds more alternative routes lead to it."},
+{id:"E",t:"O",s:1,sym:"E",label:"Electric field value",derived:true,d:"Operationally E = lim F/q for a small test charge at rest: a derived observable built from force and charge measurements. The limit q → 0 keeps the probe from disturbing the sources."},
+{id:"PhiE",t:"O",s:1,sym:"Φ_E",label:"Electric flux",derived:true,d:"Φ_E = ∮E·dA through a closed surface. Gauss's law says it equals Q_enc/ε₀ however the enclosed charges are arranged."},
+{id:"vec",t:"M",s:1,sym:"+",label:"Vector addition",props:["commutative","associative","identity 0","inverses","abelian group"],d:"How forces and fields combine. Because order and grouping of contributions do not matter, the total force from any number of sources is well defined."},
+{id:"sup",t:"M",s:1,sym:"Σ",label:"Linear superposition",props:["additive","homogeneous","linear operator"],d:"The map from sources to fields is linear: field(ρ₁ + ρ₂) = field(ρ₁) + field(ρ₂) and field(λρ) = λ·field(ρ). Any field can be built from point-charge fields. Exact in vacuum Maxwell theory."},
+{id:"coul",t:"M",s:1,sym:"1/r²",label:"Coulomb kernel",props:["inverse-square","central","exchange-symmetric","rotation-invariant","homogeneous of degree −2"],d:"k q₁q₂ r̂/r² with k = 1/4πε₀. Exchange symmetry gives Newton's third law; the inverse-square form is exactly what makes Gauss's law hold."},
+{id:"div",t:"M",s:1,sym:"∇·",label:"Divergence and flux",props:["linear","Gauss theorem ∫∇·F dV = ∮F·dA","∇·(r̂/r²) = 4πδ³"],d:"Converts local source statements into surface statements and back. Also used for any flux integral through a surface."},
+{id:"sym",t:"M",s:1,sym:"G",label:"Symmetry arguments",props:["group action on space","equivariance","invariance"],d:"If a source distribution is unchanged by rotations, translations or reflections, the field it produces must transform the same way. Combined with Gauss's or Ampère's law this fixes fields without integration."},
+{id:"delta",t:"M",s:1,sym:"δ",label:"Distributions (Dirac δ)",props:["linear functional","∫δ(x − a)f = f(a)","support at a point"],d:"Lets point charges and smooth densities live in one space: ρ = Σ qᵢ δ³(x − xᵢ)."},
+{id:"pts",t:"S",s:1,sym:"{xᵢ}",label:"Point-charge configuration",math:"A point in ℝ³ᴺ with a charge label qᵢ on each of N points.",d:"The simplest state of an electrostatic system: which charges there are and where they sit."},
+{id:"rho",t:"S",s:1,sym:"ρ",label:"Charge density",math:"Scalar distribution (signed measure) on ℝ³.",d:"Charge per unit volume. Smooth densities and point charges (via δ functions) are both elements of this space."},
+{id:"Efield",t:"S",s:1,sym:"E(·)",label:"Electrostatic field",math:"Curl-free vector field ℝ³ → ℝ³.",d:"The whole field as one object, a function on space. Measured values E(x₀) are evaluations of this state."},
+// ---- stage 2
+{id:"dV",t:"O",s:2,sym:"ΔV",label:"Voltage",derived:true,d:"Potential difference φ(b) − φ(a), what a voltmeter reads. It is invariant under φ → φ + const, which is exactly why it is measurable while φ itself is not."},
+{id:"U",t:"O",s:2,sym:"U",label:"Electrostatic energy",derived:true,d:"Work needed to assemble a configuration from charges at infinity. Measured through work done or heat released on discharge."},
+{id:"C",t:"O",s:2,sym:"C",label:"Capacitance",derived:true,d:"C = Q/ΔV for a pair of conductors. Depends only on geometry (and the medium) because electrostatics is linear."},
+{id:"line",t:"M",s:2,sym:"∫dl",label:"Line integrals (Stokes)",props:["additive over joined paths","sign flips on reversal","path-independent ⇔ curl-free (simply connected)"],d:"Integrals along curves. Path independence holds for curl-free fields on domains without holes; the exception for domains with holes returns in the last stage."},
+{id:"grad",t:"M",s:2,sym:"∇",label:"Gradient",props:["linear","kernel = constants","∇×∇f = 0"],d:"Because ∇ kills constants, φ and φ + c give the same E. This is the first gauge redundancy."},
+{id:"lap",t:"M",s:2,sym:"∇²",label:"Poisson problem",props:["linear","elliptic","self-adjoint","Green's function −1/4π|x − x′|","unique with boundary data"],d:"∇²φ = −ρ/ε₀. Linearity means solutions superpose; uniqueness means boundary data plus sources fully determine the state."},
+{id:"bil",t:"M",s:2,sym:"½⟨,⟩",label:"Quadratic energy form",props:["symmetric bilinear","positive definite","not additive in fields"],d:"U(E₁ + E₂) = U(E₁) + U(E₂) + cross term. The cross term is why energies do not simply add even though fields do."},
+{id:"phi",t:"S",s:2,sym:"[φ]",label:"Potential up to a constant",math:"Element of the quotient C^∞(ℝ³)/ℝ: an equivalence class of functions differing by constants.",d:"The electrostatic state written as one scalar function, with the redundancy made explicit."},
+{id:"bc",t:"S",s:2,sym:"∂Ω",label:"Boundary data",math:"Values φ|∂Ω (Dirichlet) or ∂φ/∂n (Neumann) on boundary surfaces.",d:"The part of the state fixed by conductors and the outside world. Required to make the Poisson problem well posed."},
+// ---- stage 3
+{id:"I",t:"O",s:3,sym:"I",label:"Current",derived:true,d:"I = dQ/dt through a surface, read by an ammeter. Equal to the flux of the current density."},
+{id:"v",t:"O",s:3,sym:"v",label:"Velocity",derived:true,d:"v = dx/dt from successive position measurements. Needed because magnetic forces depend on motion."},
+{id:"B",t:"O",s:3,sym:"B",label:"Magnetic field value",derived:true,d:"Inferred from the velocity-dependent part of the force on a moving test charge, F − qE = q v×B, probed with several directions of v."},
+{id:"PhiB",t:"O",s:3,sym:"Φ_B",label:"Magnetic flux",derived:true,d:"Φ_B = ∫B·dA through a surface bounded by a loop. Its rate of change drives induction."},
+{id:"cross",t:"M",s:3,sym:"×",label:"Cross product",props:["bilinear","anticommutative","non-associative","Jacobi identity","orientation-dependent"],d:"a×b = −b×a and a×(b×c) ≠ (a×b)×c. Its dependence on orientation makes B a pseudovector, and since v×B ⟂ v the magnetic force does no work."},
+{id:"bs",t:"M",s:3,sym:"BS",label:"Biot–Savart kernel",props:["linear in current","inverse-square","⟂ to dl and r̂"],d:"Field of a current element, (μ₀/4π) I dl × r̂/r². The magnetostatic counterpart of the Coulomb kernel."},
+{id:"curl",t:"M",s:3,sym:"∇×",label:"Curl and Stokes",props:["linear","∇·(∇×F) = 0","∮F·dl = ∫(∇×F)·dA"],d:"Measures circulation. The identity div∘curl = 0 is what forces the displacement current in stage 4."},
+{id:"cont",t:"M",s:3,sym:"∂ₜρ",label:"Continuity equation",props:["local conservation","∂ρ/∂t + ∇·J = 0"],d:"Charge cannot vanish in one place and reappear in another; change inside a volume equals flux through its boundary. Later stages derive it rather than assume it."},
+{id:"J",t:"S",s:3,sym:"J",label:"Current density",math:"Vector field J(x, t); steady case ∇·J = 0.",d:"Charge flux per unit area. Together with ρ it is the full specification of sources."},
+{id:"Bfield",t:"S",s:3,sym:"B(·)",label:"Magnetostatic field",math:"Divergence-free pseudovector field on ℝ³.",d:"The magnetic field as one object on space."},
+{id:"traj",t:"S",s:3,sym:"(x,v)",label:"Particle kinematic state",math:"Point of the tangent bundle Tℝ³; over time a curve x(t).",d:"Position and velocity of a charge. Magnetic forces need the velocity, so the particle state grows from configuration to tangent bundle."},
+// ---- stage 4
+{id:"emf",t:"O",s:4,sym:"ℰ",label:"EMF",derived:true,d:"ℰ = ∮(E + v×B)·dl around a circuit, measured as the voltage across a small gap in the loop."},
+{id:"consts",t:"O",s:4,sym:"ε₀μ₀",label:"Couplings ε₀, μ₀",d:"Set by the measured strength of electric forces between charges and magnetic forces between currents. (In the 2019 SI they are fixed through the measured fine-structure constant.)"},
+{id:"c",t:"O",s:4,sym:"c",label:"Speed of light",derived:true,d:"Maxwell's equations predict waves at 1/√(μ₀ε₀). The match with optical measurements identified light as an electromagnetic wave."},
+{id:"ddt",t:"M",s:4,sym:"∂ₜ",label:"Time derivative",props:["linear","commutes with ∇ (smooth fields)","Leibniz rule"],d:"Generates time evolution. Its commuting with spatial derivatives is used when combining the curl equations into wave equations."},
+{id:"faraday",t:"M",s:4,sym:"−Φ̇",label:"Faraday's law",props:["linear","∇×E = −∂B/∂t","Lenz sign"],d:"A changing magnetic flux induces circulation of E; the minus sign makes induced currents oppose the change."},
+{id:"maxwell",t:"M",s:4,sym:"Mx",label:"Maxwell's equations",props:["linear","first-order hyperbolic","2 constraints + 2 evolution eqs","constraints preserved iff continuity"],d:"The complete field law. Gauss's two laws constrain each time slice; Faraday and Ampère–Maxwell evolve it."},
+{id:"EB",t:"S",s:4,sym:"(E,B)",label:"Field state on a time slice",math:"Pair of vector fields with ∇·E = ρ/ε₀, ∇·B = 0: Cauchy data.",d:"Electric and magnetic fields are no longer independent subjects; they form one dynamical state that evolves in time."},
+// ---- stage 5
+{id:"poinc",t:"M",s:5,sym:"P",label:"Poincaré lemma",props:["closed ⇒ exact","only on contractible domains","topology-dependent"],d:"∇·B = 0 ⇒ B = ∇×A; ∇×(E + ∂A/∂t) = 0 ⇒ E + ∂A/∂t = −∇φ. It can fail on regions with holes, which is where the holonomy of stage 8 lives."},
+{id:"gauge",t:"M",s:5,sym:"χ",label:"Gauge group U(1)",props:["abelian (commutative)","associative","acts on (φ, A)","leaves E, B invariant"],d:"(φ, A) → (φ − ∂χ/∂t, A + ∇χ). Two transformations compose in either order to χ₁ + χ₂: the group is commutative."},
+{id:"gfix",t:"M",s:5,sym:"∂·A",label:"Gauge fixing",props:["selects orbit representative","Coulomb ∇·A = 0","Lorenz ∇·A + c⁻²∂ₜφ = 0","residual freedom remains"],d:"A rule for picking one representative of each gauge class, chosen to simplify the equations."},
+{id:"wave",t:"M",s:5,sym:"□",label:"Wave operator",props:["linear","hyperbolic","Lorentz-invariant","retarded and advanced Green's functions"],d:"□ = c⁻²∂²/∂t² − ∇². Choosing the retarded Green's function means effects propagate at c from the past light cone."},
+{id:"A",t:"S",s:5,sym:"A",label:"Vector potential",math:"Vector field A(x, t): one representative.",d:"A concrete potential in a chosen gauge. Useful for calculation, not observable by itself."},
+{id:"pot",t:"S",s:5,sym:"[φ,A]",label:"Gauge class of potentials",math:"Orbit of the gauge group in the space of pairs (φ, A): a point of a quotient space.",d:"The physical state in the potential picture. Everything observable is a function on these classes."},
+// ---- stage 6
+{id:"u",t:"O",s:6,sym:"u",label:"Energy density",derived:true,d:"u = ½(ε₀|E|² + |B|²/μ₀). Integrates to the total field energy."},
+{id:"S",t:"O",s:6,sym:"S",label:"Poynting vector",derived:true,d:"S = E×B/μ₀, energy flux in W/m². Its time average is the intensity a detector measures."},
+{id:"g",t:"O",s:6,sym:"g",label:"Field momentum density",derived:true,d:"g = S/c². Observed as radiation pressure on mirrors and absorbers."},
+{id:"wavedat",t:"O",s:6,sym:"ω,k",label:"Wave data",derived:true,d:"Frequency, wave vector and polarization, measured with spectrometers, interferometers and polarizers. In vacuum ω = c|k| and k ⟂ E ⟂ B."},
+{id:"P",t:"O",s:6,sym:"P",label:"Radiated power",derived:true,d:"Energy per time leaving an accelerating charge through a distant sphere."},
+{id:"poynt",t:"M",s:6,sym:"∇·S",label:"Poynting's theorem",props:["local conservation law","quadratic in fields"],d:"∂u/∂t + ∇·S = −J·E: field energy changes by flowing away or by doing work on charges."},
+{id:"fourier",t:"M",s:6,sym:"ℱ",label:"Plane-wave decomposition",props:["linear isomorphism","unitary (Parseval)","diagonalizes ∇ and □"],d:"Writes any field as a superposition of modes e^{i(k·x − ωt)}, in which the field equations become algebraic."},
+{id:"stress",t:"M",s:6,sym:"σ",label:"Maxwell stress tensor",props:["symmetric rank-2 tensor","quadratic in fields","momentum balance"],d:"Turns the force on charges inside a volume into a surface integral over the field outside them."},
+{id:"vac",t:"S",s:6,sym:"a_k",label:"Radiation modes",math:"Amplitudes a(k, λ) for wave vectors k and two transverse polarizations λ.",d:"The source-free part of the field described by its modes rather than its values at points."},
+// ---- stage 7
+{id:"pkin",t:"O",s:7,sym:"mv",label:"Kinetic momentum",derived:true,d:"π = mv = p − qA. Gauge-invariant and measurable, for example from the curvature of a track in a magnetic field. The canonical momentum p is not."},
+{id:"cons",t:"O",s:7,sym:"E,P,L",label:"Conserved totals",derived:true,d:"Total energy, momentum and angular momentum of matter plus field. Conservation holds only when the field contributions are included."},
+{id:"action",t:"M",s:7,sym:"δS",label:"Stationary action",props:["variational","Euler–Lagrange equations","L defined up to total derivative"],d:"Under a gauge change L shifts by q dχ/dt, a total time derivative, so the equations of motion are unchanged."},
+{id:"legendre",t:"M",s:7,sym:"ℒ→H",label:"Legendre transform",props:["involutive","requires convexity","velocities ↦ momenta"],d:"Maps the velocity description to the momentum description: p = ∂L/∂v, H = p·v − L."},
+{id:"pb",t:"M",s:7,sym:"{,}",label:"Poisson bracket",props:["bilinear","antisymmetric","Jacobi identity (Lie algebra)","Leibniz rule","{πᵢ, πⱼ} = q εᵢⱼₖBₖ"],d:"dF/dt = {F, H}. In a magnetic field the kinetic momenta do not commute: a classical non-commutativity that becomes Landau levels in quantum mechanics."},
+{id:"noether",t:"M",s:7,sym:"N",label:"Noether's theorem",props:["continuous symmetry ↔ conserved current"],d:"Each continuous symmetry of the action yields a conservation law."},
+{id:"phase",t:"S",s:7,sym:"(x,p)",label:"Particle phase space",math:"Cotangent bundle T*ℝ³ with symplectic form ω = dp∧dx.",d:"The Hamiltonian state of a charge. With kinetic momenta as coordinates the magnetic field appears inside the symplectic form instead."},
+{id:"fphase",t:"S",s:7,sym:"(A,Π)",label:"Field phase space",math:"Canonical pairs (A, Π = −ε₀E) with the Gauss constraint, reduced by gauge orbits.",d:"The field as a constrained Hamiltonian system. Gauss's law generates gauge transformations."},
+// ---- stage 8
+{id:"inv",t:"O",s:8,sym:"E·B",label:"Lorentz invariants",derived:true,d:"E·B and |E|² − c²|B|² take the same value for every inertial observer. For instance, if E ⟂ B and |E| < c|B|, some frame sees a purely magnetic field."},
+{id:"T",t:"O",s:8,sym:"Tμν",label:"Energy–momentum tensor",derived:true,d:"One symmetric tensor whose components, for a given observer, are the energy density, Poynting flux, momentum density and Maxwell stress."},
+{id:"hol",t:"O",s:8,sym:"∮A",label:"Holonomy",derived:true,d:"∮A·dl around a closed loop: gauge-invariant and equal to the enclosed flux. Around a long solenoid it is non-zero on loops where B = 0. With ħ, the phase exp(iq∮A·dl/ħ) is the Aharonov–Bohm phase."},
+{id:"lorentz",t:"M",s:8,sym:"Λ",label:"Lorentz group",props:["associative","non-commutative","preserves Minkowski metric"],d:"Two non-parallel boosts compose to a boost plus a rotation (Wigner rotation). Under boosts, E and B mix."},
+{id:"ext",t:"M",s:8,sym:"d",label:"Exterior derivative",props:["linear","d∘d = 0","graded Leibniz rule","metric-free"],d:"Unifies grad, curl and div. d² = 0 contains both curl∘grad = 0 and div∘curl = 0."},
+{id:"wedge",t:"M",s:8,sym:"∧",label:"Wedge product",props:["associative","graded-commutative","bilinear"],d:"α∧β = (−1)^{pq} β∧α: 1-forms anticommute, 2-forms commute. F∧F is a 4-form proportional to E·B."},
+{id:"hodge",t:"M",s:8,sym:"⋆",label:"Hodge star",props:["linear","metric-dependent","⋆⋆ = ±1"],d:"Carries all metric (and constitutive) information. In form language it is the only place c and spacetime geometry enter Maxwell's equations."},
+{id:"conn",t:"M",s:8,sym:"∇_A",label:"U(1) connection",props:["abelian structure group","curvature F = dA (no A∧A)","gauge = bundle automorphism","defines holonomy"],d:"In a non-abelian theory the curvature is dA + A∧A. Electromagnetism's commutative group is what keeps it linear."},
+{id:"Amu",t:"S",s:8,sym:"A_μ",label:"Four-potential",math:"1-form A on Minkowski spacetime, components (φ/c, A).",d:"Scalar and vector potentials as a single spacetime object."},
+{id:"Fmn",t:"S",s:8,sym:"F_μν",label:"Field tensor",math:"Antisymmetric rank-2 tensor (2-form) on spacetime; F_{0i} ∝ Eᵢ/c, F_{ij} ∝ εᵢⱼₖBₖ.",d:"Electric and magnetic fields as one observer-independent object."},
+{id:"bundle",t:"S",s:8,sym:"P→M",label:"U(1) bundle with connection",math:"Principal U(1)-bundle over spacetime with connection 1-form; potentials are its local expressions.",d:"The global geometric state. It can carry information, such as holonomy around holes, that no single local potential captures."},
+{id:"jmu",t:"S",s:8,sym:"J^μ",label:"Four-current",math:"Vector field on spacetime (cρ, J), equivalently the 3-form ⋆J.",d:"Charge and current density as one spacetime object."}
+];
+
+/* Gates. AND: in = [[sourceId, edge description], ...]; OR: in = [gateId, ...] */
+const GATES = [
+{id:"g_pos",L:"AND",out:"or_r",title:"Read positions off the configuration",d:"A coordinate of the configuration state is a position measurement.",in:[["pts","Each configuration lists where every charge is."]]},
+{id:"g_rtraj",L:"AND",out:"or_r",title:"Position along a trajectory",d:"The position component of the kinematic state.",in:[["traj","Supplies x(t) at the moment of measurement."]]},
+{id:"or_r",L:"OR",out:"r",title:"Routes to position",in:["g_pos","g_rtraj"]},
+{id:"g_rho",L:"AND",out:"or_rho",title:"Point charges as a density",d:"ρ(x) = Σ qᵢ δ³(x − xᵢ).",in:[["pts","Supplies the discrete charges qᵢ at points xᵢ."],["delta","Turns each point charge into a density spike, so points and continua share one description."]]},
+{id:"g_rhoevol",L:"AND",out:"or_rho",title:"Density evolves by continuity",d:"∂ρ/∂t = −∇·J updates ρ in time.",in:[["J","Flux of charge out of each region."],["cont","Converts outflow into a decrease of density."]]},
+{id:"or_rho",L:"OR",out:"rho",title:"Routes to the charge density",in:["g_rho","g_rhoevol"]},
+{id:"g_Q",L:"AND",out:"q",title:"Total charge from density",d:"Q = ∫ρ dV. Charge is additive over regions.",in:[["rho","The density to integrate."],["sup","Additivity: the charge of a region is the sum (integral) of its parts."]]},
+{id:"g_Fc",L:"AND",out:"or_F",title:"Coulomb force sum",d:"Fᵢ = Σⱼ k qᵢqⱼ(xᵢ − xⱼ)/|xᵢ − xⱼ|³.",in:[["pts","Every pair of charges and their separation vectors."],["coul","The force each pair exerts on the other."],["vec","Adds the pairwise forces; commutativity and associativity make the sum independent of ordering."]]},
+{id:"g_FL",L:"AND",out:"or_F",title:"Lorentz force law",d:"F = q(E + v×B).",in:[["q","Charge of the particle."],["E","Electric field at its location."],["B","Magnetic field at its location."],["v","Its velocity."],["cross","Builds the magnetic part q v×B, perpendicular to v."],["vec","Adds electric and magnetic parts."]]},
+{id:"g_Fstress",L:"AND",out:"or_F",title:"Force from the Maxwell stress",d:"F = ∮σ·dA − d/dt∫g dV over a surface enclosing the charges.",in:[["EB","Fields on a surface surrounding the charges."],["stress","Momentum flux through that surface."],["ddt","Subtracts the rate of change of field momentum inside."]]},
+{id:"g_FEL",L:"AND",out:"or_F",title:"Euler–Lagrange equation for a charge",d:"Gauge-dependent terms cancel and the result is q(E + v×B).",in:[["traj","The path being varied."],["pot","Enters through L = ½mv² − qφ + q v·A."],["action","Stationarity gives the Euler–Lagrange equation."]]},
+{id:"or_F",L:"OR",out:"F",title:"Routes to the force on a charge",in:["g_Fc","g_FL","g_Fstress","g_FEL"]},
+{id:"g_Etest",L:"AND",out:"or_E",title:"Test-charge definition",d:"E = lim F/q as q → 0.",in:[["F","Force measured on a small test charge at rest."],["q","The test charge; dividing removes the dependence on the probe."]]},
+{id:"g_Eeval",L:"AND",out:"or_E",title:"Evaluate the field state at a point",d:"The observable E(x₀) is the state E(·) evaluated at x₀.",in:[["Efield","The full field configuration."],["r","The point at which it is read."]]},
+{id:"or_E",L:"OR",out:"E",title:"Routes to a measured electric field",in:["g_Etest","g_Eeval"]},
+{id:"g_Ecoul",L:"AND",out:"or_Ef",title:"Coulomb integral",d:"E(x) = (1/4πε₀)∫ρ(x′)(x − x′)/|x − x′|³ d³x′.",in:[["rho","Source distribution to integrate over."],["coul","Field of a unit point source."],["sup","Total field is the integral of point-source fields."]]},
+{id:"g_Egauss",L:"AND",out:"or_Ef",title:"Gauss's law with symmetry",d:"Avoids integration when symmetry pins down the field's shape.",in:[["rho","Must be highly symmetric (sphere, line, plane)."],["div","∮E·dA = Q_enc/ε₀ links field and enclosed charge."],["sym","Makes |E| constant on a chosen surface so the integral can be inverted."]]},
+{id:"g_Egrad",L:"AND",out:"or_Ef",title:"Field from the potential",d:"E = −∇φ.",in:[["phi","Any representative of the potential class."],["grad","The constant ambiguity drops out because ∇(const) = 0."]]},
+{id:"g_static",L:"AND",out:"or_Ef",title:"Static limit of the dynamical field",d:"With ∂/∂t = 0 the electric part decouples and becomes curl-free.",in:[["EB","The full dynamical state."],["ddt","Set all time derivatives to zero."]]},
+{id:"or_Ef",L:"OR",out:"Efield",title:"Routes to the electrostatic field state",in:["g_Ecoul","g_Egauss","g_Egrad","g_static"]},
+{id:"g_flux",L:"AND",out:"or_PhiE",title:"Direct flux integral",d:"Φ_E = ∮E·dA.",in:[["Efield","The field to integrate over the surface."],["div","The surface integral."]]},
+{id:"g_gausslaw",L:"AND",out:"or_PhiE",title:"Gauss's law",d:"Φ_E = Q_enc/ε₀.",in:[["q","Charge enclosed by the surface."],["div","Gauss's theorem with ∇·E = ρ/ε₀."]]},
+{id:"or_PhiE",L:"OR",out:"PhiE",title:"Routes to electric flux",in:["g_flux","g_gausslaw"]},
+// stage 2
+{id:"g_philine",L:"AND",out:"or_phi",title:"Potential from a line integral",d:"φ(x) = −∫ E·dl from an arbitrary reference point.",in:[["Efield","A curl-free field, so the integral is path-independent."],["line","The integral itself; changing the reference point shifts φ by a constant."]]},
+{id:"g_poisson",L:"AND",out:"or_phi",title:"Solve Poisson's equation",d:"∇²φ = −ρ/ε₀ with boundary conditions.",in:[["rho","Source term."],["lap","Linear elliptic equation solved with a Green's function."],["bc","Boundary values make the solution unique."]]},
+{id:"g_phistatic",L:"AND",out:"or_phi",title:"Static limit of the gauge potential",d:"For static fields in Coulomb gauge, the scalar part of the representative is the electrostatic potential.",in:[["pot","The gauge class of potentials."],["gfix","Fixes a representative in which φ is time-independent."]]},
+{id:"or_phi",L:"OR",out:"phi",title:"Routes to the scalar potential",in:["g_philine","g_poisson","g_phistatic"]},
+{id:"g_dV1",L:"AND",out:"or_dV",title:"Difference of potential values",d:"ΔV = φ(b) − φ(a); the arbitrary constant cancels.",in:[["phi","Potential at two points."],["r","The two endpoints."]]},
+{id:"g_dV2",L:"AND",out:"or_dV",title:"Line integral of the field",d:"ΔV = −∫ₐᵇ E·dl, path-independent in statics.",in:[["Efield","Field along a path."],["line","Integrates −E·dl."],["r","The endpoints."]]},
+{id:"or_dV",L:"OR",out:"dV",title:"Routes to voltage",in:["g_dV1","g_dV2"]},
+{id:"g_U1",L:"AND",out:"or_U",title:"Energy as charge times potential",d:"U = ½∫ρφ dV.",in:[["rho","The charges being assembled."],["phi","The potential they sit in."],["bil","The ½ corrects for counting each pair twice."]]},
+{id:"g_U2",L:"AND",out:"or_U",title:"Energy stored in the field",d:"U = (ε₀/2)∫|E|² dV.",in:[["Efield","Field everywhere in space."],["bil","Positive-definite quadratic form in the field."]]},
+{id:"or_U",L:"OR",out:"U",title:"Routes to electrostatic energy",outd:"Both formulas give the same total; they differ in where they locate the energy.",in:["g_U1","g_U2"]},
+{id:"g_C",L:"AND",out:"C",title:"Capacitance",d:"C = Q/ΔV; linearity makes the ratio independent of Q.",in:[["q","Charges +Q and −Q on the conductors."],["dV","The voltage between them."],["bc","Conductor geometry, which fixes the ratio."]]},
+// stage 3
+{id:"g_v",L:"AND",out:"v",title:"Read off velocity",d:"v = dx/dt.",in:[["traj","Velocity component of the kinematic state."]]},
+{id:"g_I",L:"AND",out:"I",title:"Current as flux of J",d:"I = ∫J·dA.",in:[["J","Current density across the surface."],["div","The flux integral."]]},
+{id:"g_Bbs",L:"AND",out:"or_Bf",title:"Biot–Savart integral",d:"B(x) = (μ₀/4π)∫J × (x − x′)/|x − x′|³ d³x′.",in:[["J","The current distribution."],["bs","Field of one current element."],["sup","Integrate over all elements."]]},
+{id:"g_Bamp",L:"AND",out:"or_Bf",title:"Ampère's law with symmetry",d:"∮B·dl = μ₀I_enc.",in:[["J","A symmetric current (wire, solenoid, sheet)."],["curl","Stokes form of Ampère's law."],["sym","Makes |B| constant along the loop."]]},
+{id:"g_Bcurl",L:"AND",out:"or_Bf",title:"Field from the vector potential",d:"B = ∇×A.",in:[["A","Any representative vector potential."],["curl","Gradient shifts drop out because ∇×∇χ = 0."]]},
+{id:"or_Bf",L:"OR",out:"Bfield",title:"Routes to the magnetic field state",in:["g_Bbs","g_Bamp","g_Bcurl"]},
+{id:"g_Beval",L:"AND",out:"or_B",title:"Evaluate the field state at a point",d:"B(x₀) from the state B(·).",in:[["Bfield","The field configuration."],["r","Where it is read."]]},
+{id:"g_Bforce",L:"AND",out:"or_B",title:"Infer B from the velocity-dependent force",d:"Solve F − qE = q v×B for B using several velocities.",in:[["F","Total force on a moving test charge."],["q","Its charge."],["v","Its velocity, varied in direction."],["cross","Inverting the cross product needs at least two independent v."]]},
+{id:"or_B",L:"OR",out:"B",title:"Routes to a measured magnetic field",in:["g_Beval","g_Bforce"]},
+{id:"g_PhiB",L:"AND",out:"or_PhiB",title:"Flux integral of B",d:"Φ_B = ∫B·dA; any surface with the same boundary gives the same answer because ∇·B = 0.",in:[["Bfield","The field to integrate."],["div","The surface integral."]]},
+{id:"g_PhiBA",L:"AND",out:"or_PhiB",title:"Flux from the loop integral of A",d:"Φ_B = ∮A·dl by Stokes' theorem.",in:[["A","Vector potential around the loop."],["line","Integrate A along the loop."],["curl","Stokes: ∮A·dl = ∫(∇×A)·dA."]]},
+{id:"or_PhiB",L:"OR",out:"PhiB",title:"Routes to magnetic flux",in:["g_PhiB","g_PhiBA"]},
+// stage 4
+{id:"g_disp",L:"AND",out:"or_maxwell",title:"Displacement current",d:"Adding μ₀ε₀∂E/∂t to Ampère's law restores consistency with charge conservation.",in:[["cont","∇·J = −∂ρ/∂t, non-zero when charge accumulates."],["curl","∇·(∇×B) = 0 would force ∇·J = 0: a contradiction to repair."]]},
+{id:"g_maxform",L:"AND",out:"or_maxwell",title:"Maxwell's equations as forms",d:"dF = 0 and d⋆F = μ₀⋆J.",in:[["ext","dF = 0 packages ∇·B = 0 and Faraday's law."],["hodge","d⋆F = μ₀⋆J packages Gauss and Ampère–Maxwell; ⋆ supplies the metric."]]},
+{id:"or_maxwell",L:"OR",out:"maxwell",title:"Routes to Maxwell's equations",in:["g_disp","g_maxform"]},
+{id:"g_evolve",L:"AND",out:"or_EB",title:"Time evolution by Maxwell",d:"∂E/∂t = c²∇×B − J/ε₀, ∂B/∂t = −∇×E.",in:[["EB","Current field state (Cauchy data)."],["rho","Sources entering the constraints."],["J","Sources entering the evolution."],["maxwell","The evolution equations."],["ddt","Steps the state forward in time."]]},
+{id:"g_EBpot",L:"AND",out:"or_EB",title:"Fields from potentials",d:"E = −∇φ − ∂A/∂t, B = ∇×A; the same for every member of the gauge class.",in:[["pot","Any representative (φ, A)."],["grad","The −∇φ term."],["curl","The ∇×A term."],["ddt","The −∂A/∂t term."]]},
+{id:"g_EBF",L:"AND",out:"or_EB",title:"Split F by an observer",d:"E and B are the components of F relative to an observer's four-velocity.",in:[["Fmn","The spacetime field tensor."],["lorentz","Choice of inertial frame; different frames give different splits."]]},
+{id:"or_EB",L:"OR",out:"EB",title:"Routes to the field state",in:["g_evolve","g_EBpot","g_EBF"]},
+{id:"g_emf1",L:"AND",out:"or_emf",title:"Flux rule",d:"ℰ = −dΦ_B/dt.",in:[["PhiB","Flux through the circuit."],["ddt","Its rate of change."],["faraday","Supplies the law and the Lenz sign."]]},
+{id:"g_emf2",L:"AND",out:"or_emf",title:"Direct loop integral",d:"ℰ = ∮(E + v×B)·dl.",in:[["EB","Fields along the circuit."],["traj","Motion of the circuit's elements."],["line","Integration around the loop."],["cross","The motional part v×B."]]},
+{id:"or_emf",L:"OR",out:"emf",title:"Routes to EMF",in:["g_emf1","g_emf2"]},
+{id:"g_eps",L:"AND",out:"consts",title:"Measure the couplings",d:"ε₀ from the strength of Coulomb forces, μ₀ from forces between currents.",in:[["F","Measured forces."],["q","Charges involved."],["r","Separations."],["I","Currents in parallel wires."],["coul","Electric force law containing ε₀."],["bs","Magnetic force law containing μ₀."]]},
+{id:"g_c",L:"AND",out:"c",title:"Predicted wave speed",d:"Taking the curl of the curl equations gives wave equations with speed 1/√(μ₀ε₀).",in:[["consts","Measured ε₀ and μ₀."],["maxwell","The coupled curl equations."]]},
+{id:"g_newton",L:"AND",out:"or_traj",title:"Newton's law of motion",d:"m dv/dt = F, dx/dt = v, integrated forward in time.",in:[["F","Force at each instant."],["ddt","Integrates the equations of motion."]]},
+{id:"g_ham",L:"AND",out:"or_traj",title:"Hamilton's equations",d:"dx/dt = {x, H}, dp/dt = {p, H}.",in:[["phase","State in phase space."],["pb","Generates the flow from H."]]},
+{id:"or_traj",L:"OR",out:"traj",title:"Routes to the particle's motion",in:["g_newton","g_ham"]},
+// stage 5
+{id:"g_pot1",L:"AND",out:"or_pot",title:"Existence of potentials",d:"Fields obeying ∇·B = 0 and Faraday's law come from some (φ, A), at least locally.",in:[["EB","The fields and their two homogeneous equations."],["poinc","Closed implies exact on contractible regions."]]},
+{id:"g_pot2",L:"AND",out:"or_pot",title:"Gauge orbit of a pair",d:"All pairs related by gauge transformations form one class.",in:[["phi","A scalar potential, now allowed to depend on time."],["A","A vector potential."],["gauge","Sweeps out the whole orbit."]]},
+{id:"g_ret",L:"AND",out:"or_pot",title:"Retarded potentials",d:"φ(x,t) = (1/4πε₀)∫ρ(x′, t − |x − x′|/c)/|x − x′| d³x′, and likewise for A.",in:[["rho","Charge sources."],["J","Current sources."],["gfix","Lorenz gauge decouples the equations into □φ = ρ/ε₀, □A = μ₀J."],["wave","The retarded Green's function."]]},
+{id:"or_pot",L:"OR",out:"pot",title:"Routes to the gauge class",in:["g_pot1","g_pot2","g_ret"]},
+{id:"g_Arep",L:"AND",out:"A",title:"Pick a representative",d:"A gauge condition selects a concrete A from the class.",in:[["pot","The gauge class."],["gfix","The selection rule (e.g. Coulomb gauge)."]]},
+// stage 6
+{id:"g_u",L:"AND",out:"u",title:"Energy density",d:"u = ½(ε₀|E|² + |B|²/μ₀).",in:[["EB","Fields at the point."],["bil","The quadratic form, now including the magnetic part."]]},
+{id:"g_S",L:"AND",out:"S",title:"Poynting vector",d:"S = E×B/μ₀.",in:[["EB","Fields at the point."],["cross","Forms E×B."],["poynt","Identifies it as the energy flux in the conservation law."]]},
+{id:"g_g",L:"AND",out:"g",title:"Momentum density",d:"g = S/c².",in:[["S","Energy flux."],["c","Converts energy flux into momentum density."]]},
+{id:"g_vac",L:"AND",out:"vac",title:"Mode expansion of free fields",d:"Source-free solutions as sums of plane waves.",in:[["EB","Fields in a source-free region."],["wave","□E = □B = 0 there."],["fourier","Expands in modes e^{i(k·x − ωt)}."]]},
+{id:"g_wave",L:"AND",out:"wavedat",title:"Read off wave data",d:"Each mode has definite k, ω = c|k| and polarization.",in:[["vac","Mode amplitudes."],["fourier","Labels modes by k and polarization."]]},
+{id:"g_P1",L:"AND",out:"or_P",title:"Larmor formula",d:"P = q²a²/(6πε₀c³) for slow charges.",in:[["pot","Liénard–Wiechert potentials of the moving charge."],["traj","Its acceleration."],["wave","Far-field part of the retarded solution."]]},
+{id:"g_P2",L:"AND",out:"or_P",title:"Flux of the Poynting vector",d:"P = ∮S·dA over a large sphere.",in:[["S","Energy flux far from the charge."],["div","Integrates the flux over the sphere."]]},
+{id:"or_P",L:"OR",out:"P",title:"Routes to radiated power",in:["g_P1","g_P2"]},
+// stage 7
+{id:"g_phase",L:"AND",out:"phase",title:"Canonical momentum",d:"p = ∂L/∂v = mv + qA.",in:[["traj","Position and velocity."],["pot","A appears in the canonical momentum."],["legendre","Converts velocities into momenta."]]},
+{id:"g_pkin",L:"AND",out:"pkin",title:"Subtract the potential",d:"π = p − qA; the gauge shifts of p and qA cancel.",in:[["phase","Canonical momentum p."],["pot","The term qA to subtract."]]},
+{id:"g_fphase",L:"AND",out:"fphase",title:"Hamiltonian field theory",d:"Canonical pairs from the field Lagrangian, with Gauss's law as a constraint.",in:[["pot","Field variables."],["action","Field Lagrangian density."],["gauge","The constraint generates gauge transformations; orbits are identified."]]},
+{id:"g_noethcont",L:"AND",out:"or_cont",title:"Noether: gauge symmetry gives charge conservation",d:"Invariance of the action under gauge changes forces ∂ρ/∂t + ∇·J = 0.",in:[["noether","Symmetry ↔ conserved current."],["gauge","The symmetry in question."]]},
+{id:"g_d2cont",L:"AND",out:"or_cont",title:"Conservation from d² = 0",d:"d⋆J = μ₀⁻¹ d(d⋆F) = 0.",in:[["jmu","The four-current."],["ext","d∘d = 0."],["maxwell","d⋆F = μ₀⋆J."]]},
+{id:"or_cont",L:"OR",out:"cont",title:"Routes to the continuity equation",in:["g_noethcont","g_d2cont"]},
+{id:"g_cons",L:"AND",out:"cons",title:"Noether charges of matter plus field",d:"Time translations give energy, space translations momentum, rotations angular momentum.",in:[["fphase","Field degrees of freedom."],["phase","Particle degrees of freedom."],["noether","Turns each symmetry into a conserved total."]]},
+// stage 8
+{id:"g_Amu",L:"AND",out:"Amu",title:"Assemble the four-potential",d:"(φ/c, A) transform together as a four-vector.",in:[["pot","Scalar and vector potentials."],["lorentz","Tells how they transform together."]]},
+{id:"g_FdA",L:"AND",out:"or_Fmn",title:"F = dA",d:"Gauge shifts A → A + dχ drop out since d²χ = 0.",in:[["Amu","The four-potential."],["ext","Exterior derivative."]]},
+{id:"g_Fcurv",L:"AND",out:"or_Fmn",title:"Curvature of the connection",d:"F is the curvature 2-form of the U(1) connection.",in:[["bundle","The global geometric state."],["conn","Curvature of the connection."]]},
+{id:"or_Fmn",L:"OR",out:"Fmn",title:"Routes to the field tensor",in:["g_FdA","g_Fcurv"]},
+{id:"g_inv",L:"AND",out:"inv",title:"Invariants from F",d:"F∧F ∝ E·B and F∧⋆F ∝ |E|² − c²|B|².",in:[["Fmn","The field tensor."],["hodge","Needed for F∧⋆F."],["wedge","Builds the top-degree forms."]]},
+{id:"g_T",L:"AND",out:"T",title:"Stress–energy tensor",d:"T^{μν} = (1/μ₀)(F^{μα}F^ν_α − ¼g^{μν}F_{αβ}F^{αβ}).",in:[["Fmn","The field tensor."],["hodge","Metric contraction."],["lorentz","Its components transform as a tensor."]]},
+{id:"g_bundle",L:"AND",out:"bundle",title:"Glue local potentials",d:"Potentials on overlapping patches differ by gauge transformations, which glue them into a bundle.",in:[["Amu","Local potentials on patches."],["conn","Interprets them as a connection."],["gauge","Transition functions on overlaps."]]},
+{id:"g_hol",L:"AND",out:"hol",title:"Parallel transport around a loop",d:"Holonomy exp(i∮A) (classically, ∮A·dl itself).",in:[["bundle","The connection to transport with."],["line","The closed path."]]},
+{id:"g_jmu",L:"AND",out:"jmu",title:"Assemble the four-current",d:"J^μ = (cρ, J).",in:[["rho","Charge density."],["J","Current density."],["lorentz","They transform together as a four-vector."]]}
+];
+
+/* ===================== MODEL ===================== */
+const TYPES = {
+  O:{name:"Observable", plural:"Observables", v:"--obs"},
+  M:{name:"Model", plural:"Models", v:"--model"},
+  S:{name:"State", plural:"States", v:"--state"}
+};
+const byId = {}, gById = {};
+NODES.forEach(n=>byId[n.id]=n);
+GATES.forEach(g=>gById[g.id]=g);
+
+/* Every AND gate becomes a "route": a set of jointly required inputs leading to one target node.
+   Several routes into the same target are OR alternatives. */
+const ROUTES = [];
+GATES.filter(g=>g.L==="AND").forEach((g,i)=>{
+  let target = g.out, orG = null;
+  if (gById[target]){ orG = gById[target]; target = orG.out; }
+  const stage = Math.max(byId[target].s, ...g.in.map(([s])=>byId[s].s));
+  ROUTES.push({id:g.id, order:i, target, inputs:g.in, title:g.title, d:g.d||"", orTitle:orG?orG.title:null, outd:(orG&&orG.outd)||g.outd||"", stage});
+});
+const rById = {}; ROUTES.forEach(r=>rById[r.id]=r);
+const routesInto = {}, routesUsing = {};
+ROUTES.forEach(r=>{
+  (routesInto[r.target] ||= []).push(r);
+  r.inputs.forEach(([s])=>(routesUsing[s] ||= []).push(r));
+});
+Object.values(routesInto).forEach(a=>a.sort((x,y)=>x.stage-y.stage||x.order-y.order));
+const lab = id => byId[id].label;
+
+/* ===================== STATE ===================== */
+let cur = 1, selected = null, selRoute = null, selEdge = null, tab = "note";
+const typeOn = {O:true,M:true,S:true};
+const seen = new Set();
+
+/* ===================== SVG SETUP ===================== */
+const W = 1200;
+const colX = {M:330, S:690, O:1040};
+const stageY = s => 80 + (s-1)*125;
+
+const svg = d3.select("#graph");
+const defs = svg.append("defs");
+["--and","--or"].forEach(v=>{
+  defs.append("marker").attr("id","ar"+v).attr("viewBox","0 0 10 10").attr("refX",9).attr("refY",5)
+    .attr("markerWidth",6.5).attr("markerHeight",6.5).attr("orient","auto")
+    .append("path").attr("d","M0,1 L10,5 L0,9 z").style("fill",`var(${v})`);
+});
+const root = svg.append("g");
+const bgG = root.append("g"), routeG = root.append("g"), nodeG = root.append("g");
+
+const zoom = d3.zoom().scaleExtent([0.25,3.5]).on("zoom", e=>root.attr("transform", e.transform));
+svg.call(zoom).on("dblclick.zoom", null);
+svg.on("click", e=>{ if (e.target===svg.node()) clearSel(); });
+
+Object.entries(colX).forEach(([t,x])=>{
+  bgG.append("rect").attr("class","colband").attr("x",x-150).attr("y",-60).attr("width",300).attr("height",stageY(8)+140).attr("rx",18);
+  bgG.append("text").attr("class","colhead").attr("x",x).attr("y",-30).attr("text-anchor","middle").text(TYPES[t].plural);
+});
+const stageLines = bgG.append("g");
+
+function radius(x){ return x.t==="M" ? 17 : 20; }
+function symW(x){ return Math.max(30, [...x.sym.replace("_","")].length*8.2 + 14); }
+function hexPath(hw, h){ const a=h/2, b=hw, c=hw-10; return `M${-b},0 L${-c},${-a} L${c},${-a} L${b},0 L${c},${a} L${-c},${a} Z`; }
+
+let pendingFit = true;
+const sim = d3.forceSimulation()
+  .force("link", d3.forceLink().id(d=>d.id).distance(110).strength(0.12))
+  .force("charge", d3.forceManyBody().strength(-320).distanceMax(450))
+  .force("x", d3.forceX(d=>colX[d.t]).strength(0.6))
+  .force("y", d3.forceY(d=>stageY(d.s)).strength(0.22))
+  .force("collide", d3.forceCollide(36))
+  .alphaDecay(0.035)
+  .on("tick", ticked)
+  .on("end", ()=>{ if (pendingFit){ pendingFit=false; fit(); } });
+
+let nodeSel = nodeG.selectAll(".node"), visRoutes = [], visNodeSet = new Set();
+
+function symText(sel){
+  sel.each(function(d){
+    const t = d3.select(this); t.selectAll("*").remove();
+    const [main, sub] = d.sym.split("_");
+    t.append("tspan").text(main);
+    if (sub) t.append("tspan").attr("dy","3").attr("font-size","10").text(sub);
+  });
+}
+
+/* logic of a route as currently visible */
+function nRoutesNow(target){ return visRoutes.filter(r=>r.target===target).length; }
+
+function rebuild(){
+  const visNodes = NODES.filter(n=>n.s<=cur && typeOn[n.t]);
+  visNodeSet = new Set(visNodes.map(n=>n.id));
+  visRoutes = ROUTES.filter(r=>r.stage<=cur && visNodeSet.has(r.target))
+    .map(r=>({...r, vin:r.inputs.filter(([s])=>visNodeSet.has(s))}))
+    .filter(r=>r.vin.length);
+  // route index among visible routes into the same target
+  const cnt = {};
+  visRoutes.forEach(r=>{ r.idx = (cnt[r.target] = (cnt[r.target]||0)) ; cnt[r.target]++; });
+  visRoutes.forEach(r=>{ r.n = cnt[r.target]; r.logicOut = r.n>1 ? "OR" : "AND"; });
+
+  visNodes.forEach(x=>{
+    if (x.x!=null) return;
+    x.x = colX[x.t] + (Math.random()-.5)*80; x.y = stageY(x.s) + (Math.random()-.5)*40;
+  });
+
+  const simLinks = [];
+  visRoutes.forEach(r=>r.vin.forEach(([s])=>simLinks.push({source:s, target:r.target})));
+
+  // draw routes (redrawn each stage)
+  routeG.selectAll("*").remove();
+  visRoutes.forEach(r=>{
+    const g = routeG.append("g").attr("class","route"+(r.stage===cur?" fresh":"")).datum(r);
+    r.el = g;
+    const multi = r.vin.length>1;
+    r.inEls = r.vin.map(([s,d])=>{
+      const color = multi ? "--and" : (r.logicOut==="OR" ? "--or" : "--and");
+      const p = g.append("path").attr("class","e vis").style("stroke",`var(${color})`)
+        .attr("marker-end", multi ? null : `url(#ar${color})`);
+      const h = g.append("path").attr("class","e hit").on("click",e=>{e.stopPropagation(); selectRoute(r.id, s);});
+      h.append("title").text(`${lab(s)} → ${lab(r.target)} (${multi?"AND":"route"})`);
+      return {s, p, h};
+    });
+    if (multi){
+      const c = r.logicOut==="OR" ? "--or" : "--and";
+      r.stem = g.append("path").attr("class","stem vis").style("stroke",`var(${c})`).attr("marker-end",`url(#ar${c})`);
+      r.stemHit = g.append("path").attr("class","e hit").on("click",e=>{e.stopPropagation(); selectRoute(r.id, null);});
+      r.stemHit.append("title").text(`${r.title} → ${lab(r.target)} (${r.logicOut==="OR"?"one OR alternative":"single route"})`);
+      r.dot = g.append("circle").attr("class","junction").attr("r",3.6).style("fill","var(--and)")
+        .on("click",e=>{e.stopPropagation(); selectRoute(r.id,null);});
+    }
+  });
+
+  nodeSel = nodeG.selectAll(".node").data(visNodes, d=>d.id).join(enter=>{
+    const g = enter.append("g").attr("class",d=>"node t"+d.t).attr("tabindex",0).attr("role","button")
+      .on("click",(e,d)=>{e.stopPropagation(); select(d.id);})
+      .on("keydown",(e,d)=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault(); select(d.id);} })
+      .call(d3.drag()
+        .on("start",(e,d)=>{ if(!e.active) sim.alphaTarget(0.2).restart(); d.fx=d.x; d.fy=d.y; })
+        .on("drag",(e,d)=>{ d.fx=e.x; d.fy=e.y; })
+        .on("end",(e,d)=>{ if(!e.active) sim.alphaTarget(0); d.fx=null; d.fy=null; }));
+    g.each(function(d){
+      const s = d3.select(this), cv = `var(${TYPES[d.t].v})`;
+      const soft = `color-mix(in srgb, ${cv} 16%, var(--panel))`;
+      if (d.t==="O"){
+        if (d.derived) s.append("circle").attr("r",22).style("fill","none").style("stroke",cv).attr("stroke-dasharray","3 3").attr("stroke-width",1.2);
+        s.append("circle").attr("class","shape").attr("r",17).style("fill",soft).style("stroke",cv).attr("stroke-width",2);
+      } else if (d.t==="M"){
+        const w = symW(d);
+        s.append("rect").attr("class","shape").attr("x",-w/2).attr("y",-14).attr("width",w).attr("height",28).attr("rx",5).style("fill",soft).style("stroke",cv).attr("stroke-width",2);
+      } else {
+        s.append("path").attr("class","shape").attr("d",hexPath((symW(d)+12)/2,30)).style("fill",soft).style("stroke",cv).attr("stroke-width",2);
+      }
+      s.append("text").attr("class","sym").attr("text-anchor","middle").attr("dy","5").call(symText);
+      s.append("text").attr("class","lbl").attr("text-anchor","middle").attr("y",d.t==="O"?37:31).text(d.label);
+      s.append("title").text(`${TYPES[d.t].name}: ${d.label}`);
+    });
+    return g;
+  });
+  nodeSel.classed("fresh", d=>d.s===cur);
+  nodeSel.each(function(d){
+    if (!seen.has(d.id)){ seen.add(d.id);
+      if (d.s===cur) d3.select(this).insert("circle",":first-child").attr("class","pulse").style("stroke",`var(${TYPES[d.t].v})`); }
+  });
+
+  stageLines.selectAll("*").remove();
+  for (let s=1; s<=cur; s++){
+    stageLines.append("line").attr("class","stageline").attr("x1",150).attr("x2",1190).attr("y1",stageY(s)).attr("y2",stageY(s));
+    stageLines.append("text").attr("class","stagelabel"+(s===cur?" cur":"")).attr("x",10).attr("y",stageY(s)+4).text(`${s}. ${STAGES[s-1].title}`);
+  }
+
+  sim.nodes(visNodes);
+  sim.force("link").links(simLinks);
+  sim.alpha(0.75).restart();
+
+  const nE = visRoutes.reduce((a,r)=>a + r.vin.length + (r.vin.length>1?1:0), 0);
+  const nOr = Object.keys(cnt).filter(k=>cnt[k]>1).length;
+  document.getElementById("count").textContent =
+    `${visNodes.filter(x=>x.t==="O").length} observables, ${visNodes.filter(x=>x.t==="M").length} models, ${visNodes.filter(x=>x.t==="S").length} states, ${visRoutes.length} routes, ${nOr} nodes with OR alternatives`;
+  ticked();
+  applyHighlight();
+}
+
+function shorten(ax,ay,bx,by,r){ const dx=bx-ax, dy=by-ay, l=Math.hypot(dx,dy)||1; return [ax+dx/l*r, ay+dy/l*r]; }
+
+function ticked(){
+  visRoutes.forEach(r=>{
+    const T = byId[r.target];
+    if (T.x==null) return;
+    const P = r.vin.map(([s])=>byId[s]);
+    if (r.vin.length===1){
+      const S = P[0];
+      const [x1,y1] = shorten(S.x,S.y,T.x,T.y,radius(S)-2);
+      // bend single routes slightly by index so parallel OR routes stay distinguishable
+      const off = (r.idx-(r.n-1)/2)*22;
+      const mx=(S.x+T.x)/2, my=(S.y+T.y)/2, dx=T.x-S.x, dy=T.y-S.y, l=Math.hypot(dx,dy)||1;
+      const cx = mx - dy/l*off, cy = my + dx/l*off;
+      const [x2,y2] = shorten(T.x,T.y,cx,cy,radius(T)+3);
+      const d = `M${x1},${y1}Q${cx},${cy} ${x2},${y2}`;
+      r.inEls[0].p.attr("d",d); r.inEls[0].h.attr("d",d);
+      return;
+    }
+    const Cx = d3.mean(P,p=>p.x), Cy = d3.mean(P,p=>p.y);
+    let vx = Cx-T.x, vy = Cy-T.y; const dist = Math.hypot(vx,vy)||1; vx/=dist; vy/=dist;
+    const off = (r.idx-(r.n-1)/2)*20;
+    const reach = Math.min(72, Math.max(38, dist*0.42));
+    const Jx = T.x + vx*reach - vy*off, Jy = T.y + vy*reach + vx*off;
+    r.inEls.forEach(({s,p,h})=>{
+      const S = byId[s];
+      const pull = Math.min(70, Math.hypot(S.x-Jx,S.y-Jy)*0.5);
+      const cx = Jx + vx*pull, cy = Jy + vy*pull;
+      const [x1,y1] = shorten(S.x,S.y,cx,cy,radius(S)-2);
+      const d = `M${x1},${y1}Q${cx},${cy} ${Jx},${Jy}`;
+      p.attr("d",d); h.attr("d",d);
+    });
+    const [x2,y2] = shorten(T.x,T.y,Jx,Jy,radius(T)+3);
+    const sd = `M${Jx},${Jy}L${x2},${y2}`;
+    r.stem.attr("d",sd); r.stemHit.attr("d",sd);
+    r.dot.attr("cx",Jx).attr("cy",Jy);
+  });
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);
+}
+
+function fit(dur=650){
+  const ns = sim.nodes(); if (!ns.length) return;
+  const x0 = Math.min(0, d3.min(ns,d=>d.x)-40), x1 = d3.max(ns,d=>d.x)+60;
+  const y0 = Math.min(-50, d3.min(ns,d=>d.y)-40), y1 = Math.max(d3.max(ns,d=>d.y)+60, stageY(cur)+60);
+  const el = svg.node(), w = el.clientWidth, h = el.clientHeight;
+  const k = Math.min(w/(x1-x0), h/(y1-y0)) * 0.96;
+  const tr = d3.zoomIdentity.translate((w-k*(x1+x0))/2, (h-k*(y1+y0))/2).scale(k);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  (reduce||!dur) ? svg.call(zoom.transform,tr) : svg.transition().duration(dur).call(zoom.transform,tr);
+}
+
+/* ===================== SELECTION ===================== */
+function applyHighlight(){
+  let nodes=null, routes=null, edgeKey=null;
+  if (selected && visNodeSet.has(selected)){
+    nodes = new Set([selected]); routes = new Set();
+    visRoutes.forEach(r=>{
+      if (r.target===selected || r.vin.some(([s])=>s===selected)){
+        routes.add(r.id); nodes.add(r.target); r.vin.forEach(([s])=>nodes.add(s));
+      }
+    });
+  } else if (selRoute){
+    const r = visRoutes.find(x=>x.id===selRoute);
+    if (r){ nodes = new Set([r.target, ...r.vin.map(([s])=>s)]); routes = new Set([r.id]); edgeKey = selEdge; }
+  }
+  nodeSel.classed("dim", d=>nodes && !nodes.has(d.id)).classed("sel", d=>d.id===selected);
+  routeG.selectAll(".route").classed("dim", r=>routes && !routes.has(r.id)).classed("sel", r=>routes && routes.has(r.id) && !!selRoute);
+  visRoutes.forEach(r=>r.inEls.forEach(e=>e.p.classed("selEdge", !!edgeKey && r.id===selRoute && e.s===edgeKey)));
+}
+function select(id){ if (!byId[id] || byId[id].s>cur) return; selected=id; selRoute=null; selEdge=null; tab="det"; applyHighlight(); renderPanel(); }
+function selectRoute(rid, src){ selRoute=rid; selEdge=src; selected=null; tab="det"; applyHighlight(); renderPanel(); }
+function clearSel(){ selected=null; selRoute=null; selEdge=null; applyHighlight(); if (tab==="det") renderPanel(); }
+
+/* ===================== PANEL ===================== */
+const pane = document.getElementById("pane");
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function chip(id){
+  const x = byId[id];
+  return `<button class="chip" data-sel="${id}"><span class="sw" style="background:var(${TYPES[x.t].v})"></span><span class="m">${esc(x.sym.replace("_",""))}</span>${esc(x.label)}</button>`;
+}
+function rchip(r){ return `<button class="chip" data-route="${r.id}"><span class="gl ${r.inputs.length>1?"AND":"OR"}" style="border:none;padding:0">●</span>${esc(r.title)} <span class="hint">→ ${esc(lab(r.target))}</span></button>`; }
+const stageName = s => `stage ${s}, ${STAGES[s-1].title.toLowerCase()}`;
+const allRoutesNow = t => (routesInto[t]||[]).filter(r=>r.stage<=cur);
+
+function routeBlock(r, nested){
+  const and = r.inputs.length>1;
+  return `<div class="route" ${nested?'style="background:var(--panel)"':""}>
+    <button class="rt" data-route="${r.id}"><span class="gl ${and?"AND":"OR"}">${and?"AND":"single"}</span>${esc(r.title)}</button>
+    <div class="hint" style="margin-top:3px">${esc(r.d)}</div>
+    <ul>${r.inputs.map(([s,d])=>`<li><button data-sel="${s}">${esc(lab(s))}</button> <span>${esc(d)}</span></li>`).join("")}</ul></div>`;
+}
+
+function renderPanel(){
+  document.getElementById("tabNote").classList.toggle("on", tab==="note");
+  document.getElementById("tabDet").classList.toggle("on", tab==="det");
+  let h = "";
+  if (tab==="note"){
+    const st = STAGES[cur-1];
+    const fresh = NODES.filter(n=>n.s===cur);
+    const newR = ROUTES.filter(r=>r.stage===cur);
+    const turnedOr = [...new Set(newR.filter(r=>byId[r.target].s<cur).map(r=>r.target))];
+    h += `<div class="note"><h2>${cur}. ${esc(st.title)}</h2>${st.note.map(p=>`<p>${esc(p)}</p>`).join("")}
+      <div class="eqs">${st.eqs.map(e=>`<div>${esc(e)}</div>`).join("")}</div></div>`;
+    ["O","M","S"].forEach(t=>{
+      const ns = fresh.filter(n=>n.t===t);
+      if (ns.length) h += `<h3>New ${TYPES[t].plural.toLowerCase()}</h3><div class="chips">${ns.map(n=>chip(n.id)).join("")}</div>`;
+    });
+    if (turnedOr.length) h += `<h3>Earlier nodes that gain an alternative (OR) route</h3><div class="chips">${turnedOr.map(chip).join("")}</div>`;
+    h += `<h3>New routes</h3><div class="chips">${newR.map(rchip).join("")}</div>
+      <p class="hint" style="margin-top:14px">Blue edges that converge at a dot are AND inputs: all are needed together. A magenta stem means the target has several alternative routes (OR), any one of which is enough. Routes added in this stage are drawn bold.</p>`;
+  } else if (selected){
+    const x = byId[selected], ty = TYPES[x.t];
+    h += `<span class="badge" style="background:var(${ty.v})">${ty.name}${x.derived?", derived":""}</span>
+      <div class="sym-big">${esc(x.sym.replace("_",""))}</div><h2>${esc(x.label)}</h2>
+      <div class="kv">Introduced in ${stageName(x.s)}</div>`;
+    if (x.math) h += `<h3>Mathematical structure</h3><div class="math-struct">${esc(x.math)}</div>`;
+    if (x.props) h += `<h3>Mathematical properties</h3><div class="props">${x.props.map(p=>`<span class="prop">${esc(p)}</span>`).join("")}</div>`;
+    h += `<p class="desc">${esc(x.d)}</p><h3>How it is obtained</h3>`;
+    const rs = allRoutesNow(x.id), later = (routesInto[x.id]||[]).length - rs.length;
+    if (!rs.length) h += `<p class="empty">${x.t==="M"?"Taken as a given law or mathematical structure at this point in the note.":"Primitive: taken directly from measurement or specification at this point."}${later?` A route to it appears later in the note.`:""}</p>`;
+    else {
+      if (rs.length>1) h += `<p class="hint"><span class="gl OR">OR</span> ${rs.length} alternative routes; any one is enough, and where several apply they agree.${later?` ${later} more appear later.`:""}</p>`;
+      else if (later) h += `<p class="hint">One route so far; ${later} alternative${later>1?"s":""} appear later, turning this into an OR.</p>`;
+      h += rs.map(r=>routeBlock(r, false)).join("");
+    }
+    const ui = (routesUsing[x.id]||[]).filter(r=>r.stage<=cur);
+    h += `<h3>Feeds into</h3>` + (ui.length ? `<div class="chips">${ui.map(rchip).join("")}</div>` : `<p class="empty">Nothing yet. Later stages may use it.</p>`);
+  } else if (selRoute){
+    const r = rById[selRoute], and = r.inputs.length>1, rs = allRoutesNow(r.target);
+    if (selEdge){
+      const d = (r.inputs.find(([s])=>s===selEdge)||[])[1];
+      h += `<span class="badge" style="background:var(${and?"--and":"--or"})">Edge</span>
+        <h2 style="margin-top:10px">${esc(lab(selEdge))} → ${esc(lab(r.target))}</h2>
+        <p class="desc">${esc(d)}</p><h3>This edge belongs to the route</h3>`;
+    } else {
+      h += `<span class="badge" style="background:var(${and?"--and":"--or"})">Route</span>`;
+    }
+    h += `<h2 style="margin-top:10px">${esc(r.title)}</h2>
+      <div class="kv">Appears in ${stageName(r.stage)}. Produces ${chip(r.target)}</div>
+      <p class="desc">${and ? `AND: the ${r.inputs.length} inputs below are all required together. Their blue edges converge at one junction; remove any input and this route no longer yields the output.` : `A single input is enough for this route.`}
+      ${rs.length>1 ? ` This is one of ${rs.length} OR alternatives into ${esc(lab(r.target).toLowerCase())}, drawn as magenta stems.` : ``}</p>`;
+    if (r.d) h += `<p class="desc" style="font-family:var(--math)">${esc(r.d)}</p>`;
+    h += `<h3>Inputs and their roles</h3><ul style="padding-left:18px">${r.inputs.map(([s,d])=>`<li style="margin:6px 0">${chip(s)}<div class="hint" style="margin-top:3px">${esc(d)}</div></li>`).join("")}</ul>`;
+    if (rs.length>1) h += `<h3>Other OR alternatives</h3><div class="chips">${rs.filter(o=>o.id!==r.id).map(rchip).join("")}</div>`;
+  } else {
+    h += `<p class="empty">Select a node or an edge in the graph to see its description here.</p>`;
+  }
+  pane.innerHTML = h;
+  pane.scrollTop = 0;
+}
+pane.addEventListener("click", e=>{
+  const b = e.target.closest("[data-sel],[data-route]"); if (!b) return;
+  if (b.dataset.sel) select(b.dataset.sel); else selectRoute(b.dataset.route, null);
+});
+document.getElementById("tabNote").onclick = ()=>{ tab="note"; renderPanel(); };
+document.getElementById("tabDet").onclick = ()=>{ tab="det"; renderPanel(); };
+
+/* ===================== CONTROLS ===================== */
+const tl = document.getElementById("timeline");
+function renderTimeline(){
+  tl.innerHTML = STAGES.map((s,i)=>`<button class="stage-btn ${i+1<cur?"done":""} ${i+1===cur?"cur":""}" data-st="${i+1}" ${i+1===cur?'aria-current="step"':""}><span class="n">${i+1}</span><span class="t">${esc(s.title)}</span></button>`).join("");
+}
+tl.addEventListener("click", e=>{ const b=e.target.closest("[data-st]"); if (b) goStage(+b.dataset.st); });
+function goStage(s){
+  s = Math.max(1, Math.min(STAGES.length, s)); cur = s;
+  if (selected && byId[selected].s>cur) selected=null;
+  if (selRoute && rById[selRoute].stage>cur){ selRoute=null; selEdge=null; }
+  tab = "note";
+  renderTimeline(); rebuild(); renderPanel();
+  pendingFit = true; setTimeout(()=>fit(), 700);
+}
+document.getElementById("prev").onclick = ()=>goStage(cur-1);
+document.getElementById("next").onclick = ()=>goStage(cur+1);
+document.getElementById("fit").onclick = ()=>fit();
+let playT = null; const playBtn = document.getElementById("play");
+playBtn.onclick = ()=>{
+  if (playT){ clearInterval(playT); playT=null; playBtn.textContent="Play"; return; }
+  if (cur===STAGES.length) goStage(1);
+  playBtn.textContent="Pause";
+  playT = setInterval(()=>{ if (cur>=STAGES.length){ clearInterval(playT); playT=null; playBtn.textContent="Play"; } else goStage(cur+1); }, 4200);
+};
+document.addEventListener("keydown", e=>{
+  if (e.target.closest && e.target.closest("input,textarea")) return;
+  if (e.key==="ArrowRight") goStage(cur+1);
+  if (e.key==="ArrowLeft") goStage(cur-1);
+  if (e.key==="Escape") clearSel();
+});
+document.getElementById("theme").onclick = ()=>{
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  r.dataset.theme = dark ? "light" : "dark";
+};
+
+document.getElementById("legend").innerHTML = `
+ <svg width="30" height="22"><circle cx="15" cy="11" r="8" style="fill:color-mix(in srgb,var(--obs) 16%,var(--panel));stroke:var(--obs)" stroke-width="2"/></svg><span>Observable (dashed ring: derived)</span>
+ <svg width="30" height="22"><rect x="5" y="4" width="20" height="14" rx="3" style="fill:color-mix(in srgb,var(--model) 16%,var(--panel));stroke:var(--model)" stroke-width="2"/></svg><span>Model (mathematical law or structure)</span>
+ <svg width="30" height="22"><path transform="translate(15,11)" d="${hexPath(11,14)}" style="fill:color-mix(in srgb,var(--state) 16%,var(--panel));stroke:var(--state)" stroke-width="2"/></svg><span>State (mathematical form of the system)</span>
+ <svg width="30" height="22"><path d="M2,3 Q14,4 18,11 M2,19 Q14,18 18,11" style="fill:none;stroke:var(--and)" stroke-width="2"/><circle cx="18" cy="11" r="2.6" style="fill:var(--and)"/><path d="M18,11 L28,11" style="stroke:var(--and)" stroke-width="2"/></svg><span>AND: inputs converge, all needed together</span>
+ <svg width="30" height="22"><path d="M2,11 L28,11" style="stroke:var(--or)" stroke-width="2.2"/></svg><span>OR: one of several alternative routes</span>`;
+document.getElementById("filters").innerHTML = ["O","M","S"].map(t=>`<label><input type="checkbox" data-t="${t}" checked> ${TYPES[t].plural}</label>`).join("");
+document.getElementById("filters").addEventListener("change", e=>{ typeOn[e.target.dataset.t] = e.target.checked; rebuild(); });
+
+renderTimeline(); rebuild(); renderPanel();
+setTimeout(()=>fit(0), 600);
+window.addEventListener("resize", ()=>fit(0));
+</script>
+<script src="../assets/versions.js"></script>
+</body>
+</html>

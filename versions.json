@@ -1,0 +1,60 @@
+{
+ "latest": "v3.1",
+ "versions": [
+  {
+   "id": "v3.1",
+   "name": "Maxwell to QED, corrected",
+   "path": "v3.1/",
+   "latest": true,
+   "time_axis": "paragraph",
+   "data": "data/v3.1_maxwell_to_qed_network.json",
+   "sections": 23,
+   "paragraphs": 78,
+   "nodes": 120,
+   "routes": 122
+  },
+  {
+   "id": "v3.0",
+   "name": "Maxwell to QED",
+   "path": "v3.0/",
+   "time_axis": "paragraph",
+   "data": "data/v3.0_maxwell_to_qed_network.json",
+   "sections": 23,
+   "paragraphs": 78,
+   "nodes": 120,
+   "routes": 122
+  },
+  {
+   "id": "v2.0",
+   "name": "Historical reader",
+   "path": "v2.0/",
+   "time_axis": "paragraph",
+   "data": "data/v2.0_history_network.json",
+   "sections": 15,
+   "paragraphs": 50,
+   "nodes": 79,
+   "routes": 75
+  },
+  {
+   "id": "v1.1",
+   "name": "Coloured logic edges",
+   "path": "v1.1/",
+   "time_axis": "stage",
+   "data": "data/v1_concept_network.json",
+   "sections": 8,
+   "nodes": 76,
+   "routes": 70
+  },
+  {
+   "id": "v1.0",
+   "name": "Gate-node network",
+   "path": "v1.0/",
+   "time_axis": "stage",
+   "data": "data/v1_concept_network.json",
+   "sections": 8,
+   "nodes": 76,
+   "routes": 70,
+   "gates": 90
+  }
+ ]
+}

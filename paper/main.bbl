@@ -1,0 +1,566 @@
+\begin{thebibliography}{86}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[{Great Epistemic Network project}(2026{\natexlab{a}})]{gen_gpt}
+{Great Epistemic Network project}.
+\newblock Nonclassicality network: axioms, models, states, witnesses and
+  effects of generalized probabilistic theories.
+\newblock \url{https://tahmeedhossain.github.io/GEN_GPT_Level/},
+  2026{\natexlab{a}}.
+\newblock Source: \url{https://github.com/tahmeedhossain/GEN_GPT_Level}.
+
+\bibitem[{Great Epistemic Network project}(2026{\natexlab{b}})]{gen_qrt}
+{Great Epistemic Network project}.
+\newblock Quantum resource theory network.
+\newblock \url{https://tahmeedhossain.github.io/GEN_QRT_Level/},
+  2026{\natexlab{b}}.
+\newblock Source: \url{https://github.com/tahmeedhossain/GEN_QRT_Level}.
+
+\bibitem[Whittaker(1951)]{whittaker1951}
+Edmund~T. Whittaker.
+\newblock \emph{A History of the Theories of Aether and Electricity. Vol. 1:
+  The Classical Theories}.
+\newblock Thomas Nelson and Sons, London, revised and enlarged edition, 1951.
+
+\bibitem[Darrigol(2000)]{darrigol2000}
+Olivier Darrigol.
+\newblock \emph{Electrodynamics from {Amp\`ere} to {Einstein}}.
+\newblock Oxford University Press, Oxford, 2000.
+
+\bibitem[Jackson(1999)]{jackson1999}
+John~David Jackson.
+\newblock \emph{Classical Electrodynamics}.
+\newblock Wiley, New York, 3rd edition, 1999.
+
+\bibitem[Pais(1986)]{pais1986}
+Abraham Pais.
+\newblock \emph{Inward Bound: Of Matter and Forces in the Physical World}.
+\newblock Oxford University Press, Oxford, 1986.
+
+\bibitem[Schweber(1994)]{schweber1994}
+Silvan~S. Schweber.
+\newblock \emph{{QED} and the Men Who Made It: {Dyson}, {Feynman}, {Schwinger},
+  and {Tomonaga}}.
+\newblock Princeton University Press, Princeton, 1994.
+
+\bibitem[Weinberg(1995)]{weinberg1995}
+Steven Weinberg.
+\newblock \emph{The Quantum Theory of Fields. Vol. 1: Foundations}.
+\newblock Cambridge University Press, Cambridge, 1995.
+\newblock \doi{10.1017/CBO9781139644167}.
+
+\bibitem[{Great Epistemic Network project}(2026{\natexlab{c}})]{this_repo}
+{Great Epistemic Network project}.
+\newblock Electromagnetism as a growing network: site, data and code.
+\newblock \url{https://tahmeedhossain.github.io/GEN_epistemic_evolution/},
+  2026{\natexlab{c}}.
+\newblock Source:
+  \url{https://github.com/tahmeedhossain/GEN_epistemic_evolution}.
+
+\bibitem[Gallo et~al.(1993)Gallo, Longo, Pallottino, and Nguyen]{gallo1993}
+Giorgio Gallo, Giustino Longo, Stefano Pallottino, and Sang Nguyen.
+\newblock Directed hypergraphs and applications.
+\newblock \emph{Discrete Applied Mathematics}, 42\penalty0 (2--3):\penalty0
+  177--201, 1993.
+\newblock \doi{10.1016/0166-218X(93)90045-P}.
+
+\bibitem[Nilsson(1980)]{nilsson1980}
+Nils~J. Nilsson.
+\newblock \emph{Principles of Artificial Intelligence}.
+\newblock Tioga, Palo Alto, CA, 1980.
+
+\bibitem[Martelli and Montanari(1978)]{martelli1978}
+Alberto Martelli and Ugo Montanari.
+\newblock Optimizing decision trees through heuristically guided search.
+\newblock \emph{Communications of the ACM}, 21\penalty0 (12):\penalty0
+  1025--1039, 1978.
+\newblock \doi{10.1145/359657.359664}.
+
+\bibitem[Dowling and Gallier(1984)]{dowling1984}
+William~F. Dowling and Jean~H. Gallier.
+\newblock Linear-time algorithms for testing the satisfiability of
+  propositional {Horn} formulae.
+\newblock \emph{The Journal of Logic Programming}, 1\penalty0 (3):\penalty0
+  267--284, 1984.
+\newblock \doi{10.1016/0743-1066(84)90014-1}.
+
+\bibitem[Wu and Yang(1975)]{wuyang1975}
+Tai~Tsun Wu and Chen~Ning Yang.
+\newblock Concept of nonintegrable phase factors and global formulation of
+  gauge fields.
+\newblock \emph{Physical Review D}, 12\penalty0 (12):\penalty0 3845--3857,
+  1975.
+\newblock \doi{10.1103/PhysRevD.12.3845}.
+
+\bibitem[Frankel(2011)]{frankel2011}
+Theodore Frankel.
+\newblock \emph{The Geometry of Physics: An Introduction}.
+\newblock Cambridge University Press, Cambridge, 3rd edition, 2011.
+\newblock \doi{10.1017/CBO9781139061377}.
+
+\bibitem[Heilbron(1979)]{heilbron1979}
+J.~L. Heilbron.
+\newblock \emph{Electricity in the 17th and 18th Centuries: A Study of Early
+  Modern Physics}.
+\newblock University of California Press, Berkeley, 1979.
+
+\bibitem[Hunt(1991)]{hunt1991}
+Bruce~J. Hunt.
+\newblock \emph{The {Maxwellians}}.
+\newblock Cornell University Press, Ithaca, NY, 1991.
+
+\bibitem[Jackson and Okun(2001)]{jacksonokun2001}
+J.~D. Jackson and L.~B. Okun.
+\newblock Historical roots of gauge invariance.
+\newblock \emph{Reviews of Modern Physics}, 73\penalty0 (3):\penalty0 663--680,
+  2001.
+\newblock \doi{10.1103/RevModPhys.73.663}.
+
+\bibitem[Jammer(1966)]{jammer1966}
+Max Jammer.
+\newblock \emph{The Conceptual Development of Quantum Mechanics}.
+\newblock McGraw-Hill, New York, 1966.
+
+\bibitem[Kragh(1999)]{kragh1999}
+Helge Kragh.
+\newblock \emph{Quantum Generations: A History of Physics in the Twentieth
+  Century}.
+\newblock Princeton University Press, Princeton, 1999.
+
+\bibitem[Lamb and Retherford(1947)]{lambretherford1947}
+Willis~E. Lamb and Robert~C. Retherford.
+\newblock Fine structure of the hydrogen atom by a microwave method.
+\newblock \emph{Physical Review}, 72\penalty0 (3):\penalty0 241--243, 1947.
+\newblock \doi{10.1103/PhysRev.72.241}.
+
+\bibitem[Wong(2010)]{wong2010}
+C.~W. Wong.
+\newblock Lorenz's electromagnetic theory of light.
+\newblock arXiv:1012.4128, 2010.
+
+\bibitem[Gray(1731)]{gray1731}
+Stephen Gray.
+\newblock A letter to {Cromwell Mortimer}, {M.D.} {Secr.} {R.} {S.} containing
+  several experiments concerning electricity.
+\newblock \emph{Philosophical Transactions of the Royal Society of London},
+  37:\penalty0 18--44, 1731.
+\newblock \doi{10.1098/rstl.1731.0005}.
+
+\bibitem[Ehrenfest(1927)]{ehrenfest1927}
+P.~Ehrenfest.
+\newblock Bemerkung \"uber die angen\"aherte {G\"ultigkeit} der klassischen
+  {Mechanik} innerhalb der {Quantenmechanik}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 45:\penalty0 455--457, 1927.
+\newblock \doi{10.1007/BF01329203}.
+
+\bibitem[Feynman(1948)]{feynman1948}
+R.~P. Feynman.
+\newblock Space-time approach to non-relativistic quantum mechanics.
+\newblock \emph{Reviews of Modern Physics}, 20\penalty0 (2):\penalty0 367--387,
+  1948.
+\newblock \doi{10.1103/RevModPhys.20.367}.
+
+\bibitem[Glauber(1963)]{glauber1963}
+Roy~J. Glauber.
+\newblock Coherent and incoherent states of the radiation field.
+\newblock \emph{Physical Review}, 131\penalty0 (6):\penalty0 2766--2788, 1963.
+\newblock \doi{10.1103/PhysRev.131.2766}.
+
+\bibitem[Dirac(1925)]{dirac1925}
+P.~A.~M. Dirac.
+\newblock The fundamental equations of quantum mechanics.
+\newblock \emph{Proceedings of the Royal Society of London. Series A},
+  109\penalty0 (752):\penalty0 642--653, 1925.
+\newblock \doi{10.1098/rspa.1925.0150}.
+
+\bibitem[{Lord Rayleigh}(1900)]{rayleigh1900}
+{Lord Rayleigh}.
+\newblock Remarks upon the law of complete radiation.
+\newblock \emph{The London, Edinburgh, and Dublin Philosophical Magazine and
+  Journal of Science}, 49\penalty0 (301):\penalty0 539--540, 1900.
+\newblock \doi{10.1080/14786440009463878}.
+
+\bibitem[Larmor(1897)]{larmor1897}
+Joseph Larmor.
+\newblock On the theory of the magnetic influence on spectra; and on the
+  radiation from moving ions.
+\newblock \emph{The London, Edinburgh, and Dublin Philosophical Magazine and
+  Journal of Science}, 44\penalty0 (271):\penalty0 503--512, 1897.
+\newblock \doi{10.1080/14786449708621095}.
+
+\bibitem[Oppenheimer(1930)]{oppenheimer1930}
+J.~R. Oppenheimer.
+\newblock Note on the theory of the interaction of field and matter.
+\newblock \emph{Physical Review}, 35\penalty0 (5):\penalty0 461--477, 1930.
+\newblock \doi{10.1103/PhysRev.35.461}.
+
+\bibitem[Weisskopf(1939)]{weisskopf1939}
+V.~F. Weisskopf.
+\newblock On the self-energy and the electromagnetic field of the electron.
+\newblock \emph{Physical Review}, 56\penalty0 (1):\penalty0 72--85, 1939.
+\newblock \doi{10.1103/PhysRev.56.72}.
+
+\bibitem[Dirac(1928)]{dirac1928}
+P.~A.~M. Dirac.
+\newblock The quantum theory of the electron.
+\newblock \emph{Proceedings of the Royal Society of London. Series A},
+  117\penalty0 (778):\penalty0 610--624, 1928.
+\newblock \doi{10.1098/rspa.1928.0023}.
+
+\bibitem[Bostock et~al.(2011)Bostock, Ogievetsky, and Heer]{bostock2011}
+Michael Bostock, Vadim Ogievetsky, and Jeffrey Heer.
+\newblock {D}$^3$: Data-driven documents.
+\newblock \emph{IEEE Transactions on Visualization and Computer Graphics},
+  17\penalty0 (12):\penalty0 2301--2309, 2011.
+\newblock \doi{10.1109/TVCG.2011.185}.
+
+\bibitem[Fruchterman and Reingold(1991)]{fruchterman1991}
+Thomas M.~J. Fruchterman and Edward~M. Reingold.
+\newblock Graph drawing by force-directed placement.
+\newblock \emph{Software: Practice and Experience}, 21\penalty0 (11):\penalty0
+  1129--1164, 1991.
+\newblock \doi{10.1002/spe.4380211102}.
+
+\bibitem[Planck(1901)]{planck1901}
+Max Planck.
+\newblock Ueber das {Gesetz} der {Energieverteilung} im {Normalspectrum}.
+\newblock \emph{Annalen der Physik}, 309\penalty0 (3):\penalty0 553--563, 1901.
+\newblock \doi{10.1002/andp.19013090310}.
+
+\bibitem[Millikan(1916)]{millikan1916}
+R.~A. Millikan.
+\newblock A direct photoelectric determination of {Planck's} ``$h$''.
+\newblock \emph{Physical Review}, 7\penalty0 (3):\penalty0 355--388, 1916.
+\newblock \doi{10.1103/PhysRev.7.355}.
+
+\bibitem[eom(2026)]{eom_potential}
+Potential theory.
+\newblock Encyclopedia of Mathematics,
+  \url{https://encyclopediaofmath.org/wiki/Potential_theory}, 2026.
+\newblock Accessed 23 October 2026.
+
+\bibitem[Faraday(1832)]{faraday1832}
+Michael Faraday.
+\newblock Experimental researches in electricity.
+\newblock \emph{Philosophical Transactions of the Royal Society of London},
+  122:\penalty0 125--162, 1832.
+\newblock \doi{10.1098/rstl.1832.0006}.
+
+\bibitem[Maxwell(1865)]{maxwell1865}
+J.~Clerk Maxwell.
+\newblock A dynamical theory of the electromagnetic field.
+\newblock \emph{Philosophical Transactions of the Royal Society of London},
+  155:\penalty0 459--512, 1865.
+\newblock \doi{10.1098/rstl.1865.0008}.
+
+\bibitem[Maxwell(1873)]{maxwell1873}
+James~Clerk Maxwell.
+\newblock \emph{A Treatise on Electricity and Magnetism}.
+\newblock Clarendon Press, Oxford, 1873.
+
+\bibitem[Lorenz(1867)]{lorenz1867}
+L.~Lorenz.
+\newblock On the identity of the vibrations of light with electrical currents.
+\newblock \emph{The London, Edinburgh, and Dublin Philosophical Magazine and
+  Journal of Science}, 34\penalty0 (230):\penalty0 287--301, 1867.
+\newblock \doi{10.1080/14786446708639882}.
+
+\bibitem[Poynting(1884)]{poynting1884}
+J.~H. Poynting.
+\newblock On the transfer of energy in the electromagnetic field.
+\newblock \emph{Philosophical Transactions of the Royal Society of London},
+  175:\penalty0 343--361, 1884.
+\newblock \doi{10.1098/rstl.1884.0016}.
+
+\bibitem[Einstein(1905{\natexlab{a}})]{einstein1905b}
+A.~Einstein.
+\newblock Zur {Elektrodynamik} bewegter {K\"orper}.
+\newblock \emph{Annalen der Physik}, 322\penalty0 (10):\penalty0 891--921,
+  1905{\natexlab{a}}.
+\newblock \doi{10.1002/andp.19053221004}.
+
+\bibitem[Noether(1918)]{noether1918}
+Emmy Noether.
+\newblock Invariante {Variationsprobleme}.
+\newblock \emph{Nachrichten von der Gesellschaft der Wissenschaften zu
+  G\"ottingen, Mathematisch-Physikalische Klasse}, 1918:\penalty0 235--257,
+  1918.
+
+\bibitem[Weyl(1929)]{weyl1929}
+Hermann Weyl.
+\newblock Elektron und {Gravitation}. {I}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 56:\penalty0 330--352, 1929.
+\newblock \doi{10.1007/BF01339504}.
+
+\bibitem[Dirac(1931)]{dirac1931}
+P.~A.~M. Dirac.
+\newblock Quantised singularities in the electromagnetic field.
+\newblock \emph{Proceedings of the Royal Society of London. Series A},
+  133\penalty0 (821):\penalty0 60--72, 1931.
+\newblock \doi{10.1098/rspa.1931.0130}.
+
+\bibitem[Yang and Mills(1954)]{yangmills1954}
+C.~N. Yang and R.~L. Mills.
+\newblock Conservation of isotopic spin and isotopic gauge invariance.
+\newblock \emph{Physical Review}, 96\penalty0 (1):\penalty0 191--195, 1954.
+\newblock \doi{10.1103/PhysRev.96.191}.
+
+\bibitem[Ehrenberg and Siday(1949)]{ehrenberg1949}
+W.~Ehrenberg and R.~E. Siday.
+\newblock The refractive index in electron optics and the principles of
+  dynamics.
+\newblock \emph{Proceedings of the Physical Society. Section B}, 62\penalty0
+  (1):\penalty0 8--21, 1949.
+\newblock \doi{10.1088/0370-1301/62/1/303}.
+
+\bibitem[Aharonov and Bohm(1959)]{aharonov1959}
+Y.~Aharonov and D.~Bohm.
+\newblock Significance of electromagnetic potentials in the quantum theory.
+\newblock \emph{Physical Review}, 115\penalty0 (3):\penalty0 485--491, 1959.
+\newblock \doi{10.1103/PhysRev.115.485}.
+
+\bibitem[Chambers(1960)]{chambers1960}
+R.~G. Chambers.
+\newblock Shift of an electron interference pattern by enclosed magnetic flux.
+\newblock \emph{Physical Review Letters}, 5\penalty0 (1):\penalty0 3--5, 1960.
+\newblock \doi{10.1103/PhysRevLett.5.3}.
+
+\bibitem[Tonomura et~al.(1986)Tonomura, Osakabe, Matsuda, Kawasaki, Endo, Yano,
+  and Yamada]{tonomura1986}
+Akira Tonomura, Nobuyuki Osakabe, Tsuyoshi Matsuda, Takeshi Kawasaki, Junji
+  Endo, Shinichiro Yano, and Hiroji Yamada.
+\newblock Evidence for {Aharonov}--{Bohm} effect with magnetic field completely
+  shielded from electron wave.
+\newblock \emph{Physical Review Letters}, 56\penalty0 (8):\penalty0 792--795,
+  1986.
+\newblock \doi{10.1103/PhysRevLett.56.792}.
+
+\bibitem[Einstein(1905{\natexlab{b}})]{einstein1905a}
+A.~Einstein.
+\newblock {\"U}ber einen die {Erzeugung} und {Verwandlung} des {Lichtes}
+  betreffenden heuristischen {Gesichtspunkt}.
+\newblock \emph{Annalen der Physik}, 322\penalty0 (6):\penalty0 132--148,
+  1905{\natexlab{b}}.
+\newblock \doi{10.1002/andp.19053220607}.
+
+\bibitem[Compton(1923)]{compton1923}
+Arthur~H. Compton.
+\newblock A quantum theory of the scattering of {X}-rays by light elements.
+\newblock \emph{Physical Review}, 21\penalty0 (5):\penalty0 483--502, 1923.
+\newblock \doi{10.1103/PhysRev.21.483}.
+
+\bibitem[Lewis(1926)]{lewis1926}
+Gilbert~N. Lewis.
+\newblock The conservation of photons.
+\newblock \emph{Nature}, 118:\penalty0 874--875, 1926.
+\newblock \doi{10.1038/118874a0}.
+
+\bibitem[Bohr(1913)]{bohr1913}
+N.~Bohr.
+\newblock On the constitution of atoms and molecules.
+\newblock \emph{The London, Edinburgh, and Dublin Philosophical Magazine and
+  Journal of Science}, 26\penalty0 (151):\penalty0 1--25, 1913.
+\newblock \doi{10.1080/14786441308634955}.
+
+\bibitem[Heisenberg(1925)]{heisenberg1925}
+W.~Heisenberg.
+\newblock {\"U}ber quantentheoretische {Umdeutung} kinematischer und
+  mechanischer {Beziehungen}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 33:\penalty0 879--893, 1925.
+\newblock \doi{10.1007/BF01328377}.
+
+\bibitem[Born and Jordan(1925)]{bornjordan1925}
+M.~Born and P.~Jordan.
+\newblock Zur {Quantenmechanik}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 34:\penalty0 858--888, 1925.
+\newblock \doi{10.1007/BF01328531}.
+
+\bibitem[Born et~al.(1926)Born, Heisenberg, and Jordan]{bhj1926}
+M.~Born, W.~Heisenberg, and P.~Jordan.
+\newblock Zur {Quantenmechanik}. {II}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 35:\penalty0 557--615, 1926.
+\newblock \doi{10.1007/BF01379806}.
+
+\bibitem[Schr\"odinger(1926)]{schrodinger1926}
+E.~Schr\"odinger.
+\newblock Quantisierung als {Eigenwertproblem}.
+\newblock \emph{Annalen der Physik}, 384\penalty0 (4):\penalty0 361--376, 1926.
+\newblock \doi{10.1002/andp.19263840404}.
+
+\bibitem[Born(1926)]{born1926}
+Max Born.
+\newblock Zur {Quantenmechanik} der {Sto\ss{}vorg\"ange}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 37:\penalty0 863--867, 1926.
+\newblock \doi{10.1007/BF01397477}.
+
+\bibitem[Landau(1930)]{landau1930}
+L.~Landau.
+\newblock Diamagnetismus der {Metalle}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 64:\penalty0 629--637, 1930.
+\newblock \doi{10.1007/BF01397213}.
+
+\bibitem[v.~Klitzing et~al.(1980)v.~Klitzing, Dorda, and Pepper]{klitzing1980}
+K.~v.~Klitzing, G.~Dorda, and M.~Pepper.
+\newblock New method for high-accuracy determination of the fine-structure
+  constant based on quantized {Hall} resistance.
+\newblock \emph{Physical Review Letters}, 45\penalty0 (6):\penalty0 494--497,
+  1980.
+\newblock \doi{10.1103/PhysRevLett.45.494}.
+
+\bibitem[Gerlach and Stern(1922)]{gerlach1922}
+Walther Gerlach and Otto Stern.
+\newblock Der experimentelle {Nachweis} der {Richtungsquantelung} im
+  {Magnetfeld}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 9:\penalty0 349--352, 1922.
+\newblock \doi{10.1007/BF01326983}.
+
+\bibitem[Anderson(1933)]{anderson1933}
+Carl~D. Anderson.
+\newblock The positive electron.
+\newblock \emph{Physical Review}, 43\penalty0 (6):\penalty0 491--494, 1933.
+\newblock \doi{10.1103/PhysRev.43.491}.
+
+\bibitem[Dirac(1927)]{dirac1927}
+P.~A.~M. Dirac.
+\newblock The quantum theory of the emission and absorption of radiation.
+\newblock \emph{Proceedings of the Royal Society of London. Series A},
+  114\penalty0 (767):\penalty0 243--265, 1927.
+\newblock \doi{10.1098/rspa.1927.0039}.
+
+\bibitem[Fock(1932)]{fock1932}
+V.~Fock.
+\newblock Konfigurationsraum und zweite {Quantelung}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 75:\penalty0 622--647, 1932.
+\newblock \doi{10.1007/BF01344458}.
+
+\bibitem[Fermi(1932)]{fermi1932}
+Enrico Fermi.
+\newblock Quantum theory of radiation.
+\newblock \emph{Reviews of Modern Physics}, 4\penalty0 (1):\penalty0 87--132,
+  1932.
+\newblock \doi{10.1103/RevModPhys.4.87}.
+
+\bibitem[Casimir(1948)]{casimir1948}
+H.~B.~G. Casimir.
+\newblock On the attraction between two perfectly conducting plates.
+\newblock \emph{Proceedings of the Koninklijke Nederlandse Akademie van
+  Wetenschappen}, 51:\penalty0 793--795, 1948.
+
+\bibitem[Lamoreaux(1997)]{lamoreaux1997}
+S.~K. Lamoreaux.
+\newblock Demonstration of the {Casimir} force in the 0.6 to 6 $\mu$m range.
+\newblock \emph{Physical Review Letters}, 78\penalty0 (1):\penalty0 5--8, 1997.
+\newblock \doi{10.1103/PhysRevLett.78.5}.
+
+\bibitem[Heisenberg and Pauli(1929)]{heisenbergpauli1929}
+W.~Heisenberg and W.~Pauli.
+\newblock Zur {Quantendynamik} der {Wellenfelder}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 56:\penalty0 1--61, 1929.
+\newblock \doi{10.1007/BF01340129}.
+
+\bibitem[Jordan and Wigner(1928)]{jordanwigner1928}
+P.~Jordan and E.~Wigner.
+\newblock {\"U}ber das {Paulische} {\"a}quivalenzverbot.
+\newblock \emph{Zeitschrift f\"ur Physik}, 47:\penalty0 631--651, 1928.
+\newblock \doi{10.1007/BF01331938}.
+
+\bibitem[Sommerfeld(1916)]{sommerfeld1916}
+A.~Sommerfeld.
+\newblock Zur {Quantentheorie} der {Spektrallinien}.
+\newblock \emph{Annalen der Physik}, 356\penalty0 (17):\penalty0 1--94, 1916.
+\newblock \doi{10.1002/andp.19163561702}.
+
+\bibitem[Klein and Nishina(1929)]{kleinnishina1929}
+O.~Klein and Y.~Nishina.
+\newblock {\"U}ber die {Streuung} von {Strahlung} durch freie {Elektronen} nach
+  der neuen relativistischen {Quantendynamik} von {Dirac}.
+\newblock \emph{Zeitschrift f\"ur Physik}, 52:\penalty0 853--868, 1929.
+\newblock \doi{10.1007/BF01366453}.
+
+\bibitem[Kusch and Foley(1947)]{kuschfoley1947}
+P.~Kusch and H.~M. Foley.
+\newblock Precision measurement of the ratio of the atomic ``g values'' in the
+  ${}^2p_{3/2}$ and ${}^2p_{1/2}$ states of gallium.
+\newblock \emph{Physical Review}, 72\penalty0 (12):\penalty0 1256--1257, 1947.
+\newblock \doi{10.1103/PhysRev.72.1256.2}.
+
+\bibitem[Kusch and Foley(1948)]{kuschfoley1948}
+P.~Kusch and H.~M. Foley.
+\newblock The magnetic moment of the electron.
+\newblock \emph{Physical Review}, 74\penalty0 (3):\penalty0 250--263, 1948.
+\newblock \doi{10.1103/PhysRev.74.250}.
+
+\bibitem[Bethe(1947)]{bethe1947}
+H.~A. Bethe.
+\newblock The electromagnetic shift of energy levels.
+\newblock \emph{Physical Review}, 72\penalty0 (4):\penalty0 339--341, 1947.
+\newblock \doi{10.1103/PhysRev.72.339}.
+
+\bibitem[Tomonaga(1946)]{tomonaga1946}
+S.~Tomonaga.
+\newblock On a relativistically invariant formulation of the quantum theory of
+  wave fields.
+\newblock \emph{Progress of Theoretical Physics}, 1\penalty0 (2):\penalty0
+  27--42, 1946.
+\newblock \doi{10.1143/PTP.1.27}.
+
+\bibitem[Schwinger(1948)]{schwinger1948}
+Julian Schwinger.
+\newblock On quantum-electrodynamics and the magnetic moment of the electron.
+\newblock \emph{Physical Review}, 73\penalty0 (4):\penalty0 416--417, 1948.
+\newblock \doi{10.1103/PhysRev.73.416}.
+
+\bibitem[Feynman(1949)]{feynman1949}
+R.~P. Feynman.
+\newblock Space-time approach to quantum electrodynamics.
+\newblock \emph{Physical Review}, 76\penalty0 (6):\penalty0 769--789, 1949.
+\newblock \doi{10.1103/PhysRev.76.769}.
+
+\bibitem[Dyson(1949)]{dyson1949}
+F.~J. Dyson.
+\newblock The radiation theories of {Tomonaga}, {Schwinger}, and {Feynman}.
+\newblock \emph{Physical Review}, 75\penalty0 (3):\penalty0 486--502, 1949.
+\newblock \doi{10.1103/PhysRev.75.486}.
+
+\bibitem[Uehling(1935)]{uehling1935}
+E.~A. Uehling.
+\newblock Polarization effects in the positron theory.
+\newblock \emph{Physical Review}, 48\penalty0 (1):\penalty0 55--63, 1935.
+\newblock \doi{10.1103/PhysRev.48.55}.
+
+\bibitem[Gell-Mann and Low(1954)]{gellmannlow1954}
+M.~Gell-Mann and F.~E. Low.
+\newblock Quantum electrodynamics at small distances.
+\newblock \emph{Physical Review}, 95\penalty0 (5):\penalty0 1300--1312, 1954.
+\newblock \doi{10.1103/PhysRev.95.1300}.
+
+\bibitem[Ward(1950)]{ward1950}
+J.~C. Ward.
+\newblock An identity in quantum electrodynamics.
+\newblock \emph{Physical Review}, 78\penalty0 (2):\penalty0 182, 1950.
+\newblock \doi{10.1103/PhysRev.78.182}.
+
+\bibitem[Takahashi(1957)]{takahashi1957}
+Y.~Takahashi.
+\newblock On the generalized {Ward} identity.
+\newblock \emph{Il Nuovo Cimento}, 6\penalty0 (2):\penalty0 371--375, 1957.
+\newblock \doi{10.1007/BF02832514}.
+
+\bibitem[Aoyama et~al.(2019)Aoyama, Kinoshita, and Nio]{aoyama2019}
+Tatsumi Aoyama, Toichiro Kinoshita, and Makiko Nio.
+\newblock Theory of the anomalous magnetic moment of the electron.
+\newblock \emph{Atoms}, 7\penalty0 (1):\penalty0 28, 2019.
+\newblock \doi{10.3390/atoms7010028}.
+
+\bibitem[Fan et~al.(2023)Fan, Myers, Sukra, and Gabrielse]{fan2023}
+X.~Fan, T.~G. Myers, B.~A.~D. Sukra, and G.~Gabrielse.
+\newblock Measurement of the electron magnetic moment.
+\newblock \emph{Physical Review Letters}, 130\penalty0 (7):\penalty0 071801,
+  2023.
+\newblock \doi{10.1103/PhysRevLett.130.071801}.
+
+\end{thebibliography}

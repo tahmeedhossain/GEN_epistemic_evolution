@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this network, its data or the reader, please cite it as below."
+title: "Electromagnetism as a growing network: a reading-indexed graph of observables, models and states from Coulomb's law to quantum electrodynamics"
+authors:
+  - family-names: "[Author family name]"
+    given-names: "[Author given name]"
+    affiliation: "[Affiliation]"
+version: "3.1"
+date-released: "2026-10-23"
+url: "https://tahmeedhossain.github.io/GEN_epistemic_evolution/"
+repository-code: "https://github.com/tahmeedhossain/GEN_epistemic_evolution"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - electromagnetism
+  - quantum electrodynamics
+  - history of physics
+  - knowledge graph
+  - directed hypergraph
+  - AND/OR graph
+  - visualization
