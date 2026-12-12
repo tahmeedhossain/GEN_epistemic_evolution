@@ -160,6 +160,7 @@ footer p{margin:0 0 6px}
     <a class="mark" href="./">Great Epistemic Network<small>Electromagnetism as a growing network</small></a>
     <nav class="nav" aria-label="Site">
       <a href="latest/">Latest version</a>
+      <a href="update-rules/">Update rules</a>
       <a href="compare.html">Compare</a>
       <a href="paper/main.pdf">Paper</a>
       <a href="#files">Data</a>
@@ -178,6 +179,7 @@ footer p{margin:0 0 6px}
       <div class="actions">
         <a class="btn" href="latest/">Read the latest version, v3.1</a>
         <a class="btn quiet" href="#versions">See how the versions differ</a>
+        <a class="btn quiet" href="update-rules/">Replay the update rules</a>
       </div>
     </section>
 
@@ -286,6 +288,12 @@ footer p{margin:0 0 6px}
       </div>
     </section>
 
+    <section id="rules" aria-labelledby="h-rules">
+      <h2 id="h-rules">The same history, one update rule at a time</h2>
+      <p class="measure">A companion page replays the electromagnetism-to-QED part of <a href="https://tahmeedhossain.github.io/GEN_Physics/">GEN_Physics</a>, the project's complete network of physics, year by year. Every node and edge that changes in a year carries a tag naming the update rule that made it, one of 24 rules of method: record an observation, select a problem, abduce a model, construct or restructure a state space, predict, corroborate, refute, retire, reduce, cluster. Predictions stay dotted until they are observed, and a side panel lists each year's events by rule. Its graph is GEN_Physics's own selection (153 nodes, 354 edges, 529 rule events), not the network of the reader above, whose routes carry no rule labels.</p>
+      <div class="actions"><a class="btn" href="update-rules/">Open the rule replay</a></div>
+    </section>
+
     <section aria-labelledby="h-switch">
       <h2 id="h-switch">Switching between versions</h2>
       <div class="how">
@@ -328,6 +336,7 @@ footer p{margin:0 0 6px}
         <tr><td><a href="data/v1_concept_network.json">v1.0 and v1.1 data</a></td><td>76 nodes, 90 gates (v1.0) and the same logic as 70 routes (v1.1), indexed by stage.</td></tr>
         <tr><td><a href="data/statistics.json">Statistics</a></td><td>Growth curves, route kinds, failed predictions, and the differences between versions.</td></tr>
         <tr><td><a href="versions.json">versions.json</a></td><td>The list of versions, their addresses and their data files.</td></tr>
+        <tr><td><a href="update-rules/">update-rules/</a></td><td>The rule replay and its <a href="update-rules/data.json">data</a>: a copy of GEN_Physics <code>out/stories/em_qed/</code>, built there by <code>src/export_story_em_qed.py</code> from the network's own data.</td></tr>
         <tr><td><a href="https://github.com/tahmeedhossain/GEN_epistemic_evolution/tree/main/scripts">scripts/</a></td><td>Extract the data from the pages, compute the statistics, draw the figures and rebuild this page.</td></tr>
       </table>
     </section>

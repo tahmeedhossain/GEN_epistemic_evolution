@@ -11,6 +11,9 @@ ROOT = Path(__file__).resolve().parent.parent
 S = json.loads((ROOT / "data/statistics.json").read_text())
 V3 = json.loads((ROOT / "data/v3.1_maxwell_to_qed_network.json").read_text())
 REPO = "https://github.com/tahmeedhossain/GEN_epistemic_evolution"
+# companion page update-rules/ (a copy of GEN_Physics out/stories/em_qed/): counts read from its data
+UR = json.loads((ROOT / "update-rules/data.json").read_text(encoding="utf-8"))
+ur = {t: sum(1 for r in UR if r["_"] == t) for t in ("node", "edge", "event")}
 
 v1, v2, v3 = S["v1"], S["v2"], S["v3"]
 last1 = v1["by_stage"][-1]
@@ -208,6 +211,7 @@ footer p{margin:0 0 6px}
     <a class="mark" href="./">Great Epistemic Network<small>Electromagnetism as a growing network</small></a>
     <nav class="nav" aria-label="Site">
       <a href="latest/">Latest version</a>
+      <a href="update-rules/">Update rules</a>
       <a href="compare.html">Compare</a>
       <a href="paper/main.pdf">Paper</a>
       <a href="#files">Data</a>
@@ -226,6 +230,7 @@ footer p{margin:0 0 6px}
       <div class="actions">
         <a class="btn" href="latest/">Read the latest version, v3.1</a>
         <a class="btn quiet" href="#versions">See how the versions differ</a>
+        <a class="btn quiet" href="update-rules/">Replay the update rules</a>
       </div>
     </section>
 
@@ -334,6 +339,12 @@ footer p{margin:0 0 6px}
       </div>
     </section>
 
+    <section id="rules" aria-labelledby="h-rules">
+      <h2 id="h-rules">The same history, one update rule at a time</h2>
+      <p class="measure">A companion page replays the electromagnetism-to-QED part of <a href="https://tahmeedhossain.github.io/GEN_Physics/">GEN_Physics</a>, the project's complete network of physics, year by year. Every node and edge that changes in a year carries a tag naming the update rule that made it, one of 24 rules of method: record an observation, select a problem, abduce a model, construct or restructure a state space, predict, corroborate, refute, retire, reduce, cluster. Predictions stay dotted until they are observed, and a side panel lists each year's events by rule. Its graph is GEN_Physics's own selection (__URN__ nodes, __URE__ edges, __URV__ rule events), not the network of the reader above, whose routes carry no rule labels.</p>
+      <div class="actions"><a class="btn" href="update-rules/">Open the rule replay</a></div>
+    </section>
+
     <section aria-labelledby="h-switch">
       <h2 id="h-switch">Switching between versions</h2>
       <div class="how">
@@ -376,6 +387,7 @@ footer p{margin:0 0 6px}
         <tr><td><a href="data/v1_concept_network.json">v1.0 and v1.1 data</a></td><td>__N1__ nodes, __G1__ gates (v1.0) and the same logic as __R1__ routes (v1.1), indexed by stage.</td></tr>
         <tr><td><a href="data/statistics.json">Statistics</a></td><td>Growth curves, route kinds, failed predictions, and the differences between versions.</td></tr>
         <tr><td><a href="versions.json">versions.json</a></td><td>The list of versions, their addresses and their data files.</td></tr>
+        <tr><td><a href="update-rules/">update-rules/</a></td><td>The rule replay and its <a href="update-rules/data.json">data</a>: a copy of GEN_Physics <code>out/stories/em_qed/</code>, built there by <code>src/export_story_em_qed.py</code> from the network's own data.</td></tr>
         <tr><td><a href="__REPO__/tree/main/scripts">scripts/</a></td><td>Extract the data from the pages, compute the statistics, draw the figures and rebuild this page.</td></tr>
       </table>
     </section>
@@ -464,6 +476,7 @@ rep = {
     "__G1__": v1["gates"], "__AG1__": v1["and_gates"], "__OG1__": v1["or_gates"], "__E1__": last1["gate_encoding"]["edges_distinct"], "__E1C__": last1["gate_encoding"]["edges_counter_on_page"],
     "__EL1__": last1["gate_encoding"]["drawn_elements"], "__SEG1__": last1["edge_encoding"]["edge_segments"],
     "__JD1__": last1["edge_encoding"]["junction_dots"], "__TC1__": tc(v1["node_types"]),
+    "__URN__": ur["node"], "__URE__": ur["edge"], "__URV__": ur["event"],
 }
 html = PAGE
 for k in sorted(rep, key=len, reverse=True):
