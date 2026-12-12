@@ -43,12 +43,17 @@ index.html            landing page: aims, versions and what changed, how to swit
 compare.html          two versions side by side
 latest/               redirect to the newest version
 v1.0/ v1.1/ v2.0/ v3.0/ v3.1/   the versions, each a single page, frozen as published
+update-rules/         companion page: the same history replayed with the 24 update rules of GEN_Physics
 assets/versions.js    the version switcher and the notice on earlier versions (one manifest)
 versions.json         machine-readable list of versions, addresses and data files
 data/                 each version's network as JSON, plus statistics.json (see data/README.md)
 scripts/              extraction, statistics, figures, screenshots and page build
 paper/                LaTeX source of the paper, figures, bibliography check
 ```
+
+## Rule replay (companion page)
+
+[`update-rules/`](https://tahmeedhossain.github.io/GEN_epistemic_evolution/update-rules/) replays the electromagnetism-to-QED part of [GEN_Physics](https://github.com/tahmeedhossain/GEN_Physics), the project's complete network of physics, year by year. Every node and edge that changes in a year carries a tag naming its update rule (U1 to U24); predictions stay dotted until they are observed; a side panel lists each year's events by rule. Its graph is GEN_Physics's own selection (the 18 models of the story, every node joined to one of them by an edge, and all edges among these nodes), not the network of the reader, whose routes carry no rule labels. The folder is a copy of GEN_Physics `out/stories/em_qed/`, built there by `src/export_story_em_qed.py`; when that page changes, copy its two files here and run `python3 scripts/build_site.py`, which reads the counts on the landing page from `update-rules/data.json`.
 
 ## Reproduce
 

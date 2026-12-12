@@ -2,6 +2,10 @@
 
 All versions stay online at their own address and are not edited after release. Known issues in earlier versions are documented here instead of being fixed in place. Structural differences between versions are computed from the data (`data/statistics.json`, keys `diff_v1_to_v2`, `diff_v2_to_v3`, `diff_v3.0_to_v3.1`).
 
+## Companion page: update rules (2026-12-13)
+
+Not a version: the five versions are unchanged. `update-rules/` replays the electromagnetism-to-QED part of GEN_Physics year by year, with the update rule (U1 to U24) of every node and edge shown in the graph. It is a copy of GEN_Physics `out/stories/em_qed/` (built there by `src/export_story_em_qed.py`) with a link back to this site; its graph is GEN_Physics's own selection (153 nodes, 354 edges, 529 rule events), not the network of the reader. The landing page links to it from the top, from a new section and from the files table.
+
 ## v3.1: Maxwell to QED, corrected (latest)
 
 Text only; the network (nodes, routes, appearance points) is identical to v3.0, which `scripts/network_stats.py` checks.
